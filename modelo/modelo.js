@@ -192,11 +192,36 @@ function wfChat(root,passos,aoPasso,alvo){
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;cv.classList.toggle('pausa',!vis||parado);agenda()},{threshold:.3}).observe(cv);
 })();
 
-// Cenas da dor: rodam uma vez quando o card aparece; o contador sobe até 40
+// Cenas da dor: rodam em loop enquanto visíveis e terminam mostrando a perda
 (function(){
-  var cs=[].slice.call(document.querySelectorAll('.dor .card'));if(!cs.length||!('IntersectionObserver' in window)){cs.forEach(function(c){c.classList.add('vivo')});return}
+  var cs=[].slice.call(document.querySelectorAll('.dor .cena'));if(!cs.length)return;
   var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;c.classList.add('vivo');io.unobserve(c);
-    var n=c.querySelector('.cnt');if(n){if(reduz){n.textContent='40';return}var v=0,t=setInterval(function(){v+=2;n.textContent=v;if(v>=40)clearInterval(t)},55)}})},{threshold:.5});
-  cs.forEach(function(c){io.observe(c)});
+  function $(r,q){return r.querySelector(q)}
+  function cena1(r,fim){var q=$(r,'.q'),bd=$(r,'.badge'),rel=$(r,'.rel'),ft=$(r,'.ft'),x=$(r,'.x');
+    var ns=[['MT','Mãe do Theo'],['RC','Rafael · adulto'],['JS','Juliana · hidro'],['PA','Pai da Alice'],['CL','Camila · bebê'],['DF','Diego · 2x semana'],['LN','Letícia · reposição']],n=0,m=0,t=[];
+    q.innerHTML='';ft.classList.remove('on');bd.textContent='0';rel.textContent='08:00';x.textContent='0';
+    var iv=setInterval(function(){n=Math.min(40,n+3);m+=6;bd.textContent=n;rel.textContent='0'+(8+Math.floor(m/60))+':'+('0'+m%60).slice(-2);
+      if(t.length<ns.length){var e=document.createElement('div');e.className='r';var d=ns[t.length];e.innerHTML='<i>'+d[0]+'</i><b>'+d[1]+'</b><span>agora</span>';q.insertBefore(e,q.firstChild);t.push({e:e,a:0});if(q.children.length>4)q.removeChild(q.lastChild)}
+      t.forEach(function(o){o.a+=6;var sp=o.e.querySelector('span');sp.textContent='esperando '+o.a+' min';if(o.a>=30)o.e.classList.add('late')});
+      if(n>=40){clearInterval(iv);var g=0;[].slice.call(q.children).reverse().slice(0,3).forEach(function(e,k){setTimeout(function(){e.classList.add('gone');e.querySelector('span').textContent='fechou em outra escola';x.textContent=++g},500+k*500)});setTimeout(function(){ft.classList.add('on')},1900);setTimeout(fim,5200)}},420);
+    return function(){clearInterval(iv)}}
+  function cena2(r,fim){var b=r.querySelectorAll('.bl'),vz=$(r,'.vz'),gh=$(r,'.gh'),bs=$(r,'.bs'),ft=$(r,'.ft'),tm=[];
+    [b[0],b[1],vz,gh,bs,ft].forEach(function(e){e.classList.remove('on','fade')});
+    function at(ms,f){tm.push(setTimeout(f,ms))}
+    at(300,function(){b[0].classList.add('on')});at(1300,function(){b[1].classList.add('on')});at(2200,function(){vz.classList.add('on')});
+    at(3300,function(){b[0].classList.add('fade');gh.classList.add('on')});at(4500,function(){bs.classList.add('on')});at(5300,function(){ft.classList.add('on')});at(8800,fim);
+    return function(){tm.forEach(clearTimeout)}}
+  function cena3(r,fim){var is=r.querySelectorAll('.tr i'),bs=r.querySelectorAll('.br b'),u=$(r,'.tr u'),lg=$(r,'.lg'),ft=$(r,'.ft'),tm=[];
+    is.forEach(function(i){i.style.width='0'});bs.forEach(function(e){e.textContent='0'});u.classList.remove('on');lg.classList.remove('on');ft.classList.remove('on');
+    function at(ms,f){tm.push(setTimeout(f,ms))}
+    function conta(e,v){var c=0,iv=setInterval(function(){e.textContent=++c;if(c>=v)clearInterval(iv)},80);tm.push(iv)}
+    at(300,function(){is[0].style.width='100%';is[1].style.width='50%';conta(bs[0],12);conta(bs[1],6)});
+    at(1900,function(){lg.classList.add('on')});at(3000,function(){u.classList.add('on')});at(3800,function(){ft.classList.add('on')});at(8000,fim);
+    return function(){tm.forEach(function(x){clearTimeout(x);clearInterval(x)})}}
+  var fs={c1:cena1,c2:cena2,c3:cena3};
+  cs.forEach(function(r){var f=fs[r.classList[1]],vis=false,para=null,rodando=false;
+    function roda(){if(!vis){rodando=false;return}rodando=true;para=f(r,function(){setTimeout(roda,600)})}
+    if(reduz){r.querySelectorAll('.ft,.bl,.vz,.bs,.lg').forEach(function(e){e.classList.add('on')});var tr=r.querySelectorAll('.tr i');if(tr.length){tr[0].style.width='100%';tr[1].style.width='50%';r.querySelectorAll('.br b')[0].textContent='12';r.querySelectorAll('.br b')[1].textContent='6'}return}
+    if(!('IntersectionObserver' in window)){vis=true;roda();return}
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!rodando)roda()},{threshold:.4}).observe(r)});
 })();
