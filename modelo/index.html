@@ -88,7 +88,10 @@ section{padding:92px 0;position:relative}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .dor .card .when{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:600}
 .dor .card h3{margin:10px 0 8px;text-transform:none;font-family:var(--text);font-weight:600;font-size:18px;line-height:1.35}
+.dor .card{display:flex;flex-direction:column}
 .dor .card p{color:var(--muted);font-size:15px}
+.dor .card .sol{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--ink);font-weight:500;font-size:14.5px}
+.dor .card p+.sol{margin-top:16px}
 .conta{margin-top:18px;display:grid;grid-template-columns:1.25fr 1fr;gap:0;border-radius:var(--r);overflow:hidden;border:1px solid rgba(21,234,158,.35)}
 .conta .in{padding:26px 28px;background:var(--surface-2)}
 .conta .in p{font-weight:600;font-size:17px}
@@ -288,9 +291,9 @@ footer a{color:var(--muted);margin-left:18px}
     <span class="eyebrow">Onde a matrícula escapa</span>
     <h2>Sua escola tem sistema e equipe. <em>Falta alguém lendo tudo todo dia.</em></h2>
     <div class="dor-grid">
-      <div class="card"><span class="when">Sábado, 21h</span><h3>O pai pergunta e ninguém responde até segunda.</h3><p>Quando alguém responde, ele já fechou com outra escola.</p></div>
-      <div class="card"><span class="when">Terça, 10h</span><h3>Fez a experimental e ninguém chamou de novo.</h3><p>O plano foi apresentado e a conversa morreu ali.</p></div>
-      <div class="card"><span class="when">Dia 15</span><h3>O aluno parou de vir há três semanas.</h3><p>Ninguém ligou. A escola só descobre quando ele cancela.</p></div>
+      <div class="card"><span class="when">Segunda, 8h</span><h3>40 conversas esperando e uma pessoa no balcão.</h3><p>No pico, e à noite e no fim de semana, a recepção responde quem dá. Quem esperou demais fecha com outra escola.</p><p class="sol">A IA responde todo mundo ao mesmo tempo, a qualquer hora.</p></div>
+      <div class="card"><span class="when">Todo dia</span><h3>Perguntou preço e grade, sumiu, e não ficou registrado em lugar nenhum.</h3><p>Quem só conversou no WhatsApp nunca entra no EVO. Ninguém sabe que ele existiu, então ninguém chama de novo.</p><p class="sol">Cada interessado vira um card no Kanban, na etapa em que parou.</p></div>
+      <div class="card"><span class="when">Fim do mês</span><h3>Uma consultora fecha metade do que a outra. E ninguém percebeu.</h3><p>O número está no sistema, mas ninguém tem tempo de abrir, comparar e cobrar.</p><p class="sol">A Central mostra quem converte menos e por onde começar.</p></div>
     </div>
     <div class="conta">
       <div class="in">
