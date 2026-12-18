@@ -522,6 +522,41 @@ footer .wa{color:var(--teal)!important}
 @keyframes scanY{to{top:100%}}
 @media(max-width:900px){.rx-box{grid-template-columns:1fr}.rx-box .steps{grid-template-columns:1fr}.btn.btn-xl{width:100%;font-size:18px;padding:18px 22px}}
 @media(prefers-reduced-motion:reduce){.btn.btn-xl{animation:none}.scan li{opacity:1;filter:none}}
+
+/* v14: "Meu dia" no jeito da Central de verdade */
+.tl.md{padding:16px;gap:10px}
+.md-c{background:radial-gradient(120% 140% at 100% 0,#2A3E33 0,#1B2636 45%,#151E2B 100%);border-radius:16px;padding:18px 20px;color:#E8EEF5;display:flex;flex-direction:column;gap:12px}
+.md-top{display:grid;grid-template-columns:118px 1fr;gap:20px;align-items:center}
+.md-ring{position:relative;width:118px;height:118px}
+.md-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.md-ring circle{fill:none;stroke-width:9}.md-ring .bg{stroke:rgba(255,255,255,.1)}
+.md-ring .fg{stroke:#BEF575;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327}
+.md-ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.md-ring b{font-family:var(--display);font-style:italic;font-size:38px;line-height:1;color:#fff}
+.md-ring small{font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:#BEF575;font-weight:700;margin-top:4px}
+.md-oi{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8;font-weight:700}
+.md-h{display:block;font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:23px;line-height:1.1;margin:4px 0 4px;color:#fff}
+.md-h em{font-style:inherit;color:#BEF575}
+.md-t p{margin:0;font-size:13px;color:#CBD5E1}
+.md-bar{position:relative;height:7px;border-radius:4px;background:rgba(255,255,255,.12);margin:10px 0 30px}
+.md-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;width:0;background:linear-gradient(90deg,#15EA9E,#BEF575)}
+.md-bar span{position:absolute;top:12px;transform:translateX(-50%);font-size:10.5px;text-align:center;color:#CBD5E1;font-weight:600;line-height:1.2;white-space:nowrap}
+.md-bar span:last-child{transform:translateX(-100%);text-align:right}
+.md-t .md-rec{font-size:12px;color:#FCD34D}.md-rec b{color:#fff}
+.md-go{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#15EA9E,#7DF5C4 55%,#15EA9E);color:#04121B;font-weight:700;font-size:15.5px;padding:12px 18px;border-radius:12px}
+.md-seq{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px}
+.md-fogo{border:1.5px solid #F97316;color:#FED7AA;border-radius:999px;padding:4px 12px;margin-right:6px;background:rgba(249,115,22,.12)}.md-fogo b{font-family:var(--display);font-style:italic;color:#fff;font-size:15px}
+.md-seq i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.md-seq i.ok{background:#BEF575;color:#1B2636}.md-seq i.hj{border:2px solid #BEF575}
+.md-seq em{display:none}
+.md-ls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.md-ls span{border:1px solid #E2E8F0;border-radius:10px;padding:8px 11px;font-size:12px;color:#64748B}.md-ls b{display:block;font-size:13.5px;color:#047857}
+.tl.md.on .md-ring .fg{animation:mdRing 1.4s .2s cubic-bezier(.2,.7,.2,1) forwards}
+.tl.md.on .md-bar i{animation:mdBar 1.4s .2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes mdRing{to{stroke-dashoffset:208}}
+@keyframes mdBar{to{width:27%}}
+@media(max-width:900px){.md-top{grid-template-columns:84px 1fr;gap:14px}.md-ring{width:84px;height:84px}.md-ring b{font-size:28px}.md-ring small{font-size:6.5px}.md-seq{gap:5px}.md-seq i{width:19px;height:19px}.md-fogo{margin-right:2px}.md-h{font-size:18px}.md-ls{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.md-ring .fg{stroke-dashoffset:208}.md-bar i{width:27%}}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .res .c{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
@@ -771,7 +806,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
     <p class="lead">De noite a Central lê o seu EVO. De manhã cada pessoa da equipe abre a própria lista, e você vê só o que precisa de você.</p>
     <div class="cv" id="cv">
       <ol class="cv-l">
-        <li class="on"><button type="button" data-i="0"><b>Cada pessoa abre o próprio dia</b><span>Quem faltou, quem atrasou, quem não fechou depois da experimental. O mínimo de contatos e um botão para começar.</span><i></i></button></li>
+        <li class="on"><button type="button" data-i="0"><b>Cada pessoa abre o próprio dia</b><span>Bom dia com o nome, quantos contatos faltam para o mínimo, a sequência de dias e um botão para começar pela lista certa.</span><i></i></button></li>
         <li><button type="button" data-i="1"><b>A lista já vem pronta</b><span>A pessoa só clica, manda a mensagem do jeito dela e o contato fica marcado.</span><i></i></button></li>
         <li><button type="button" data-i="2"><b>Quem ficou abaixo do mínimo</b><span>Quem não bateu o mínimo hoje e o motivo que deu, para você agir no mesmo dia.</span><i></i></button></li>
         <li><button type="button" data-i="3"><b>O que precisa da sua atenção</b><span>A Central compara a equipe e aponta o que está fora: professor que converte menos, recepção que manda menos.</span><i></i></button></li>
@@ -780,17 +815,22 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
       <figure class="cv-f">
         <div class="win"><div class="top"><i></i><i></i><i></i><span>wasfit.com.br/gestao</span></div>
           <div class="cv-imgs">
-            <div class="tl on">
-              <div class="tl-h"><div><small>Sexta, 18/12</small><strong class="t4">Bom dia, Bianca</strong></div><span class="pill">3 de 12 contatos</span></div>
-              <div class="pg"><i style="width:25%"></i></div>
-              <p class="tl-s">Sua lista de hoje, montada de noite a partir do EVO</p>
-              <ul class="tk">
-                <li><b class="tg r">Atrasou</b><span>Ana Paula Ribeiro</span><em>2 mensalidades</em></li>
-                <li><b class="tg a">Faltou</b><span>Lucas Moreira</span><em>3 faltas seguidas</em></li>
-                <li><b class="tg b">Experimental</b><span>Pedro Rocha</span><em>fez ontem, não fechou</em></li>
-                <li><b class="tg v">Renovação</b><span>Marina Costa</span><em>plano vence em 5 dias</em></li>
-              </ul>
-              <div class="cta">Começar meu dia →</div>
+            <div class="tl on md">
+              <div class="md-c">
+                <div class="md-top">
+                  <div class="md-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"/></svg><div><b class="md-n">12</b><small>contatos hoje</small></div></div>
+                  <div class="md-t">
+                    <small class="md-oi">Olá, Bianca! 💪</small>
+                    <strong class="md-h">Faltam <em class="md-f">21</em> contatos para o mínimo</strong>
+                    <p>Sua sequência de 9 dias 🔥 está em jogo.</p>
+                    <div class="md-bar"><i></i><span style="left:73%">Mínimo<br>33</span><span style="left:100%">No pique<br>45</span></div>
+                    <p class="md-rec">🏆 Seu recorde: <b>52</b> contatos num dia</p>
+                  </div>
+                </div>
+                <div class="md-go">Começar: Inadimplência <span>→</span></div>
+                <div class="md-seq"><span class="md-fogo">🔥 <b>9</b> dias seguidos</span><i class="ok">✓</i><i class="ok">✓</i><i class="ok">✓</i><i class="ok">✓</i><i class="hj"></i><em>seg ter qua qui <b>sex</b></em></div>
+              </div>
+              <div class="md-ls"><span><b>Inadimplência</b> faltam 8</span><span><b>Risco de abandono</b> faltam 14</span><span><b>Renovação</b> faltam 6</span></div>
             </div>
             <div class="tl">
               <div class="tl-h"><div><small>Inadimplência</small><strong class="t4">8 pessoas · vence hoje</strong></div><span class="pill">2 enviadas</span></div>
@@ -804,12 +844,12 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
               <p class="tl-s">Um toque abre a conversa da pessoa certa. Quando você manda, o contato fica marcado sozinho.</p>
             </div>
             <div class="tl">
-              <div class="tl-h"><div><small>Equipe · hoje às 16h</small><strong class="t4">Mínimo do dia: 12 contatos</strong></div></div>
+              <div class="tl-h"><div><small>Equipe · hoje às 16h</small><strong class="t4">Mínimo do dia: 33 contatos</strong></div></div>
               <table class="eq">
                 <tr><th>Pessoa</th><th>Contatos</th><th>Motivo</th></tr>
-                <tr><td>Bianca</td><td><b class="n g">14</b><i class="mb"><u style="width:100%"></u></i></td><td>—</td></tr>
-                <tr><td>Júlia</td><td><b class="n">11</b><i class="mb"><u style="width:92%"></u></i></td><td>—</td></tr>
-                <tr class="ru"><td>Camila</td><td><b class="n r">4</b><i class="mb"><u style="width:33%"></u></i></td><td>"Fiquei no balcão a manhã toda"</td></tr>
+                <tr><td>Bianca</td><td><b class="n g">38</b><i class="mb"><u style="width:100%"></u></i></td><td>—</td></tr>
+                <tr><td>Júlia</td><td><b class="n">31</b><i class="mb"><u style="width:94%"></u></i></td><td>—</td></tr>
+                <tr class="ru"><td>Camila</td><td><b class="n r">11</b><i class="mb"><u style="width:33%"></u></i></td><td>"Fiquei no balcão a manhã toda"</td></tr>
                 <tr class="ru"><td>Renata</td><td><b class="n r">0</b><i class="mb"><u style="width:0"></u></i></td><td>Não abriu a lista hoje</td></tr>
               </table>
               <p class="tl-s"><b>2 pessoas abaixo do mínimo.</b> Dá tempo de agir hoje, não no fim do mês.</p>
@@ -832,9 +872,9 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
               </div>
               <table class="eq">
                 <tr><th>Pessoa</th><th>Contatos</th><th>Pagaram</th><th>Voltaram</th></tr>
-                <tr><td>Bianca</td><td>68</td><td>8</td><td>9</td></tr>
-                <tr><td>Júlia</td><td>61</td><td>7</td><td>8</td></tr>
-                <tr><td>Camila</td><td>29</td><td>4</td><td>6</td></tr>
+                <tr><td>Bianca</td><td>172</td><td>8</td><td>9</td></tr>
+                <tr><td>Júlia</td><td>158</td><td>7</td><td>8</td></tr>
+                <tr><td>Camila</td><td>61</td><td>4</td><td>6</td></tr>
               </table>
               <p class="tl-s">Só conta quem pagou, voltou ou renovou em até 5 dias depois da mensagem.</p>
             </div>
