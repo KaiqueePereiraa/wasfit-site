@@ -479,6 +479,25 @@ footer .wa{color:var(--teal)!important}
 .dentro .cv-l{display:flex;flex-direction:column;gap:10px}.dentro .cv-l li{flex:1 1 auto;display:flex}.dentro .cv-l button{display:flex;flex-direction:column;justify-content:center}
 .cv-cap{font-size:13px;color:var(--dim);margin-top:14px}.cv-cap b{color:var(--muted);font-weight:600}
 @media(max-width:900px){.cv-f .cv-imgs{min-height:0}.dentro .cv-l li{flex:none}}
+
+/* v12: resultados e quem somos com movimento */
+.tl48{display:flex;align-items:center;gap:14px;margin-top:28px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl48 .ln{flex:1;position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.07)}
+.tl48 .ln i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--grad,var(--teal))}
+.tl48 .ln em{position:absolute;top:-30px;left:0;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:600;color:var(--grad-ink,#04121B);background:var(--teal);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.res .grid .c{position:relative;overflow:hidden;transition:border-color .5s,background .5s,transform .5s}
+.res .grid .c:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--teal);opacity:.8}
+.res .grid.fim .c{border-color:rgba(21,234,158,.35);background:rgba(21,234,158,.04)}
+.res .c b{font-variant-numeric:tabular-nums}
+.quem .pic{overflow:visible}
+.quem .pic picture:first-child{display:block;overflow:hidden;border-radius:22px}
+.quem .pic img.u{transform:scale(var(--z,1.12));transition:transform .2s linear;will-change:transform}
+.quem .f{opacity:0;transform:translateY(24px);transition:opacity .6s .3s,transform .6s .3s}
+.quem.vivo .f{opacity:1;transform:none}
+.quem .seal{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.quem.vivo .seal{opacity:1;transform:none}.quem.vivo .seal+.seal{transition-delay:.2s}
+.quem .stats b{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.quem .f,.quem .seal{opacity:1;transform:none}.quem .pic img.u{transform:none}}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .res .c{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
@@ -810,11 +829,12 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
     <span class="eyebrow">Uma das escolas que usam a WasFit</span>
     <h2>O que a Central trouxe para a Positiva Acqua <em>nos últimos 48 dias</em></h2>
     <p class="lead">Dinheiro que entrou, contrato renovado e aluno em risco que voltou. Os números saem da própria plataforma, conferidos no EVO.</p>
-    <div class="grid">
-      <div class="c"><b>R$ 16.969</b><span>de mensalidade atrasada recebida</span><small>60 inadimplentes pagaram depois da cobrança da lista</small></div>
-      <div class="c"><b>31</b><span>contratos renovados</span><small>depois do contato da lista de renovação</small></div>
-      <div class="c"><b>130</b><span>alunos em risco de sair voltaram a treinar</span><small>depois do contato da lista de risco de abandono</small></div>
-      <div class="c"><b>1.731</b><span>contatos feitos pela equipe</span><small>todos vindos das listas que a Central montou sozinha a partir do EVO</small></div>
+    <div class="tl48" id="tl48" aria-hidden="true"><span>1º/11</span><div class="ln"><i></i><em>dia <u>0</u></em></div><span>18/12</span></div>
+    <div class="grid" id="resg">
+      <div class="c"><b data-n="16969" data-p="R$ ">R$ 16.969</b><span>de mensalidade atrasada recebida</span><small>60 inadimplentes pagaram depois da cobrança da lista</small></div>
+      <div class="c"><b data-n="31">31</b><span>contratos renovados</span><small>depois do contato da lista de renovação</small></div>
+      <div class="c"><b data-n="130">130</b><span>alunos em risco de sair voltaram a treinar</span><small>depois do contato da lista de risco de abandono</small></div>
+      <div class="c"><b data-n="1731">1.731</b><span>contatos feitos pela equipe</span><small>todos vindos das listas que a Central montou sozinha a partir do EVO</small></div>
     </div>
     <p class="nota">Período: 48 dias usando a plataforma, de 1º/11 a 18/12/2026. E no WhatsApp a IA atendeu 919 interessados nos últimos 30 dias. Como a plataforma conta: só entra quem pagou, voltou a treinar ou renovou em até 5 dias depois da mensagem da equipe, conferido no EVO.</p>
   </div>
@@ -851,9 +871,9 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
       <h2>Feita na borda da piscina, <em>não numa startup.</em></h2>
       <p class="lead">Criamos a WasFit para resolver o nosso problema: interessado perdido no fim de semana, recepção afogada no sábado de matrícula, aluno que some sem ninguém perceber. Testamos dentro das nossas escolas antes de abrir para outras.</p>
       <div class="stats">
-        <div><b>4</b><span>unidades próprias</span></div>
-        <div><b>11</b><span>anos de operação</span></div>
-        <div><b>2</b><span>anos testando a IA em casa</span></div>
+        <div><b data-n="4">4</b><span>unidades próprias</span></div>
+        <div><b data-n="11">11</b><span>anos de operação</span></div>
+        <div><b data-n="2">2</b><span>anos testando a IA em casa</span></div>
       </div>
       <div class="seals">
         <div class="seal"><img src="/assets/img/mgb-credenciado.png" alt="">Credenciadas Gustavo Borges</div>
@@ -939,6 +959,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=17" defer></script>
+<script src="/modelo/modelo.js?v=18" defer></script>
 </body>
 </html>

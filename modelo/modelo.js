@@ -225,3 +225,30 @@ function wfChat(root,passos,aoPasso,alvo){
     if(!('IntersectionObserver' in window)){vis=true;roda();return}
     new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!rodando)roda()},{threshold:.4}).observe(r)});
 })();
+
+// Resultados: a linha dos 48 dias enche e os números sobem junto
+(function(){
+  var g=document.getElementById('resg'),tl=document.getElementById('tl48');if(!g||!tl)return;
+  var bs=[].slice.call(document.querySelectorAll('#resg b[data-n]')),cs=[].slice.call(g.querySelectorAll('.c')),ln=tl.querySelector('i'),em=tl.querySelector('em'),u=tl.querySelector('u');
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(b,v){return (b.dataset.p||'')+Math.round(v).toLocaleString('pt-BR')}
+  function quadro(t){var e=1-Math.pow(1-t,3);ln.style.width=(t*100)+'%';em.style.left=(t*100)+'%';u.textContent=Math.max(1,Math.round(t*48));
+    bs.forEach(function(b){b.textContent=fmt(b,+b.dataset.n*e)});cs.forEach(function(c){c.style.setProperty('--p',(t*100)+'%')})}
+  if(reduz||!('IntersectionObserver' in window)){quadro(1);g.classList.add('fim');return}
+  quadro(0);
+  var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var t0=performance.now(),D=3600;
+    (function f(now){var t=Math.min(1,(now-t0)/D);quadro(t);if(t<1)requestAnimationFrame(f);else g.classList.add('fim')})(t0)},{threshold:.35});
+  io.observe(g);
+})();
+// Quem somos: foto aproxima com a rolagem, números sobem, cartão do Felipe e selos entram
+(function(){
+  var q=document.querySelector('.quem');if(!q)return;
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var img=q.querySelector('img.u'),bs=[].slice.call(q.querySelectorAll('.stats b[data-n]'));
+  if(reduz||!('IntersectionObserver' in window)){q.classList.add('vivo');return}
+  bs.forEach(function(b){b.textContent='0'});
+  new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();q.classList.add('vivo');
+    bs.forEach(function(b){var n=+b.dataset.n,c=0,iv=setInterval(function(){b.textContent=++c;if(c>=n)clearInterval(iv)},Math.max(60,900/n))})},{threshold:.3}).observe(q);
+  var pend=false;function zoom(){pend=false;var r=q.getBoundingClientRect(),h=innerHeight;var t=Math.min(1,Math.max(0,(h-r.top)/(h+r.height)));img.style.setProperty('--z',(1.14-.14*t).toFixed(3))}
+  addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(zoom)}},{passive:true});zoom();
+})();
