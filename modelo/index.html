@@ -429,6 +429,43 @@ footer .wa{color:var(--teal)!important}
 .crm-s .note{margin-top:14px}
 @media(max-width:1200px){.crm-s .grid2{grid-template-columns:262px minmax(0,1fr)}.crm-s .tops{grid-column:1/-1;grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.crm-s .grid2{grid-template-columns:1fr;justify-items:stretch}.crm-s .tops{grid-template-columns:1fr}.crm-s .ph{justify-self:center}}
+
+/* v10: telas da Central recriadas em HTML, legíveis e com dados fictícios */
+.cv-imgs{aspect-ratio:auto;height:470px;font-family:var(--text);color:#0F172A}
+.cv-imgs .tl{position:absolute;inset:0;padding:22px 26px;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;pointer-events:none;display:flex;flex-direction:column;gap:14px}
+.cv-imgs .tl.on{opacity:1;transform:none;pointer-events:auto}
+.tl-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tl-h small{font-size:12.5px;color:#64748B}
+.tl-h h4{font-size:21px;font-weight:700;letter-spacing:-.01em;margin:2px 0 0;color:#0F172A}
+.tl .pill{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:#DCFCE7;color:#166534;white-space:nowrap}
+.tl .pill.r{background:#FEE2E2;color:#B91C1C}
+.tl .pg{height:8px;border-radius:4px;background:#E2E8F0}.tl .pg i{display:block;height:100%;border-radius:4px;background:#10B981}
+.tl-s{font-size:13.5px;color:#475569;margin:0}.tl-s b{color:#B91C1C}
+.tk,.ls,.at{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tk li{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border:1px solid #E2E8F0;border-radius:12px;font-size:15px}
+.tk li span{font-weight:600}.tk li em{font-style:normal;font-size:13px;color:#64748B}
+.tg{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;text-align:center}
+.tg.r{background:#FEE2E2;color:#B91C1C}.tg.a{background:#FEF3C7;color:#92400E}.tg.b{background:#DBEAFE;color:#1D4ED8}.tg.v{background:#EDE9FE;color:#6D28D9}
+.tl .cta{margin-top:auto;align-self:flex-start;background:#10B981;color:#fff;font-weight:700;font-size:15px;padding:11px 20px;border-radius:12px}
+.ls li{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid #E2E8F0;border-radius:12px;font-size:15px;font-weight:600}
+.ls li em{display:block;font-style:normal;font-weight:400;font-size:12.5px;color:#64748B}
+.ls li.ok{background:#F8FAFC;color:#64748B}.ls li.nx{border-color:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.15)}
+.ls .st{font-size:13px;color:#059669;font-weight:600}
+.ls .wa{background:#25D366;color:#fff;font-size:13.5px;padding:7px 14px;border-radius:9px}
+.eq{width:100%;border-collapse:collapse;font-size:15px}
+.eq th{text-align:left;font-size:12px;color:#64748B;font-weight:600;padding:0 10px 8px;border-bottom:1px solid #E2E8F0}
+.eq td{padding:11px 10px;border-bottom:1px solid #F1F5F9;font-weight:500}
+.eq td:first-child{font-weight:700}
+.eq tr.ru td{background:#FEF2F2}.eq tr.ru td:last-child{color:#B91C1C;font-size:13.5px}
+.eq .n{display:inline-block;width:26px;font-variant-numeric:tabular-nums}.eq .n.g{color:#059669}.eq .n.r{color:#DC2626}
+.eq .mb{display:inline-block;vertical-align:middle;width:90px;height:7px;border-radius:4px;background:#E2E8F0;margin-left:8px;overflow:hidden}.eq .mb u{display:block;height:100%;background:#10B981}
+.eq tr.ru .mb u{background:#EF4444}
+.at li{padding:11px 14px 11px 16px;border-radius:12px;background:#FFF7ED;border-left:4px solid #F97316}
+.at li b{display:block;font-size:15.5px;color:#0F172A}.at li span{font-size:13.5px;color:#475569}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kp div{border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px}
+.kp small{font-size:12.5px;color:#64748B;display:block}.kp b{font-size:26px;font-weight:800;color:#059669;display:block;letter-spacing:-.01em}.kp em{font-style:normal;font-size:12.5px;color:#64748B}
+@media(max-width:900px){.cv-imgs{height:auto;min-height:0}.cv-imgs .tl{position:relative;inset:auto;display:none;padding:16px}.cv-imgs .tl.on{display:flex}.tk li{grid-template-columns:96px 1fr}.tk li em{grid-column:2}.eq .mb{display:none}.eq{font-size:14px}.kp b{font-size:21px}.tl-h h4{font-size:18px}}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .res .c{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
@@ -681,22 +718,75 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
     <div class="cv" id="cv">
       <ol class="cv-l">
         <li class="on"><button type="button" data-i="0"><b>Cada pessoa abre o próprio dia</b><span>Quem faltou, quem atrasou, quem não fechou depois da experimental. O mínimo de contatos e um botão para começar.</span><i></i></button></li>
-        <li><button type="button" data-i="1"><b>A mensagem já vem pronta</b><span>Um toque no WhatsApp e o contato fica marcado sozinho.</span><i></i></button></li>
-        <li><button type="button" data-i="2"><b>Quem ficou abaixo do mínimo</b><span>A equipe inteira numa tabela, com o motivo que cada pessoa deu, para você agir cedo.</span><i></i></button></li>
-        <li><button type="button" data-i="3"><b>Só o que precisa de você</b><span>Cobrança, retenção e vendas, cada uma com o que fazer.</span><i></i></button></li>
+        <li><button type="button" data-i="1"><b>A lista já vem pronta</b><span>A pessoa só clica, manda a mensagem do jeito dela e o contato fica marcado.</span><i></i></button></li>
+        <li><button type="button" data-i="2"><b>Quem ficou abaixo do mínimo</b><span>Quem não bateu o mínimo hoje e o motivo que deu, para você agir no mesmo dia.</span><i></i></button></li>
+        <li><button type="button" data-i="3"><b>O que precisa da sua atenção</b><span>A Central compara a equipe e aponta o que está fora: professor que converte menos, recepção que manda menos.</span><i></i></button></li>
         <li><button type="button" data-i="4"><b>No dia seguinte, confere no EVO</b><span>Quem pagou, quem voltou e quem renovou depois do contato, em reais.</span><i></i></button></li>
       </ol>
       <figure class="cv-f">
         <div class="win"><div class="top"><i></i><i></i><i></i><span>wasfit.com.br/gestao</span></div>
           <div class="cv-imgs">
-            <img class="on" src="/assets/img/central-hd-meudia.webp" width="1600" height="708" alt="Tela da Central: o dia de uma consultora, com o mínimo de contatos e o botão para começar" loading="lazy">
-            <img src="/assets/img/central-hd-lista2.webp" width="1600" height="766" alt="Tela da Central: lista de inadimplência com o botão de WhatsApp" loading="lazy">
-            <img src="/assets/img/central-hd-equipe.webp" width="1600" height="570" alt="Tela da Central: tabela da equipe do dia" loading="lazy">
-            <img src="/assets/img/central-hd-painel.webp" width="1600" height="752" alt="Tela da Central: painel do gestor com o que precisa da sua atenção" loading="lazy">
-            <img src="/assets/img/central-hd-retorno.webp" width="1600" height="737" alt="Tela da Central: retorno em reais" loading="lazy">
+            <div class="tl on">
+              <div class="tl-h"><div><small>Sexta, 18/12</small><h4>Bom dia, Bianca</h4></div><span class="pill">3 de 12 contatos</span></div>
+              <div class="pg"><i style="width:25%"></i></div>
+              <p class="tl-s">Sua lista de hoje, montada de noite a partir do EVO</p>
+              <ul class="tk">
+                <li><b class="tg r">Atrasou</b><span>Ana Paula Ribeiro</span><em>2 mensalidades</em></li>
+                <li><b class="tg a">Faltou</b><span>Lucas Moreira</span><em>3 faltas seguidas</em></li>
+                <li><b class="tg b">Experimental</b><span>Pedro Rocha</span><em>fez ontem, não fechou</em></li>
+                <li><b class="tg v">Renovação</b><span>Marina Costa</span><em>plano vence em 5 dias</em></li>
+              </ul>
+              <div class="cta">Começar meu dia →</div>
+            </div>
+            <div class="tl">
+              <div class="tl-h"><div><small>Inadimplência</small><h4>8 pessoas · vence hoje</h4></div><span class="pill">2 enviadas</span></div>
+              <ul class="ls">
+                <li class="ok"><span>Ana Paula Ribeiro<em>2 parcelas</em></span><b class="st">✓ Enviada 08:14</b></li>
+                <li class="ok"><span>Rodrigo Alves<em>1 parcela</em></span><b class="st">✓ Enviada 08:16</b></li>
+                <li class="nx"><span>Fernanda Lima<em>1 parcela</em></span><b class="wa">WhatsApp</b></li>
+                <li><span>Marcos Oliveira<em>3 parcelas</em></span><b class="wa">WhatsApp</b></li>
+                <li><span>Juliana Costa<em>1 parcela</em></span><b class="wa">WhatsApp</b></li>
+              </ul>
+              <p class="tl-s">Um toque abre a conversa da pessoa certa. Quando você manda, o contato fica marcado sozinho.</p>
+            </div>
+            <div class="tl">
+              <div class="tl-h"><div><small>Equipe · hoje às 16h</small><h4>Mínimo do dia: 12 contatos</h4></div></div>
+              <table class="eq">
+                <tr><th>Pessoa</th><th>Contatos</th><th>Motivo</th></tr>
+                <tr><td>Bianca</td><td><b class="n g">14</b><i class="mb"><u style="width:100%"></u></i></td><td>—</td></tr>
+                <tr><td>Júlia</td><td><b class="n">11</b><i class="mb"><u style="width:92%"></u></i></td><td>—</td></tr>
+                <tr class="ru"><td>Camila</td><td><b class="n r">4</b><i class="mb"><u style="width:33%"></u></i></td><td>"Fiquei no balcão a manhã toda"</td></tr>
+                <tr class="ru"><td>Renata</td><td><b class="n r">0</b><i class="mb"><u style="width:0"></u></i></td><td>Não abriu a lista hoje</td></tr>
+              </table>
+              <p class="tl-s"><b>2 pessoas abaixo do mínimo.</b> Dá tempo de agir hoje, não no fim do mês.</p>
+            </div>
+            <div class="tl">
+              <div class="tl-h"><div><small>Painel do gestor</small><h4>Precisa da sua atenção</h4></div><span class="pill r">4</span></div>
+              <ul class="at">
+                <li><b>Prof. Rafael converte 18% das experimentais</b><span>Os outros professores convertem 52%. Vale assistir uma aula dele.</span></li>
+                <li><b>A recepção da tarde mandou 9 mensagens ontem</b><span>A da manhã mandou 41, com a mesma lista.</span></li>
+                <li><b>Camila está abaixo do mínimo há 3 dias</b><span>Motivo dado: balcão cheio. Veja se falta gente no horário.</span></li>
+                <li><b>12 alunos do infantil sem treinar há 2 semanas</b><span>Já estão na lista de risco de amanhã.</span></li>
+              </ul>
+            </div>
+            <div class="tl">
+              <div class="tl-h"><div><small>Resultado da semana · conferido no EVO</small><h4>O que voltou depois do contato</h4></div></div>
+              <div class="kp">
+                <div><small>Mensalidade recebida</small><b>R$ 4.820</b><em>19 pagaram</em></div>
+                <div><small>Voltaram a treinar</small><b>23</b><em>alunos em risco</em></div>
+                <div><small>Renovaram</small><b>7</b><em>contratos</em></div>
+              </div>
+              <table class="eq">
+                <tr><th>Pessoa</th><th>Contatos</th><th>Pagaram</th><th>Voltaram</th></tr>
+                <tr><td>Bianca</td><td>68</td><td>8</td><td>9</td></tr>
+                <tr><td>Júlia</td><td>61</td><td>7</td><td>8</td></tr>
+                <tr><td>Camila</td><td>29</td><td>4</td><td>6</td></tr>
+              </table>
+              <p class="tl-s">Só conta quem pagou, voltou ou renovou em até 5 dias depois da mensagem.</p>
+            </div>
           </div>
         </div>
-        <figcaption>A Central de verdade, com uma escola fictícia · <b>Precisa do EVO.</b> A IA de conversas funciona com ou sem ele.</figcaption>
+        <figcaption>Telas da Central com dados fictícios · <b>Precisa do EVO.</b> A IA de conversas funciona com ou sem ele.</figcaption>
       </figure>
     </div>
   </div>
@@ -837,6 +927,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=14" defer></script>
+<script src="/modelo/modelo.js?v=15" defer></script>
 </body>
 </html>

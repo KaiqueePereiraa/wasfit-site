@@ -184,7 +184,7 @@ function wfChat(root,passos,aoPasso,alvo){
 // Central: cada item troca a tela; roda sozinho enquanto visível, para no clique
 (function(){
   var cv=document.getElementById('cv');if(!cv)return;
-  var lis=[].slice.call(cv.querySelectorAll('.cv-l li')),ims=[].slice.call(cv.querySelectorAll('.cv-imgs img')),at=0,tm,vis=false,parado=false;
+  var lis=[].slice.call(cv.querySelectorAll('.cv-l li')),ims=[].slice.call(cv.querySelectorAll('.cv-imgs .tl')),at=0,tm,vis=false,parado=false;
   var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function vai(i){at=i;lis.forEach(function(l,k){l.classList.toggle('on',k===i);var b=l.querySelector('i');b.style.animation='none';b.offsetWidth;b.style.animation=''});ims.forEach(function(m,k){m.classList.toggle('on',k===i)});agenda()}
   function agenda(){clearTimeout(tm);if(vis&&!parado&&!reduz)tm=setTimeout(function(){vai((at+1)%lis.length)},6000)}
