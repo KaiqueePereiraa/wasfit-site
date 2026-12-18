@@ -118,9 +118,9 @@ section{padding:92px 0;position:relative}
 .fr li:before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--teal)}
 .fr .shot{margin:18px 28px 0;flex:1;min-height:320px;position:relative;border-radius:16px 16px 0 0;overflow:hidden;background:#0b1a29}
 .fr .shot.chat{min-height:0;margin:22px 28px 28px;border-radius:0;background:none;overflow:visible;display:flex;flex-direction:column;align-items:center;gap:14px}
-.fr .shot.chat .tel{display:block;width:min(300px,100%);border-radius:34px;background:#000;padding:9px;box-shadow:0 30px 60px -25px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);transition:transform .2s ease}
+.fr .shot.chat .tel{display:block;width:min(330px,100%);border-radius:34px;background:#000;padding:9px;box-shadow:0 30px 60px -25px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);transition:transform .2s ease}
 .fr .shot.chat .tel:hover{transform:translateY(-3px)}
-.fr .shot.chat img{position:static;width:100%;height:auto;aspect-ratio:900/1599;border-radius:26px;display:block;object-fit:cover}
+.fr .shot.chat video{width:100%;height:auto;aspect-ratio:600/1066;border-radius:26px;display:block;background:#EFE7DE}
 .fr .shot.chat .leg{font-size:13.5px;line-height:1.5;color:var(--muted);text-align:center;max-width:380px;margin:0}
 .fr .shot.chat .leg a{color:var(--teal)}
 .fr .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;position:absolute;inset:0}
@@ -326,7 +326,7 @@ footer a{color:var(--muted);margin-left:18px}
             <li>Etiqueta cada conversa e move o contato no Kanban sozinha</li>
           </ul>
         </div>
-        <div class="shot chat"><a class="tel" href="/assets/img/conversa-1.jpg" target="_blank" rel="noopener" aria-label="Abrir a conversa em tamanho real"><img src="/assets/img/conversa-1.webp" alt="Conversa real da IA com um pai: pergunta para quem é a natação, entende o objetivo, apresenta a escola e a metodologia Gustavo Borges, e já coloca o contato na fila de vendas com a etiqueta Em Espera. Nome e telefone borrados." loading="lazy" width="900" height="1599"></a><p class="leg"><span class="dot"></span> Conversa real · a IA entende o objetivo do pai, apresenta a escola e já move o contato para a fila de vendas. <a href="/assets/img/conversa-1.jpg" target="_blank" rel="noopener">Ver em tamanho real</a></p></div>
+        <div class="shot chat"><div class="tel"><video src="/assets/conversa-ia.mp4" poster="/assets/img/conversa-ia-poster.jpg" autoplay muted loop playsinline preload="metadata" width="600" height="1066" aria-label="Conversa real da IA com um pai: pergunta para quem é a aula, entende o objetivo, move o contato no Kanban e apresenta a escola e a metodologia Gustavo Borges"></video></div><p class="leg"><span class="dot"></span> Conversa real, mensagem por mensagem: a IA entende o objetivo do pai, move o contato no Kanban e apresenta a escola. <a href="/assets/img/conversa-1.jpg" target="_blank" rel="noopener">Ver o print original</a></p></div>
       </article>
       <article class="fr">
         <div class="top">
