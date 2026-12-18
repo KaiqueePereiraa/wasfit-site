@@ -84,8 +84,10 @@ section{padding:92px 0;position:relative}
 .task li.ok{color:#56677a;text-decoration:line-through}
 .task .ilustra{display:block;margin-top:8px;color:#56677a;font-size:9.5px}
 .trust{margin-top:64px;border-top:1px solid var(--line);background:rgba(4,18,27,.35)}
-.trust .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:96px;flex-wrap:wrap}
-.trust .t{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);line-height:1.3}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,auto);align-items:center;justify-content:space-between;gap:20px 24px;min-height:96px;padding-top:18px;padding-bottom:18px}
+@media(max-width:1150px){.trust .wrap{grid-template-columns:repeat(2,auto)}}
+@media(max-width:900px){.trust .t{white-space:normal}}
+.trust .t{display:flex;align-items:center;gap:12px;font-size:13.5px;white-space:nowrap;color:var(--muted);line-height:1.3}
 .trust .t b{display:block;color:var(--ink);font-weight:600}
 .trust img{height:40px;width:auto}
 .trust .evo{background:#fff;border-radius:10px;padding:8px 10px;height:40px}
@@ -302,8 +304,8 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
   <div class="trust">
     <div class="wrap">
-      <div class="t"><img class="evo" src="/assets/img/evo-parceiro.svg" alt="EVO"><span><b>Parceiro oficial EVO</b>lê os dados direto do sistema</span></div>
-      <div class="t"><img src="/assets/img/mgb-credenciado.png" alt="Metodologia Gustavo Borges"><span><b>Metodologia Gustavo Borges</b>treinada dentro de escolas MGB</span></div>
+      <div class="t"><img class="evo" src="/assets/img/evo-parceiro.svg" alt="EVO"><span><b>Parceiro oficial EVO</b>lê os dados direto do EVO</span></div>
+      <div class="t"><img src="/assets/img/mgb-credenciado.png" alt="Metodologia Gustavo Borges"><span><b>Metodologia Gustavo Borges</b>treinada em escolas MGB</span></div>
       <div class="t"><img src="/assets/img/ein-simbolo.png" alt="EIN"><span><b>Lançada no EIN 2026</b>Encontro Internacional de Natação</span></div>
       <div class="t"><span class="num">11</span><span><b>anos com escola própria</b>rede Positiva · 4 unidades</span></div>
     </div>
