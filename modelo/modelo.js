@@ -151,10 +151,10 @@ function wfChat(root,passos,aoPasso,alvo){
 (function(){
   var ph=document.getElementById('ph2'),win=document.getElementById('crm');if(!ph||!win)return;
   var cols=[].slice.call(win.querySelectorAll('.col')),toast=win.querySelector('.toast'),card,tt;
-  function conta(){cols.forEach(function(c){c.querySelector('h5 em').textContent=c.querySelectorAll('.cd').length})}
+  function conta(){cols.forEach(function(c){c.querySelector('.ch em').textContent=c.querySelectorAll('.cd').length})}
   function aviso(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2600)}
   function move(c,msg,tag){
-    var a=card.getBoundingClientRect();var h=cols[c].querySelector('h5');h.after(card);
+    var a=card.getBoundingClientRect();var h=cols[c].querySelector('.ch');h.after(card);
     var b=card.getBoundingClientRect();card.animate([{transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.7,.2,1)'});
     if(msg)card.querySelector('p').textContent=msg;if(tag){var g=card.querySelector('.tg');g.textContent=tag;g.className='tg h'}
     conta();
@@ -164,7 +164,7 @@ function wfChat(root,passos,aoPasso,alvo){
     {h:'Boa noite! Quanto custa a hidro? É pra mim mesma',hr:'21:12',f:function(){
       if(card)card.remove();card=document.createElement('div');card.className='cd vivo';
       card.innerHTML='<div class="c1"><span class="av" style="background:#10B981">RA</span><div><strong>Roberta A.</strong><p>Quanto custa a hidro?</p></div><time>21:12</time></div><div class="c2"><span>#48117</span><span class="tg">Novo</span></div><div class="ab">Abrir chat</div>';
-      cols[0].querySelector('h5').after(card);card.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:400});conta();aviso('Mensagem nova: o cartão nasce em Novo contato')}},
+      cols[0].querySelector('.ch').after(card);card.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:400});conta();aviso('Mensagem nova: o cartão nasce em Novo contato')}},
     {o:1,h:'Boa noite! 😊 Você já faz alguma atividade? Tem algum objetivo, tipo dor nas costas ou condicionamento?',hr:'21:12'},
     {h:'Quero cuidar da coluna, faz tempo que parei',hr:'21:14',f:function(){move(1,'Quer cuidar da coluna','Hidro adulto');aviso('A IA etiqueta "Hidro adulto" e move para Qualificado')}},
     {o:1,h:'A hidro ajuda muito nisso! Horários com vaga:<div class="gr"><div>Ter e Qui · 8h <b>vaga</b></div><div>Ter e Qui · 18h <b>vaga</b></div></div>',hr:'21:14',w:2300,f:function(){move(2,'Recebeu os horários');aviso('Grade enviada: o cartão anda sozinho')}},

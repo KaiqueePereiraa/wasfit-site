@@ -259,7 +259,7 @@ footer .wa{color:var(--teal)!important}
 .hero2 .wrap.palco{display:grid;grid-template-columns:1fr auto 1fr;gap:34px;align-items:center;margin-top:56px;padding-bottom:28px}
 .pf{list-style:none;display:grid;gap:14px}
 .pf.l{justify-items:end;text-align:right}
-.pf li{max-width:270px;border:1px solid var(--line);background:rgba(15,30,48,.7);border-radius:16px;padding:14px 16px;transition:border-color .35s,background .35s,transform .35s,opacity .35s;opacity:.55}
+.pf li{max-width:270px;border:1px solid var(--line);background:rgba(15,30,48,.7);border-radius:16px;padding:14px 16px;transition:border-color .35s,background .35s,transform .35s,opacity .35s;opacity:.85}
 .pf li b{display:block;font-size:15.5px;color:var(--ink)}
 .pf li span{font-size:13.5px;color:var(--muted)}
 .pf li.on{opacity:1;border-color:var(--teal);background:rgba(21,234,158,.08);transform:scale(1.03)}
@@ -307,9 +307,9 @@ footer .wa{color:var(--teal)!important}
 .win .tb .nv{margin-left:auto;background:#1FD69A;color:#06281C;font-weight:600;border-radius:9px;padding:6px 12px}
 .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px;min-height:430px}
 .col{background:rgba(255,255,255,.45);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
-.col h5{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin:0 0 2px;color:#1d1d1f}
-.col h5 i{width:7px;height:7px;border-radius:50%}
-.col h5 em{font-style:normal;font-size:11px;color:#6B7280;background:#E5E8EE;border-radius:6px;padding:0 6px;margin-left:2px}
+.col .ch{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin:0 0 2px;color:#1d1d1f}
+.col .ch i{width:7px;height:7px;border-radius:50%}
+.col .ch em{font-style:normal;font-size:11px;color:#6B7280;background:#E5E8EE;border-radius:6px;padding:0 6px;margin-left:2px}
 .cd{background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 0 0 1px #E8EBF0;font-size:12px;overflow:hidden;will-change:transform}
 .cd .c1{display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:9px 9px 6px;align-items:start}
 .cd .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:11px;color:#fff}
@@ -587,16 +587,16 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
         <div class="top"><i></i><i></i><i></i><span>app.wasfit.com.br/crm</span></div>
         <div class="tb"><div class="seg"><b>Tags</b><u>Filas</u></div><div class="q">Buscar negócios...</div><div class="nv">+ Novo Ticket</div></div>
         <div class="cols">
-          <div class="col" data-c="0"><h5><i style="background:#3B82F6"></i>Novo contato <em>1</em></h5>
+          <div class="col" data-c="0"><div class="ch"><i style="background:#3B82F6"></i>Novo contato <em>1</em></div>
             <div class="cd"><div class="c1"><span class="av" style="background:#8B5CF6">PL</span><div><strong>Paulo L.</strong><p>Tem turma de bebê?</p></div><time>21:58</time></div><div class="c2"><span>#48102</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
           </div>
-          <div class="col" data-c="1"><h5><i style="background:#22C55E"></i>Qualificado <em>1</em></h5>
+          <div class="col" data-c="1"><div class="ch"><i style="background:#22C55E"></i>Qualificado <em>1</em></div>
             <div class="cd"><div class="c1"><span class="av" style="background:#F59E0B">CS</span><div><strong>Carla S.</strong><p>É pro meu filho de 7</p></div><time>20:14</time></div><div class="c2"><span>#48097</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
           </div>
-          <div class="col" data-c="2"><h5><i style="background:#F59E0B"></i>Grade enviada <em>1</em></h5>
+          <div class="col" data-c="2"><div class="ch"><i style="background:#F59E0B"></i>Grade enviada <em>1</em></div>
             <div class="cd"><div class="c1"><span class="av" style="background:#06B6D4">MF</span><div><strong>Marcos F.</strong><p>Vou ver com a esposa</p></div><time>19:40</time></div><div class="c2"><span>#48090</span><span class="tg h">Adulto</span></div><div class="ab">Abrir chat</div></div>
           </div>
-          <div class="col" data-c="3"><h5><i style="background:#EC4899"></i>Em espera <em>1</em></h5>
+          <div class="col" data-c="3"><div class="ch"><i style="background:#EC4899"></i>Em espera <em>1</em></div>
             <div class="cd"><div class="c1"><span class="av" style="background:#64748B">JT</span><div><strong>Juliana T.</strong><p>Sem resposta há 1 dia</p></div><time>Ontem</time></div><div class="c2"><span>#48071</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
           </div>
         </div>
@@ -754,6 +754,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=8" defer></script>
+<script src="/modelo/modelo.js?v=9" defer></script>
 </body>
 </html>
