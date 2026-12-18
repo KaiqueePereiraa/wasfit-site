@@ -8,3 +8,7 @@
   }
   if(tk&&qt){tk.addEventListener('input',calc);qt.addEventListener('input',calc);calc()}
 })();
+(function(){
+  var v=document.querySelector('.demo video');
+  if(v&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
+})();
