@@ -191,3 +191,12 @@ function wfChat(root,passos,aoPasso,alvo){
   lis.forEach(function(l,k){l.querySelector('button').addEventListener('click',function(){parado=true;cv.classList.add('pausa');vai(k)})});
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;cv.classList.toggle('pausa',!vis||parado);agenda()},{threshold:.3}).observe(cv);
 })();
+
+// Cenas da dor: rodam uma vez quando o card aparece; o contador sobe até 40
+(function(){
+  var cs=[].slice.call(document.querySelectorAll('.dor .card'));if(!cs.length||!('IntersectionObserver' in window)){cs.forEach(function(c){c.classList.add('vivo')});return}
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;c.classList.add('vivo');io.unobserve(c);
+    var n=c.querySelector('.cnt');if(n){if(reduz){n.textContent='40';return}var v=0,t=setInterval(function(){v+=2;n.textContent=v;if(v>=40)clearInterval(t)},55)}})},{threshold:.5});
+  cs.forEach(function(c){io.observe(c)});
+})();

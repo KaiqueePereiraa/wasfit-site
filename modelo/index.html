@@ -359,6 +359,35 @@ footer .wa{color:var(--teal)!important}
 .cv-f figcaption b{color:var(--muted);font-weight:600}
 @media(max-width:900px){.tops{gap:0}.tops li{font-size:15px}.crm-s .cab,.dentro .cv{grid-template-columns:1fr;gap:22px}.cv-f{position:static;order:-1}}
 @media(prefers-reduced-motion:reduce){.cv-l li.on i{animation:none;width:100%}.cv-imgs img{transition:none}}
+
+/* v7: mini cenas nos cards da dor (só CSS, rodam quando o card aparece) */
+.cena{height:132px;margin:-6px -6px 18px;border-radius:14px;background:var(--deep);border:1px solid var(--line);padding:12px 14px;position:relative;overflow:hidden;font-size:12px;color:var(--muted)}
+.c1 .cx-h{display:flex;justify-content:space-between;align-items:center;color:var(--ink);font-weight:600;font-size:12.5px}
+.c1 .cnt{background:#25D366;color:#04121B;border-radius:999px;min-width:28px;text-align:center;padding:1px 7px;font-size:12px}
+.c1 .cx-l{display:grid;gap:6px;margin-top:10px}
+.c1 .cx-l span{height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(228,236,244,.16) 0 40%,rgba(228,236,244,.07) 40%);opacity:0;transform:translateY(-8px)}
+.c1 .cx-r{position:absolute;left:14px;bottom:10px;color:#F5B14C;font-size:11.5px}
+.c2 .bl{display:inline-block;max-width:80%;background:#fff;color:#111B21;border-radius:10px;padding:5px 9px;font-size:12px;opacity:0}
+.c2 .bl.o{display:block;margin:6px 0 0 auto;width:max-content;background:#D9FDD3}
+.c2 .vz{text-align:right;font-size:10.5px;color:var(--dim);margin-top:4px;opacity:0}
+.c2 .sr{position:absolute;left:14px;right:14px;bottom:10px;border:1px dashed rgba(245,177,76,.6);color:#F5B14C;border-radius:8px;padding:4px 8px;font-size:11.5px;opacity:0}
+.c3 .br{display:grid;grid-template-columns:88px 1fr 22px;gap:8px;align-items:center;margin-top:10px;color:var(--ink)}
+.c3 .br i{height:12px;border-radius:6px;background:var(--teal);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.c3 .br:nth-child(2) i{background:#F5B14C}
+.c3 .br b{text-align:right}
+.c3 .nv{position:absolute;left:14px;bottom:10px;font-size:11.5px;color:var(--dim)}
+.dor .card.vivo .c1 .cx-l span{animation:cxIn .5s ease-out forwards}
+.dor .card.vivo .c1 .cx-l span:nth-child(2){animation-delay:.5s}.dor .card.vivo .c1 .cx-l span:nth-child(3){animation-delay:1s}.dor .card.vivo .c1 .cx-l span:nth-child(4){animation-delay:1.5s}
+.dor .card.vivo .c2 .bl{animation:cxIn .4s ease-out .2s forwards}
+.dor .card.vivo .c2 .bl.o{animation-delay:1s}
+.dor .card.vivo .c2 .vz{animation:cxIn .4s ease-out 1.9s forwards}
+.dor .card.vivo .c2 .bl:first-child{animation:cxIn .4s ease-out .2s forwards,cxSome 1.2s ease-in 3s forwards}
+.dor .card.vivo .c2 .sr{animation:cxIn .4s ease-out 3.6s forwards}
+.dor .card.vivo .c3 .br i{width:var(--w)}
+.dor .card.vivo .c3 .br:nth-child(2) i{transition-delay:.3s}
+@keyframes cxIn{to{opacity:1;transform:none}}
+@keyframes cxSome{to{opacity:.15;filter:blur(1.5px)}}
+@media(prefers-reduced-motion:reduce){.c1 .cx-l span,.c2 .bl,.c2 .vz,.c2 .sr{opacity:1;transform:none;animation:none!important}.c2 .bl:first-child{opacity:.15}.c3 .br i{width:var(--w);transition:none}}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .res .c{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
@@ -540,9 +569,9 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
     <span class="eyebrow">Onde a matrícula escapa</span>
     <h2>Sua escola tem sistema e equipe. <em>Falta alguém lendo tudo todo dia.</em></h2>
     <div class="dor-grid">
-      <div class="card"><span class="when">Segunda, 8h</span><h3>40 conversas esperando e uma pessoa no balcão.</h3><p>No pico, à noite e no fim de semana, a recepção responde quem dá. Quem esperou demais fecha com outra escola.</p></div>
-      <div class="card"><span class="when">Todo dia</span><h3>Perguntou preço e grade, sumiu, e não ficou registrado em lugar nenhum.</h3><p>Quem só conversou no WhatsApp nunca entra no EVO. Ninguém sabe que ele existiu, então ninguém chama de novo.</p></div>
-      <div class="card"><span class="when">Fim do mês</span><h3>Uma consultora fecha metade do que a outra. E ninguém percebeu.</h3><p>O número está no sistema, mas ninguém tem tempo de abrir, comparar e cobrar.</p></div>
+      <div class="card"><div class="cena c1" aria-hidden="true"><div class="cx-h">WhatsApp da escola <b class="cnt">0</b></div><div class="cx-l"><span></span><span></span><span></span></div><div class="cx-r">1 pessoa no balcão · respondendo…</div></div><span class="when">Segunda, 8h</span><h3>40 conversas esperando e uma pessoa no balcão.</h3><p>No pico, à noite e no fim de semana, a recepção responde quem dá. Quem esperou demais fecha com outra escola.</p></div>
+      <div class="card"><div class="cena c2" aria-hidden="true"><div class="bl">Quanto custa 2x por semana?</div><div class="bl o">R$ 260 no mensal 😊</div><div class="vz">visto · sem resposta</div><div class="sr">Não está no EVO · ninguém vai chamar</div></div><span class="when">Todo dia</span><h3>Perguntou preço e grade, sumiu, e não ficou registrado em lugar nenhum.</h3><p>Quem só conversou no WhatsApp nunca entra no EVO. Ninguém sabe que ele existiu, então ninguém chama de novo.</p></div>
+      <div class="card"><div class="cena c3" aria-hidden="true"><div class="br"><span>Consultora A</span><i style="--w:100%"></i><b>12</b></div><div class="br"><span>Consultora B</span><i style="--w:50%"></i><b>6</b></div><div class="nv">matrículas no mês · ninguém comparou</div></div><span class="when">Fim do mês</span><h3>Uma consultora fecha metade do que a outra. E ninguém percebeu.</h3><p>O número está no sistema, mas ninguém tem tempo de abrir, comparar e cobrar.</p></div>
     </div>
     <div class="conta">
       <div class="in">
@@ -770,6 +799,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=12" defer></script>
+<script src="/modelo/modelo.js?v=13" defer></script>
 </body>
 </html>
