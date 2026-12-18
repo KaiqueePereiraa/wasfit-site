@@ -306,7 +306,7 @@ footer .wa{color:var(--teal)!important}
 .win .tb .seg b{background:#fff;color:#1d1d1f;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .win .tb .q{flex:1;max-width:240px;background:#F1F3F6;border-radius:9px;padding:6px 12px;color:#9CA3AF}
 .win .tb .nv{margin-left:auto;background:#1FD69A;color:#06281C;font-weight:600;border-radius:9px;padding:6px 12px}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px;min-height:430px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;min-height:430px}
 .col{background:rgba(255,255,255,.45);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .col .ch{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin:0 0 2px;color:#1d1d1f}
 .col .ch i{width:7px;height:7px;border-radius:50%}
@@ -327,7 +327,7 @@ footer .wa{color:var(--teal)!important}
 .toast:before{content:"";width:7px;height:7px;border-radius:50%;background:#1FD69A}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1100px){.hero2 .wrap.palco{grid-template-columns:1fr;justify-items:center;gap:18px}.pf{grid-auto-flow:column;grid-template-columns:none;overflow-x:auto;max-width:100%;padding:2px 4px;scrollbar-width:none}.pf.l{justify-items:stretch;text-align:left;order:-1}.pf.r{order:-1}.pf li{min-width:220px}.crm-s .grid2{grid-template-columns:1fr;justify-items:center}.win{width:100%}}
-@media(max-width:700px){.ph{width:300px}.ph .sc{height:540px}.cols{grid-template-columns:repeat(4,200px);overflow-x:auto;scroll-behavior:smooth;min-height:340px}.crm-s .ph{display:none}.pf li{display:none}.pf li.on{display:block}.hero2 .wrap.palco{margin-top:36px}.toast{white-space:normal;width:88%;text-align:left}.win .tb .q{display:none}.nav.min{padding-top:8px}.nav.min .wrap{margin:0 10px;max-width:none}}
+@media(max-width:700px){.ph{width:300px}.ph .sc{height:540px}.cols{grid-template-columns:repeat(3,minmax(0,1fr));overflow-x:auto;scroll-behavior:smooth;min-height:340px}.crm-s .ph{display:none}.pf li{display:none}.pf li.on{display:block}.hero2 .wrap.palco{margin-top:36px}.toast{white-space:normal;width:88%;text-align:left}.win .tb .q{display:none}.nav.min{padding-top:8px}.nav.min .wrap{margin:0 10px;max-width:none}}
 @media(prefers-reduced-motion:reduce){.m,.sys2{animation:none}.nav .wrap{transition:none}}
 
 /* v6: tópicos ao lado do título, Central com itens que trocam a tela */
@@ -418,14 +418,17 @@ footer .wa{color:var(--teal)!important}
 .crm-s .win .tb .q{max-width:150px}
 .crm-s .cols{gap:7px;padding:10px;min-height:440px}
 .crm-s .col{padding:8px;gap:7px}
-.crm-s .cd .c1{grid-template-columns:24px 1fr;gap:7px;padding:8px 8px 5px}
+.crm-s .cd .c1{grid-template-columns:26px 1fr auto;gap:8px;padding:10px 10px 6px}
 .crm-s .cd .av{width:24px;height:24px;font-size:10px}
-.crm-s .cd time{display:none}
 .crm-s .cd strong{font-size:12px}
-.crm-s .cd .c2{padding:0 8px 7px 39px}
-.crm-s .cd .c2 span:first-child{display:none}
+.crm-s .cd .c2{padding:0 10px 8px 41px}
 .crm-s .cd .ab{padding:5px}
 .crm-s .ch{white-space:nowrap;font-size:12px}
+.crm-s .cd .c1{grid-template-columns:26px 1fr}
+.crm-s .cd time,.crm-s .cd .c2 span:first-child{display:none}
+.crm-s .cd p{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.crm-s .cd .c2{padding:0 10px 9px 44px}
+@media(max-width:700px){.crm-s .cols{grid-template-columns:repeat(3,190px)}}
 .crm-s .note{margin-top:14px}
 @media(max-width:1200px){.crm-s .grid2{grid-template-columns:262px minmax(0,1fr)}.crm-s .tops{grid-column:1/-1;grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.crm-s .grid2{grid-template-columns:1fr;justify-items:stretch}.crm-s .tops{grid-template-columns:1fr}.crm-s .ph{justify-self:center}}
@@ -672,12 +675,13 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 <section class="crm-s" id="como">
   <div class="wrap">
     <div class="cab">
-      <span class="eyebrow">No WhatsApp · IA de conversas</span>
+      <span class="eyebrow">O que a WasFit faz pela sua escola</span>
       <h2>Atende como uma consultora <em>da sua escola</em></h2>
     </div>
     <div class="grid2">
       <ul class="tops" id="tops">
-        <li data-t="0">Aprende a grade, os planos e as regras da sua escola</li>
+        <li data-t="0">Apresenta a grade, os horários e as regras da sua escola</li>
+        <li>Apresenta a Metodologia Gustavo Borges, nível, touca e adaptação</li>
         <li data-t="1">Entende para quem é a aula e o objetivo, e agenda a experimental no horário com vaga</li>
         <li data-t="2">Etiqueta cada conversa e move o cartão no Kanban sozinha. Quem some vai para Em espera, com o motivo</li>
         <li data-t="3">No dia seguinte a recepção retoma e arrasta para a próxima coluna</li>
@@ -694,10 +698,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
           <div class="col" data-c="1"><div class="ch"><i style="background:#3B82F6"></i>Retomado <em>1</em></div>
             <div class="cd"><div class="c1"><span class="av" style="background:#06B6D4">MF</span><div><strong>Marcos F.</strong><p>Bom dia, Marcos! Conseguiu…</p></div><time>08:52</time></div><div class="c2"><span>#48090</span><span class="tg h">Adulto</span></div><div class="ab">Abrir chat</div></div>
           </div>
-          <div class="col" data-c="2"><div class="ch"><i style="background:#F59E0B"></i>Respondeu <em>1</em></div>
-            <div class="cd"><div class="c1"><span class="av" style="background:#F59E0B">CS</span><div><strong>Carla S.</strong><p>Pode ser sábado?</p></div><time>08:40</time></div><div class="c2"><span>#48097</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
-          </div>
-          <div class="col" data-c="3"><div class="ch"><i style="background:#22C55E"></i>Matrícula <em>1</em></div>
+          <div class="col" data-c="2"><div class="ch"><i style="background:#22C55E"></i>Matrícula <em>1</em></div>
             <div class="cd"><div class="c1"><span class="av" style="background:#8B5CF6">PL</span><div><strong>Paulo L.</strong><p>Matriculado · bebê</p></div><time>Ontem</time></div><div class="c2"><span>#48102</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
           </div>
         </div>
@@ -927,6 +928,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=16" defer></script>
+<script src="/modelo/modelo.js?v=17" defer></script>
 </body>
 </html>

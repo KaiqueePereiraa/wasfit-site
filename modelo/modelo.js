@@ -176,8 +176,8 @@ function wfChat(root,passos,aoPasso,alvo){
     {s:'Roberta parou de responder',w:2400,f:function(){topo(2);nasce();aviso('Sumiu: a IA põe o cartão em Em espera, com o motivo')}},
     {s:'Dia seguinte · 08:58',w:1400},
     {o:1,rc:1,h:'Bom dia, Roberta! Conseguiu ver os horários da hidro? Terça às 8h ainda tem vaga 😊',hr:'08:58',f:function(){topo(3);arrasta(1,'Recepção mandou mensagem','08:58');aviso('A recepção manda a mensagem e arrasta para a próxima coluna')}},
-    {h:'Bom dia! Quero sim, pode reservar terça 8h',hr:'09:06',f:function(){arrasta(2,'Quer terça às 8h','09:06');aviso('Ela respondeu: o cartão anda para Respondeu')}},
-    {o:1,rc:1,h:'Reservado! Te espero terça às 8h 💙',hr:'09:07',w:2400,f:function(){arrasta(3,'Matrícula na hidro','09:07');aviso('Fechou: Matrícula')}}
+    {h:'Bom dia! Quero sim, pode reservar terça 8h',hr:'09:06',f:function(){card.querySelector('p').textContent='Quer terça às 8h';card.querySelector('time').textContent='09:06';aviso('Ela respondeu e escolheu o horário')}},
+    {o:1,rc:1,h:'Reservado! Te espero terça às 8h 💙',hr:'09:07',w:2400,f:function(){arrasta(2,'Matrícula na hidro','09:07');aviso('Fechou: Matrícula')}}
   ],function(p){if(p.f)p.f()},win);
 })();
 
