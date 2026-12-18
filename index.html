@@ -716,6 +716,16 @@ footer .badges img.evo-logo{background:#fff;border-radius:6px;padding:4px 6px;bo
 .entrar-m a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none}
 .entrar-m a:hover,.entrar-m a:focus-visible{background:var(--surface-2)}
 .entrar-m b{display:block;color:#fff;font-size:14px}.entrar-m small{color:var(--muted);font-size:12.5px}
+/* ============ EIN 2026 ============ */
+.ein .ein-h{display:flex;justify-content:space-between;align-items:flex-end;gap:28px}
+.ein .ein-h .lead{max-width:640px}
+.ein-logo{width:210px;height:auto;opacity:.9;flex:none;margin-bottom:8px}
+.ein-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.ein-grid figure{margin:0;position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:9/16;background:var(--surface)}
+.ein-grid video,.ein-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.ein-grid figcaption{position:absolute;left:10px;top:10px;background:rgba(4,18,27,.75);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ein-grid figcaption i{width:7px;height:7px;border-radius:50%;background:#ff4d4d}
+@media(max-width:860px){.ein .ein-h{flex-direction:column;align-items:flex-start}.ein-logo{width:170px}.ein-grid{grid-template-columns:1fr 1fr}}
 /* ============ HUB: duas frentes + Central de Tarefas (18/12) ============ */
 .frentes .fr-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:30px}
 .fr-card{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:26px 24px}
@@ -874,6 +884,26 @@ footer .badges img.evo-logo{background:#fff;border-radius:6px;padding:4px 6px;bo
     </div>
 </section>
 
+
+<!-- ============ EIN 2026 · prova social (18/12) ============ -->
+<section class="ein crest" style="--crest:var(--navy)" id="ein" data-say="Esse aí era o nosso estande. Cheio o tempo todo.">
+  <div class="wrap">
+    <div class="ein-h">
+      <div class="rv">
+        <span class="label">Lançamento · outubro de 2026</span>
+        <h2>Lançada no EIN 2026, <em>com o estande cheio.</em></h2>
+        <p class="lead">Levamos a WasFit para o Encontro Internacional de Natação. Donos, coordenadores e professores de escolas de natação pararam no estande para conversar com a IA ao vivo, no próprio celular, e ver o Kanban funcionando.</p>
+      </div>
+      <img class="ein-logo rv" src="/assets/img/ein-lockup.png" alt="EIN · Encontro Internacional de Natação" loading="lazy" decoding="async">
+    </div>
+    <div class="ein-grid">
+      <figure class="rv"><video src="/assets/ein-estande.mp4" poster="/assets/img/ein-estande-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo do estande da WasFit no EIN 2026, com visitantes testando a IA"></video><figcaption><i></i> vídeo do estande</figcaption></figure>
+      <figure class="rv"><picture><source srcset="/assets/img/ein-estande-1.webp" type="image/webp"><img src="/assets/img/ein-estande-1.jpg" width="900" height="1600" alt="Visitantes em volta da mesa da WasFit no EIN 2026, testando a IA" loading="lazy" decoding="async"></picture></figure>
+      <figure class="rv"><picture><source srcset="/assets/img/ein-estande-2.webp" type="image/webp"><img src="/assets/img/ein-estande-2.jpg" width="900" height="1600" alt="Movimento no estande da WasFit no EIN 2026" loading="lazy" decoding="async"></picture></figure>
+      <figure class="rv"><picture><source srcset="/assets/img/ein-estande-3.webp" type="image/webp"><img src="/assets/img/ein-estande-3.jpg" width="900" height="1600" alt="Equipe da WasFit mostrando a plataforma para uma visitante no EIN 2026" loading="lazy" decoding="async"></picture></figure>
+    </div>
+  </div>
+</section>
 
 <!-- ============ DA CONVERSA À MATRÍCULA · tese central ============ -->
 <section class="hist crest" style="--crest:var(--navy-deep)" id="historia" data-say="Responder foi só o começo. Olha o que acontece depois.">
