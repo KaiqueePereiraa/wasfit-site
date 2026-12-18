@@ -61,3 +61,42 @@
   });
   if(q.get('testar'))setTimeout(function(){abrir('link_externo')},400);
 })();
+// Perguntas clicáveis: troca a conversa (ilustrativa) no WhatsApp desenhado
+(function(){
+  var box=document.getElementById('qa');if(!box)return;
+  var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var log=box.querySelector('.log'),bts=[].slice.call(box.querySelectorAll('[data-q]')),tm=[];
+  var C=[
+    {q:'Oi! Vocês têm turma pra criança de 4 anos?',a:'Oi! Tem sim 😊 Aos 4 anos ela entra pela adaptação, em turma pequena, e vai trocando de touca conforme evolui. Ela já teve contato com piscina?',t:'Etiqueta: interessado · infantil'},
+    {q:'Quanto fica 2x por semana?',a:'No plano mensal, 2x na semana fica R$ 260. No trimestral sai R$ 235 por mês. Quer que eu veja os horários com vaga pra ela?',t:'Etiqueta: perguntou preço'},
+    {q:'E se ela faltar, tem reposição?',a:'Tem! Avisando até 2h antes, você remarca em outro horário da mesma semana, direto aqui pelo WhatsApp.',t:'Dúvida respondida · sem chamar a recepção'},
+    {q:'Precisa de atestado?',a:'Precisa do atestado dermatológico, válido por 6 meses. Pode mandar a foto aqui que eu já deixo no cadastro 👍',t:'Etiqueta: documentos'},
+    {q:'Vocês têm hidro pra adulto? É pra minha mãe',a:'Temos! Hidroginástica terça e quinta às 8h e às 18h. Quer marcar uma aula experimental pra ela essa semana?',t:'Experimental oferecida · movido no Kanban'}
+  ];
+  function el(c,h){var d=document.createElement('div');d.className=c;d.innerHTML=h;return d}
+  function limpa(){tm.forEach(clearTimeout);tm=[];log.innerHTML=''}
+  function toca(i){
+    limpa();bts.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-q')==i?'true':'false')});
+    var c=C[i];log.appendChild(el('b in',c.q));
+    if(reduz){log.appendChild(el('b out','<em>IA da escola</em>'+c.a));log.appendChild(el('sys',c.t));return}
+    tm.push(setTimeout(function(){log.appendChild(el('dots','<span></span><span></span><span></span>'))},450));
+    tm.push(setTimeout(function(){var d=log.querySelector('.dots');if(d)d.remove();log.appendChild(el('b out','<em>IA da escola</em>'+c.a))},1500));
+    tm.push(setTimeout(function(){log.appendChild(el('sys',c.t))},2150));
+  }
+  bts.forEach(function(b){b.addEventListener('click',function(){toca(+b.getAttribute('data-q'));window.dataLayer&&window.dataLayer.push({event:'pergunta_ia',q:b.textContent})})});
+  var foi=false;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!foi){foi=true;toca(0);o.disconnect()}},{threshold:.4}).observe(box)}else toca(0);
+})();
+// Kanban: o cartão da Mariana anda quando a faixa aparece
+(function(){
+  var kb=document.getElementById('kb');if(!kb)return;
+  var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cols=[].slice.call(kb.querySelectorAll('.kb-col')),tm=[];
+  function roda(){
+    tm.forEach(clearTimeout);tm=[];cols.forEach(function(c){c.classList.remove('on','foi')});
+    if(reduz){cols.forEach(function(c,i){c.classList.add(i===2?'on':'foi')});return}
+    cols.forEach(function(c,i){tm.push(setTimeout(function(){if(i>0)cols[i-1].classList.replace('on','foi');c.classList.add('on')},300+i*1700))});
+  }
+  document.getElementById('kbDe').addEventListener('click',roda);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){roda();o.disconnect()}},{threshold:.35}).observe(kb)}else roda();
+})();
