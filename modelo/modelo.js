@@ -252,3 +252,18 @@ function wfChat(root,passos,aoPasso,alvo){
   var pend=false;function zoom(){pend=false;var r=q.getBoundingClientRect(),h=innerHeight;var t=Math.min(1,Math.max(0,(h-r.top)/(h+r.height)));img.style.setProperty('--z',(1.14-.14*t).toFixed(3))}
   addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(zoom)}},{passive:true});zoom();
 })();
+
+// Raio-X: prévia do diagnóstico vai revelando onde a escola perde matrícula (loop enquanto visível)
+(function(){
+  var sc=document.getElementById('scan');if(!sc)return;
+  var lis=[].slice.call(sc.querySelectorAll('li')),bar=sc.querySelector('.sc-bar i'),st=sc.querySelector('.sc-st'),tm=[],vis=false,rod=false;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){lis.forEach(function(l){l.classList.add('on')});bar.style.width='100%';sc.classList.add('ok');st.textContent='4 pontos de perda';return}
+  function ciclo(){if(!vis){rod=false;return}rod=true;tm.forEach(clearTimeout);tm=[];
+    lis.forEach(function(l){l.classList.remove('on')});sc.classList.remove('ok');sc.classList.add('run');st.textContent='analisando…';
+    bar.style.transition='none';bar.style.width='0';bar.offsetWidth;bar.style.transition='width 4.4s linear';bar.style.width='100%';
+    lis.forEach(function(l,k){tm.push(setTimeout(function(){l.classList.add('on')},900+k*1000))});
+    tm.push(setTimeout(function(){sc.classList.remove('run');sc.classList.add('ok');st.textContent='4 pontos de perda'},4600));
+    tm.push(setTimeout(ciclo,9500))}
+  if(!('IntersectionObserver' in window)){vis=true;ciclo();return}
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!rod)ciclo()},{threshold:.35}).observe(sc);
+})();

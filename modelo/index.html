@@ -498,6 +498,30 @@ footer .wa{color:var(--teal)!important}
 .quem.vivo .seal{opacity:1;transform:none}.quem.vivo .seal+.seal{transition-delay:.2s}
 .quem .stats b{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.quem .f,.quem .seal{opacity:1;transform:none}.quem .pic img.u{transform:none}}
+
+/* v13: Raio-X com botão grande e prévia animada do diagnóstico */
+.rx-box{grid-template-columns:1fr 1fr;align-items:start}
+.rx-box .steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.btn.btn-xl{font-size:20px;padding:20px 34px;border-radius:16px}
+.btn.btn-xl small{font-size:13px}
+.btn.btn-xl{animation:rxPulse 2.6s ease-in-out infinite}
+@keyframes rxPulse{0%,100%{box-shadow:0 0 0 0 rgba(21,234,158,.45)}50%{box-shadow:0 0 0 12px rgba(21,234,158,0)}}
+.scan{background:#fff;color:#0F172A;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.sc-h{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.sc-st{font-size:12.5px;font-weight:600;color:#0369A1;background:#E0F2FE;padding:4px 11px;border-radius:999px}
+.scan.ok .sc-st{color:#B91C1C;background:#FEE2E2}
+.sc-bar{height:6px;border-radius:3px;background:#E2E8F0;margin:12px 0 14px;overflow:hidden}.sc-bar i{display:block;height:100%;width:0;background:#10B981}
+.scan ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.scan li{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:10px 14px;border:1px solid #E2E8F0;border-radius:12px;opacity:.25;filter:blur(3px);transition:opacity .5s,filter .5s,border-color .5s,background .5s}
+.scan li.on{opacity:1;filter:none;border-color:#FECACA;background:#FEF2F2}
+.scan li small{font-size:13px;color:#475569}.scan li b{grid-row:span 2;align-self:center;font-size:20px;color:#DC2626;font-variant-numeric:tabular-nums}
+.scan li em{font-style:normal;font-size:12.5px;color:#64748B}
+.sc-f{font-size:12px;color:#64748B;margin:12px 0 0}
+.scan:after{content:"";position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(180deg,transparent,rgba(16,185,129,.18),transparent);pointer-events:none}
+.scan.run:after{animation:scanY 1.6s linear infinite}
+@keyframes scanY{to{top:100%}}
+@media(max-width:900px){.rx-box{grid-template-columns:1fr}.rx-box .steps{grid-template-columns:1fr}.btn.btn-xl{width:100%;font-size:18px;padding:18px 22px}}
+@media(prefers-reduced-motion:reduce){.btn.btn-xl{animation:none}.scan li{opacity:1;filter:none}}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .res .c{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
@@ -916,7 +940,18 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
         <span class="eyebrow">Próximo passo</span>
         <h2>Comece pelo <em>Raio-X da escola.</em></h2>
         <p class="lead">30 minutos por vídeo com a nossa equipe. Você sai sabendo onde a sua escola perde matrícula, mesmo que não feche nada com a gente.</p>
-        <div class="ctas"><a class="btn btn-p" href="/raio-x/"><span>Agendar meu Raio-X<small>escolha o horário na hora</small></span></a></div>
+        <div class="ctas"><a class="btn btn-p btn-xl" href="/raio-x/"><span>Agendar meu Raio-X →<small>escolha o horário na hora · 30 min por vídeo</small></span></a></div>
+      </div>
+      <div class="scan" id="scan" aria-hidden="true">
+        <div class="sc-h"><b>Raio-X · Escola Exemplo</b><span class="sc-st">analisando…</span></div>
+        <div class="sc-bar"><i></i></div>
+        <ul>
+          <li><small>WhatsApp no sábado</small><b>3h 40min</b><em>para a primeira resposta</em></li>
+          <li><small>Interessados sem retorno</small><b>27 no mês</b><em>perguntaram preço e sumiram</em></li>
+          <li><small>Experimentais que não viraram matrícula</small><b>41%</b><em>ninguém chamou no dia seguinte</em></li>
+          <li><small>Alunos em risco de sair</small><b>38</b><em>faltaram 2 semanas seguidas</em></li>
+        </ul>
+        <p class="sc-f">Exemplo fictício do que você leva do Raio-X</p>
       </div>
       <ol class="steps">
         <li><div><b>Raio-X, 30 min</b><span>Olhamos como a escola atende, vende e cobra hoje.</span></div></li>
@@ -959,6 +994,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=18" defer></script>
+<script src="/modelo/modelo.js?v=19" defer></script>
 </body>
 </html>
