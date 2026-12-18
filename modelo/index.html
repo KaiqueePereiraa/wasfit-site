@@ -259,9 +259,9 @@ footer .wa{color:var(--teal)!important}
 .hero2 .wrap.palco{display:grid;grid-template-columns:1fr auto 1fr;gap:34px;align-items:center;margin-top:56px;padding-bottom:28px}
 .pf{list-style:none;display:grid;gap:14px}
 .pf.l{justify-items:end;text-align:right}
-.pf li{max-width:270px;border:1px solid var(--line);background:rgba(15,30,48,.7);border-radius:16px;padding:14px 16px;transition:border-color .35s,background .35s,transform .35s,opacity .35s;opacity:.85}
+.pf li{width:380px;max-width:100%;border:1px solid var(--line);background:rgba(15,30,48,.7);border-radius:16px;padding:14px 16px;transition:border-color .35s,background .35s,transform .35s,opacity .35s;opacity:.85}
 .pf li b{display:block;font-size:15.5px;color:var(--ink)}
-.pf li span{font-size:13.5px;color:var(--muted)}
+.pf li span{display:block;font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:3px}
 .pf li.on{opacity:1;border-color:var(--teal);background:rgba(21,234,158,.08);transform:scale(1.03)}
 .pf li.on b{color:var(--teal)}
 .ph{width:330px;border-radius:46px;background:#05080c;padding:10px;box-shadow:0 50px 90px -35px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1);position:relative}
@@ -329,6 +329,36 @@ footer .wa{color:var(--teal)!important}
 @media(max-width:1100px){.hero2 .wrap.palco{grid-template-columns:1fr;justify-items:center;gap:18px}.pf{grid-auto-flow:column;grid-template-columns:none;overflow-x:auto;max-width:100%;padding:2px 4px;scrollbar-width:none}.pf.l{justify-items:stretch;text-align:left;order:-1}.pf.r{order:-1}.pf li{min-width:220px}.crm-s .grid2{grid-template-columns:1fr;justify-items:center}.win{width:100%}}
 @media(max-width:700px){.ph{width:300px}.ph .sc{height:540px}.cols{grid-template-columns:repeat(4,200px);overflow-x:auto;scroll-behavior:smooth;min-height:340px}.crm-s .ph{display:none}.pf li{display:none}.pf li.on{display:block}.hero2 .wrap.palco{margin-top:36px}.toast{white-space:normal;width:88%;text-align:left}.win .tb .q{display:none}.nav.min{padding-top:8px}.nav.min .wrap{margin:0 10px;max-width:none}}
 @media(prefers-reduced-motion:reduce){.m,.sys2{animation:none}.nav .wrap{transition:none}}
+
+/* v6: tópicos ao lado do título, Central com itens que trocam a tela */
+.crm-s .cab{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.tops{list-style:none;display:grid;gap:10px}
+.tops li{display:flex;gap:12px;font-size:15.5px;color:var(--muted);padding:8px 14px;border-radius:12px;border:1px solid transparent;transition:color .3s,background .3s,border-color .3s}
+.tops li:before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--teal);opacity:.5;transition:opacity .3s}
+.tops li.on{color:var(--ink);background:rgba(21,234,158,.07);border-color:rgba(21,234,158,.35)}
+.tops li.on:before{opacity:1}
+.dentro .cv{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start;margin-top:40px}
+.cv-l{list-style:none;display:grid;gap:8px}
+.cv-l button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(15,30,48,.55);position:relative;overflow:hidden;transition:background .3s,border-color .3s}
+.cv-l button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.cv-l b{display:block;font-size:16.5px;color:var(--ink)}
+.cv-l span{display:block;font-size:14px;color:var(--muted);margin-top:4px;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .3s}
+.cv-l li.on button{background:var(--surface-2);border-color:rgba(21,234,158,.45)}
+.cv-l li.on b{color:var(--teal)}
+.cv-l li.on span{max-height:120px;opacity:1}
+.cv-l i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--teal)}
+.cv-l li.on i{animation:cvBar 6s linear forwards}
+.cv.pausa .cv-l li.on i{animation-play-state:paused}
+@keyframes cvBar{to{width:100%}}
+.cv-f{margin:0;position:sticky;top:90px}
+.cv-f .win{background:#fff}
+.cv-imgs{position:relative;aspect-ratio:1600/770;background:#fff}
+.cv-imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top center;opacity:0;transform:scale(.985);transition:opacity .45s,transform .45s}
+.cv-imgs img.on{opacity:1;transform:none}
+.cv-f figcaption{font-size:13px;color:var(--dim);margin-top:12px}
+.cv-f figcaption b{color:var(--muted);font-weight:600}
+@media(max-width:900px){.tops{gap:0}.tops li{font-size:15px}.crm-s .cab,.dentro .cv{grid-template-columns:1fr;gap:22px}.cv-f{position:static;order:-1}}
+@media(prefers-reduced-motion:reduce){.cv-l li.on i{animation:none;width:100%}.cv-imgs img{transition:none}}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .res .c{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
@@ -485,7 +515,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   <div class="wrap palco">
     <ul class="pf l">
       <li data-k="0"><b>Responde em segundos</b><span>24 horas, inclusive sábado à noite</span></li>
-      <li data-k="1"><b>Fala a língua da MGB</b><span>entende idade, nível e touca, e explica a Metodologia Gustavo Borges</span></li>
+      <li data-k="1"><b>Fala a língua da MGB</b><span>idade, nível e touca da Metodologia Gustavo Borges</span></li>
     </ul>
     <div class="ph" id="ph1" aria-label="Demonstração: conversa da IA com uma mãe no WhatsApp"><div class="sc"><div class="bar"><i style="background:#F59E0B">FM</i><div>Fernanda M.<small>online</small></div></div><div class="log" aria-live="off"></div><div class="in-bar"><span>Mensagem</span><em></em></div></div></div>
     <ul class="pf r">
@@ -529,60 +559,25 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </section>
 
-<!-- 3 · COMO FUNCIONA: duas frentes, cada uma com uma imagem -->
-<section class="como" id="como">
-  <div class="wrap">
-    <span class="eyebrow">Como funciona</span>
-    <h2>O que a WasFit faz <em>pela sua escola</em></h2>
-    <p class="lead">A IA traz o interessado. A Central garante que a equipe faça o resto: retorno, cobrança, quem sumiu.</p>
-    <div class="two">
-      <article class="fr">
-        <div class="top">
-          <span class="k">No WhatsApp · IA de conversas</span>
-          <h3>Atende como uma consultora da sua escola</h3>
-          <p>Liga no WhatsApp que a escola já usa e fala a língua da natação: touca, nível, experimental, reposição.</p>
-          <ul>
-            <li>Aprende a grade, os planos e as regras da sua escola</li>
-            <li>Entende para quem é a aula e o objetivo, e agenda a experimental no horário com vaga</li>
-            <li>Etiqueta cada conversa e move o contato no funil (Kanban) sozinha</li>
-            <li>Com o EVO, também cobra quem está em atraso e chama quem sumiu há 7 dias</li>
-          </ul>
-        </div>
-        <div class="shot chat">
-          <div class="tel"><img src="/assets/img/conversa-1.webp" width="900" height="1599" alt="Conversa real da IA no WhatsApp de uma escola de natação: ela se apresenta, pergunta para quem é a aula e o objetivo, explica a metodologia e oferece os detalhes dos planos" loading="lazy"></div>
-          <p class="leg">Conversa real da IA com um interessado. Nome e número escondidos.</p>
-        </div>
-      </article>
-      <article class="fr">
-        <div class="top">
-          <span class="k">Na equipe · Central de Tarefas</span>
-          <h3>Toda manhã, uma lista para cada pessoa</h3>
-          <p>De noite a Central lê o seu EVO. De manhã cada pessoa da equipe abre a própria lista.</p>
-          <ul>
-            <li>Quem faltou, quem atrasou, quem não fechou depois da experimental</li>
-            <li>Cada tarefa já vem com a mensagem pronta para enviar</li>
-            <li>No dia seguinte confere no EVO se a tarefa deu resultado</li>
-            <li>Mostra quem ficou abaixo do mínimo do dia e o motivo que a pessoa deu, para você agir cedo</li>
-          </ul>
-          <p class="req">Precisa do EVO. A IA de conversas funciona com ou sem ele.</p>
-        </div>
-        <div class="shot real">
-          <img src="/assets/img/central-hd-meudia.webp" width="1600" height="708" alt="Tela da Central: o dia de uma consultora, com o mínimo de contatos e o botão para começar a lista" loading="lazy">
-          <img src="/assets/img/central-hd-lista.webp" width="1600" height="515" alt="Tela da Central: a lista de inadimplência com o botão de WhatsApp que manda a mensagem pronta" loading="lazy">
-          <span class="ilustra">A Central de verdade · dados fictícios</span>
-        </div>
-      </article>
-    </div>
 
-  </div>
-</section>
 
 <!-- 3b · KANBAN: a conversa anda e o cartão anda junto -->
-<section class="crm-s" id="kanban">
+<section class="crm-s" id="como">
   <div class="wrap">
-    <span class="eyebrow">Ninguém some sem retorno</span>
-    <h2>O interessado sumiu? <em>Vai para Em espera</em></h2>
-    <p class="lead">Quando a pessoa para de responder, a IA coloca o cartão na primeira coluna do Kanban, com etiqueta e motivo. No dia seguinte a recepção manda a mensagem e arrasta para a próxima coluna.</p>
+    <div class="cab">
+      <div>
+        <span class="eyebrow">No WhatsApp · IA de conversas</span>
+        <h2>Atende como uma consultora <em>da sua escola</em></h2>
+        <p class="lead">Liga no WhatsApp que a escola já usa e fala a língua da natação: touca, nível, experimental, reposição. Quem some não se perde: vai para Em espera e a recepção retoma no dia seguinte.</p>
+      </div>
+      <ul class="tops" id="tops">
+        <li data-t="0">Aprende a grade, os planos e as regras da sua escola</li>
+        <li data-t="1">Entende para quem é a aula e o objetivo, e agenda a experimental no horário com vaga</li>
+        <li data-t="2">Etiqueta cada conversa e move o cartão no Kanban sozinha. Quem some vai para Em espera, com o motivo</li>
+        <li data-t="3">No dia seguinte a recepção retoma e arrasta para a próxima coluna</li>
+        <li>Com o EVO, também cobra quem está em atraso e chama quem sumiu há 7 dias</li>
+      </ul>
+    </div>
     <div class="grid2">
       <div class="ph" id="ph2" aria-label="Demonstração: conversa com a Roberta no WhatsApp"><div class="sc"><div class="bar"><i style="background:#10B981">RA</i><div>Roberta A.<small>online</small></div></div><div class="log" aria-live="off"></div><div class="in-bar"><span>Mensagem</span><em></em></div></div></div>
       <div class="win" id="crm" aria-label="Demonstração do Kanban da WasFit com dados fictícios">
@@ -613,11 +608,30 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 <!-- 3a · A CENTRAL POR DENTRO: telas reais -->
 <section class="dentro" id="por-dentro">
   <div class="wrap">
-    <span class="eyebrow">A Central por dentro</span>
-    <h2>Como a sua equipe <em>vê a Central todo dia</em></h2>
-    <p class="lead">O dia de cada consultora, a lista pronta, o que precisa de você e quanto voltou em reais.</p>
-    <video data-src="/assets/central-hd.mp4" poster="/assets/img/central-hd-poster.webp" muted loop playsinline preload="none" width="1600" height="1000" aria-label="Vídeo de 24 segundos com as telas da Central de Tarefas: o dia da consultora, a lista de inadimplência, o painel do gestor, a equipe do dia e o retorno em reais"></video>
-    <p class="leg">O sistema de verdade da Central de Tarefas, rodando com uma escola fictícia para proteger os dados dos alunos.</p>
+    <span class="eyebrow">Na equipe · Central de Tarefas</span>
+    <h2>Toda manhã, <em>uma lista para cada pessoa</em></h2>
+    <p class="lead">De noite a Central lê o seu EVO. De manhã cada pessoa da equipe abre a própria lista, e você vê só o que precisa de você.</p>
+    <div class="cv" id="cv">
+      <ol class="cv-l">
+        <li class="on"><button type="button" data-i="0"><b>Cada pessoa abre o próprio dia</b><span>Quem faltou, quem atrasou, quem não fechou depois da experimental. O mínimo de contatos e um botão para começar.</span><i></i></button></li>
+        <li><button type="button" data-i="1"><b>A mensagem já vem pronta</b><span>Um toque no WhatsApp e o contato fica marcado sozinho.</span><i></i></button></li>
+        <li><button type="button" data-i="2"><b>Quem ficou abaixo do mínimo</b><span>A equipe inteira numa tabela, com o motivo que cada pessoa deu, para você agir cedo.</span><i></i></button></li>
+        <li><button type="button" data-i="3"><b>Só o que precisa de você</b><span>Cobrança, retenção e vendas, cada uma com o que fazer.</span><i></i></button></li>
+        <li><button type="button" data-i="4"><b>No dia seguinte, confere no EVO</b><span>Quem pagou, quem voltou e quem renovou depois do contato, em reais.</span><i></i></button></li>
+      </ol>
+      <figure class="cv-f">
+        <div class="win"><div class="top"><i></i><i></i><i></i><span>wasfit.com.br/gestao</span></div>
+          <div class="cv-imgs">
+            <img class="on" src="/assets/img/central-hd-meudia.webp" width="1600" height="708" alt="Tela da Central: o dia de uma consultora, com o mínimo de contatos e o botão para começar" loading="lazy">
+            <img src="/assets/img/central-hd-lista2.webp" width="1600" height="766" alt="Tela da Central: lista de inadimplência com o botão de WhatsApp" loading="lazy">
+            <img src="/assets/img/central-hd-equipe.webp" width="1600" height="570" alt="Tela da Central: tabela da equipe do dia" loading="lazy">
+            <img src="/assets/img/central-hd-painel.webp" width="1600" height="752" alt="Tela da Central: painel do gestor com o que precisa da sua atenção" loading="lazy">
+            <img src="/assets/img/central-hd-retorno.webp" width="1600" height="737" alt="Tela da Central: retorno em reais" loading="lazy">
+          </div>
+        </div>
+        <figcaption>A Central de verdade, com uma escola fictícia · <b>Precisa do EVO.</b> A IA de conversas funciona com ou sem ele.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -756,6 +770,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=11" defer></script>
+<script src="/modelo/modelo.js?v=12" defer></script>
 </body>
 </html>

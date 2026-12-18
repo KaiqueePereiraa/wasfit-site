@@ -167,14 +167,27 @@ function wfChat(root,passos,aoPasso,alvo){
     cols[0].querySelector('.ch').after(card);card.animate([{opacity:0,transform:'translateY(-12px) scale(.94)'},{opacity:1,transform:'none'}],{duration:450});conta();
     var box=win.querySelector('.cols');box.scrollTo&&box.scrollTo({left:0,behavior:'smooth'});
   }
+  var tops=[].slice.call(document.querySelectorAll('#tops li[data-t]'));
+  function topo(n){tops.forEach(function(l){l.classList.toggle('on',+l.dataset.t===n)})}
   function arrasta(c,msg,hora){card.classList.add('arr');setTimeout(function(){move(c,msg);if(hora)card.querySelector('time').textContent=hora;setTimeout(function(){card.classList.remove('arr')},650)},350)}
   wfChat(ph,[
-    {h:'Boa noite! Quanto custa a hidro? É pra mim mesma',hr:'21:12',f:function(){if(card){card.remove();card=null;conta()}}},
-    {o:1,h:'Boa noite! 😊 A hidro é ótima pra começar. Horários com vaga:<div class="gr"><div>Ter e Qui · 8h <b>vaga</b></div><div>Ter e Qui · 18h <b>vaga</b></div></div>',hr:'21:12',w:2300},
-    {s:'Roberta parou de responder',w:2400,f:function(){nasce();aviso('Sumiu: a IA põe o cartão em Em espera, com o motivo')}},
+    {h:'Boa noite! Quanto custa a hidro? É pra mim mesma',hr:'21:12',f:function(){if(card){card.remove();card=null;conta()}topo(1)}},
+    {o:1,h:'Boa noite! 😊 A hidro é ótima pra começar. Horários com vaga:<div class="gr"><div>Ter e Qui · 8h <b>vaga</b></div><div>Ter e Qui · 18h <b>vaga</b></div></div>',hr:'21:12',w:2300,f:function(){topo(0)}},
+    {s:'Roberta parou de responder',w:2400,f:function(){topo(2);nasce();aviso('Sumiu: a IA põe o cartão em Em espera, com o motivo')}},
     {s:'Dia seguinte · 08:58',w:1400},
-    {o:1,rc:1,h:'Bom dia, Roberta! Conseguiu ver os horários da hidro? Terça às 8h ainda tem vaga 😊',hr:'08:58',f:function(){arrasta(1,'Recepção mandou mensagem','08:58');aviso('A recepção manda a mensagem e arrasta para a próxima coluna')}},
+    {o:1,rc:1,h:'Bom dia, Roberta! Conseguiu ver os horários da hidro? Terça às 8h ainda tem vaga 😊',hr:'08:58',f:function(){topo(3);arrasta(1,'Recepção mandou mensagem','08:58');aviso('A recepção manda a mensagem e arrasta para a próxima coluna')}},
     {h:'Bom dia! Quero sim, pode reservar terça 8h',hr:'09:06',f:function(){arrasta(2,'Quer terça às 8h','09:06');aviso('Ela respondeu: o cartão anda para Respondeu')}},
     {o:1,rc:1,h:'Reservado! Te espero terça às 8h 💙',hr:'09:07',w:2400,f:function(){arrasta(3,'Matrícula na hidro','09:07');aviso('Fechou: Matrícula')}}
   ],function(p){if(p.f)p.f()},win);
+})();
+
+// Central: cada item troca a tela; roda sozinho enquanto visível, para no clique
+(function(){
+  var cv=document.getElementById('cv');if(!cv)return;
+  var lis=[].slice.call(cv.querySelectorAll('.cv-l li')),ims=[].slice.call(cv.querySelectorAll('.cv-imgs img')),at=0,tm,vis=false,parado=false;
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function vai(i){at=i;lis.forEach(function(l,k){l.classList.toggle('on',k===i);var b=l.querySelector('i');b.style.animation='none';b.offsetWidth;b.style.animation=''});ims.forEach(function(m,k){m.classList.toggle('on',k===i)});agenda()}
+  function agenda(){clearTimeout(tm);if(vis&&!parado&&!reduz)tm=setTimeout(function(){vai((at+1)%lis.length)},6000)}
+  lis.forEach(function(l,k){l.querySelector('button').addEventListener('click',function(){parado=true;cv.classList.add('pausa');vai(k)})});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;cv.classList.toggle('pausa',!vis||parado);agenda()},{threshold:.3}).observe(cv);
 })();
