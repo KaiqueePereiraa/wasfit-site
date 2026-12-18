@@ -109,3 +109,65 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,irm=[].slice.call(el.parentNode.children).filter(function(x){return x.classList.contains('rv')&&!x.classList.contains('in')});el.style.transitionDelay=Math.min(irm.indexOf(el),4)*90+'ms';el.classList.add('in');io.unobserve(el)}})},{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){e.classList.add('rv');io.observe(e)});
 })();
+// Menu: grande no topo, vira janelinha flutuante ao rolar
+(function(){
+  var nav=document.querySelector('.nav');if(!nav)return;
+  function f(){nav.classList.toggle('min',window.scrollY>40)}
+  window.addEventListener('scroll',f,{passive:true});f();
+})();
+// Celular que conversa sozinho (demonstração com nomes fictícios)
+function wfChat(root,passos,aoPasso,alvo){
+  var log=root.querySelector('.log'),tm=[],reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(c,h){var d=document.createElement('div');d.className=c;d.innerHTML=h;log.appendChild(d);while(log.children.length>14)log.removeChild(log.firstChild);return d}
+  function roda(){
+    tm.forEach(clearTimeout);tm=[];log.innerHTML='';var t=600;
+    passos.forEach(function(p,i){
+      if(p.o&&!reduz){var d0=t;tm.push(setTimeout(function(){el('dig','<span></span><span></span><span></span>')},d0));t+=900}
+      tm.push(setTimeout(function(){var d=log.querySelector('.dig');if(d)d.remove();
+        if(p.s)el('sys2',p.s);else el('m '+(p.o?'o':'i'),(p.o?'<span class="who">IA da escola</span>':'')+p.h+'<small>'+p.hr+'</small>');
+        if(aoPasso)aoPasso(p,i)},t));
+      t+=p.w||1700;
+    });
+    tm.push(setTimeout(roda,t+4000));
+  }
+  var vis=false,ok=false;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!ok){ok=true;roda()}vis=v},{threshold:.25}).observe(alvo||root)}else roda();
+}
+(function(){
+  var ph=document.getElementById('ph1');if(!ph)return;
+  var lis=[].slice.call(document.querySelectorAll('.palco .pf li'));
+  function acende(k){lis.forEach(function(l){l.classList.toggle('on',+l.dataset.k===k)})}
+  wfChat(ph,[
+    {h:'Oi! Vocês têm natação pra criança de 5 anos?',hr:'22:47',k:0},
+    {o:1,h:'Oi! Temos sim 😊 Ela já teve contato com piscina ou vai começar agora?',hr:'22:47',k:0},
+    {h:'Nunca nadou, mas adora água',hr:'22:48',k:1},
+    {o:1,h:'Perfeito! Aos 5 anos sem experiência ela entra na turma de adaptação. Os horários com vaga esta semana:<div class="gr"><div>Seg e Qua · 17h <b>2 vagas</b></div><div>Ter e Qui · 9h <b>1 vaga</b></div><div>Sábado · 10h <b>3 vagas</b></div></div>',hr:'22:48',k:2,w:2600},
+    {h:'Ter e qui às 9h!',hr:'22:50',k:2},
+    {o:1,h:'Ótimo! Pra garantir a vaga, me passa o nome completo dela e a data de nascimento?',hr:'22:50',k:3},
+    {h:'Laura Mendes, 12/03/2021',hr:'22:51',k:3},
+    {o:1,h:'<div class="ok">✓ Cadastro feito</div><p>Laura Mendes · Adaptação · Ter e Qui, 9h. Já avisei a recepção. Qualquer dúvida é só chamar 💙</p>',hr:'22:51',k:3,w:2400}
+  ],function(p){acende(p.k)});
+})();
+(function(){
+  var ph=document.getElementById('ph2'),win=document.getElementById('crm');if(!ph||!win)return;
+  var cols=[].slice.call(win.querySelectorAll('.col')),toast=win.querySelector('.toast'),card,tt;
+  function conta(){cols.forEach(function(c){c.querySelector('h5 em').textContent=c.querySelectorAll('.cd').length})}
+  function aviso(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2600)}
+  function move(c,msg,tag){
+    var a=card.getBoundingClientRect();var h=cols[c].querySelector('h5');h.after(card);
+    var b=card.getBoundingClientRect();card.animate([{transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.7,.2,1)'});
+    if(msg)card.querySelector('p').textContent=msg;if(tag){var g=card.querySelector('.tg');g.textContent=tag;g.className='tg h'}
+    conta();
+    var box=win.querySelector('.cols');if(box.scrollWidth>box.clientWidth)box.scrollTo({left:cols[c].offsetLeft-14,behavior:'smooth'});
+  }
+  wfChat(ph,[
+    {h:'Boa noite! Quanto custa a hidro? É pra mim mesma',hr:'21:12',f:function(){
+      if(card)card.remove();card=document.createElement('div');card.className='cd vivo';
+      card.innerHTML='<div class="c1"><span class="av" style="background:#10B981">RA</span><div><strong>Roberta A.</strong><p>Quanto custa a hidro?</p></div><time>21:12</time></div><div class="c2"><span>#48117</span><span class="tg">Novo</span></div><div class="ab">Abrir chat</div>';
+      cols[0].querySelector('h5').after(card);card.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:400});conta();aviso('Mensagem nova: o cartão nasce em Novo contato')}},
+    {o:1,h:'Boa noite! 😊 Você já faz alguma atividade? Tem algum objetivo, tipo dor nas costas ou condicionamento?',hr:'21:12'},
+    {h:'Quero cuidar da coluna, faz tempo que parei',hr:'21:14',f:function(){move(1,'Quer cuidar da coluna','Hidro adulto');aviso('A IA etiqueta "Hidro adulto" e move para Qualificado')}},
+    {o:1,h:'A hidro ajuda muito nisso! Horários com vaga:<div class="gr"><div>Ter e Qui · 8h <b>vaga</b></div><div>Ter e Qui · 18h <b>vaga</b></div></div>',hr:'21:14',w:2300,f:function(){move(2,'Recebeu os horários');aviso('Grade enviada: o cartão anda sozinho')}},
+    {s:'Roberta não respondeu',hr:'',w:2200,f:function(){move(3,'Sem resposta depois da grade');aviso('Sem resposta: vai para Em espera, com o motivo anotado')}}
+  ],function(p){if(p.f)p.f()},win);
+})();

@@ -241,6 +241,92 @@ footer .wa{color:var(--teal)!important}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* v5: menu que encolhe, hero com celular conversando, Kanban da plataforma */
+.nav{transition:background .3s,border-color .3s}
+.nav .wrap{transition:max-width .35s cubic-bezier(.2,.7,.2,1),height .35s,margin .35s,border-radius .35s,background .35s,box-shadow .35s,padding .35s;border:1px solid transparent}
+.nav.min{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav.min .wrap{max-width:980px;height:54px;margin-top:10px;border-radius:999px;background:rgba(13,24,39,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:rgba(228,236,244,.14);box-shadow:0 18px 40px -20px rgba(0,0,0,.7);padding:0 10px 0 22px}
+.nav.min .btn{min-height:38px}
+.hero2 .hcol{display:block;text-align:center;max-width:980px}
+.hero2 h1{margin:0 auto;max-width:900px}
+.hero2 .lead{margin:20px auto 0;max-width:720px}
+.hero2 .ctas{justify-content:center}
+.hero2 .prova{margin:18px auto 0;max-width:640px;text-align:left}
+.selos{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.selos span{font-size:12.5px;color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px}
+.selos span b{color:var(--teal);font-weight:600}
+.hero2 .wrap.palco{display:grid;grid-template-columns:1fr auto 1fr;gap:34px;align-items:center;margin-top:56px;padding-bottom:28px}
+.pf{list-style:none;display:grid;gap:14px}
+.pf.l{justify-items:end;text-align:right}
+.pf li{max-width:270px;border:1px solid var(--line);background:rgba(15,30,48,.7);border-radius:16px;padding:14px 16px;transition:border-color .35s,background .35s,transform .35s,opacity .35s;opacity:.55}
+.pf li b{display:block;font-size:15.5px;color:var(--ink)}
+.pf li span{font-size:13.5px;color:var(--muted)}
+.pf li.on{opacity:1;border-color:var(--teal);background:rgba(21,234,158,.08);transform:scale(1.03)}
+.pf li.on b{color:var(--teal)}
+.ph{width:330px;border-radius:46px;background:#05080c;padding:10px;box-shadow:0 50px 90px -35px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1);position:relative}
+.ph:before{content:"";position:absolute;top:18px;left:50%;width:96px;height:26px;border-radius:20px;background:#05080c;transform:translateX(-50%);z-index:3}
+.ph .sc{border-radius:37px;overflow:hidden;background:#EFE7DE;display:flex;flex-direction:column;height:600px}
+.ph .bar{background:#F7F8F9;padding:46px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E3E6E8;color:#111B21;font-size:14px}
+.ph .bar i{width:32px;height:32px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.ph .bar small{display:block;color:#667781;font-size:11.5px}
+.ph .log{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:12px;overflow:hidden}
+.ph .in-bar{background:#F7F8F9;padding:9px 12px 16px;display:flex;gap:8px;align-items:center}
+.ph .in-bar span{flex:1;height:34px;border-radius:999px;background:#fff;color:#8696A0;font-size:13px;display:flex;align-items:center;padding:0 14px}
+.ph .in-bar em{width:34px;height:34px;border-radius:50%;background:#00A884}
+.m{max-width:82%;padding:7px 10px 6px;border-radius:10px;font-size:13.5px;line-height:1.4;color:#111B21;box-shadow:0 1px .5px rgba(0,0,0,.13);animation:mIn .28s cubic-bezier(.2,.7,.2,1) both;flex:none}
+.m.i{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.m.o{align-self:flex-end;background:#D9FDD3;border-top-right-radius:3px}
+.m small{display:block;text-align:right;font-size:10.5px;color:#667781;margin-top:2px}
+.m.o .who{display:block;font-size:11px;font-weight:600;color:#008069;margin-bottom:1px}
+.m .gr{display:grid;gap:5px;margin-top:6px}
+.m .gr div{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid #CFE9D3;border-radius:8px;padding:6px 8px;font-size:12.5px}
+.m .gr div b{color:#008069}
+.m .ok{display:flex;gap:6px;align-items:center;background:#008069;color:#fff;border-radius:8px;padding:6px 9px;font-weight:600;font-size:12.5px;margin-bottom:6px}
+.m .ok+p{margin:0;font-size:12.5px;color:#3B4A54}
+.dig{align-self:flex-end;background:#D9FDD3;border-radius:10px;padding:10px 12px;display:flex;gap:4px;flex:none}
+.dig span{width:6px;height:6px;border-radius:50%;background:#8696A0;animation:qaDot 1s infinite}
+.dig span:nth-child(2){animation-delay:.15s}.dig span:nth-child(3){animation-delay:.3s}
+.sys2{align-self:center;font-size:11px;color:#54656F;background:#FFF;border-radius:7px;padding:4px 9px;box-shadow:0 1px .5px rgba(0,0,0,.1);flex:none;animation:mIn .28s both}
+@keyframes mIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes qaDot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.hero2 .demo-nota{text-align:center;font-size:12px;color:var(--dim);letter-spacing:.04em;padding-bottom:36px}
+/* Kanban da plataforma */
+.crm-s{background:var(--deep)}
+.crm-s .grid2{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:center;margin-top:40px}
+.crm-s .ph .sc{height:560px}
+.win{border-radius:16px;overflow:hidden;background:#EEF1F6;box-shadow:0 40px 90px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d1d1f;position:relative}
+.win .top{display:flex;align-items:center;gap:8px;background:#fff;padding:10px 14px;border-bottom:1px solid #E2E6EC}
+.win .top i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.win .top i:nth-child(2){background:#FEBC2E}.win .top i:nth-child(3){background:#28C840}
+.win .top span{margin-left:12px;font-size:12px;color:#6B7280;background:#F1F3F6;border-radius:8px;padding:4px 12px}
+.win .tb{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#fff;border-bottom:1px solid #E2E6EC;font-size:12.5px}
+.win .tb .seg{display:flex;background:#F1F3F6;border-radius:9px;padding:3px}
+.win .tb .seg b,.win .tb .seg u{padding:4px 10px;border-radius:7px;text-decoration:none;font-weight:500;color:#6B7280}
+.win .tb .seg b{background:#fff;color:#1d1d1f;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.win .tb .q{flex:1;max-width:240px;background:#F1F3F6;border-radius:9px;padding:6px 12px;color:#9CA3AF}
+.win .tb .nv{margin-left:auto;background:#1FD69A;color:#06281C;font-weight:600;border-radius:9px;padding:6px 12px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px;min-height:430px}
+.col{background:rgba(255,255,255,.45);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.col h5{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin:0 0 2px;color:#1d1d1f}
+.col h5 i{width:7px;height:7px;border-radius:50%}
+.col h5 em{font-style:normal;font-size:11px;color:#6B7280;background:#E5E8EE;border-radius:6px;padding:0 6px;margin-left:2px}
+.cd{background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 0 0 1px #E8EBF0;font-size:12px;overflow:hidden;will-change:transform}
+.cd .c1{display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:9px 9px 6px;align-items:start}
+.cd .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:11px;color:#fff}
+.cd strong{font-size:12.5px;display:block}
+.cd p{margin:1px 0 0;color:#4B5563;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd time{font-size:10.5px;color:#9CA3AF}
+.cd .c2{display:flex;justify-content:space-between;align-items:center;padding:0 9px 8px 45px;font-size:10.5px;color:#9CA3AF}
+.cd .tg{white-space:nowrap;font-size:10.5px;font-weight:600;border-radius:999px;padding:1px 7px;background:#FDECEC;color:#E5484D}
+.cd .tg.h{background:#E6F6FF;color:#0B7FCC}
+.cd .ab{border-top:1px solid #F0F2F5;text-align:center;font-size:11px;color:#4B5563;padding:6px;background:#FAFBFC}
+.cd.vivo{box-shadow:0 0 0 2px #1FD69A,0 10px 24px -12px rgba(31,214,154,.6)}
+.toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,20px);opacity:0;background:#0D1827;color:#E4ECF4;font-size:12.5px;border-radius:999px;padding:8px 14px;white-space:nowrap;transition:opacity .3s,transform .3s;display:flex;gap:7px;align-items:center}
+.toast:before{content:"";width:7px;height:7px;border-radius:50%;background:#1FD69A}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px){.hero2 .wrap.palco{grid-template-columns:1fr;justify-items:center;gap:18px}.pf{grid-auto-flow:column;grid-template-columns:none;overflow-x:auto;max-width:100%;padding:2px 4px;scrollbar-width:none}.pf.l{justify-items:stretch;text-align:left;order:-1}.pf.r{order:-1}.pf li{min-width:220px}.crm-s .grid2{grid-template-columns:1fr;justify-items:center}.win{width:100%}}
+@media(max-width:700px){.ph{width:300px}.ph .sc{height:540px}.cols{grid-template-columns:repeat(4,200px);overflow-x:auto;scroll-behavior:smooth;min-height:340px}.crm-s .ph{display:none}.pf li{display:none}.pf li.on{display:block}.hero2 .wrap.palco{margin-top:36px}.toast{white-space:normal;width:88%;text-align:left}.win .tb .q{display:none}.nav.min .wrap{margin:8px 10px 0;max-width:none}}
+@media(prefers-reduced-motion:reduce){.m,.sys2{animation:none}.nav .wrap{transition:none}}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .res .c{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
@@ -383,22 +469,29 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 </header>
 
 <!-- 1 · HERO: quem é, o que ganha, prova e ação na primeira tela -->
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <h1>O coordenador comercial que a sua <em>escola de natação</em> não tem</h1>
-      <p class="lead">Uma IA atende o WhatsApp da escola 24 horas e leva o interessado até a matrícula. A Central de Tarefas lê o seu EVO e <b>diz a cada pessoa da equipe o que fazer hoje.</b></p>
-      <div class="ctas">
-        <a class="btn btn-p" href="/raio-x/"><span>Agendar Raio-X da escola<small>30 min por vídeo</small></span></a>
-        <a class="btn btn-g js-testar" href="#testar" data-loc="hero">Testar a IA no WhatsApp</a>
-      </div>
-      <p class="prova">Numa das escolas que usam a WasFit, nos últimos 48 dias: <b>R$ 16.969 de mensalidade atrasada recebida</b> e <b>31 contratos renovados</b>. <a href="#resultado">Ver os números</a></p>
+<section class="hero hero2">
+  <div class="wrap hcol">
+    <div class="selos"><span><b>●</b> Parceiro oficial EVO</span><span>Lançada no EIN 2026</span><span>Feita para escola de natação</span></div>
+    <h1>O coordenador comercial que a sua <em>escola de natação</em> não tem</h1>
+    <p class="lead">Uma IA atende o WhatsApp da escola 24 horas e leva o interessado até a matrícula. A Central de Tarefas lê o seu EVO e <b>diz a cada pessoa da equipe o que fazer hoje.</b></p>
+    <div class="ctas">
+      <a class="btn btn-p" href="/raio-x/"><span>Agendar Raio-X da escola<small>30 min por vídeo</small></span></a>
+      <a class="btn btn-g js-testar" href="#testar" data-loc="hero">Testar a IA no WhatsApp</a>
     </div>
-    <figure class="tel">
-      <div class="f"><video src="/assets/conversa-ia-v3.mp4" poster="/assets/img/conversa-ia-poster.webp" autoplay muted loop playsinline preload="metadata" width="600" height="1066" aria-label="Conversa real da IA com um pai no WhatsApp: pergunta para quem é a aula, entende o objetivo e move o contato no Kanban"></video></div>
-      <figcaption>Conversa real da IA, mensagem por mensagem</figcaption>
-    </figure>
+    <p class="prova">Numa das escolas que usam a WasFit, nos últimos 48 dias: <b>R$ 16.969 de mensalidade atrasada recebida</b> e <b>31 contratos renovados</b>. <a href="#resultado">Ver os números</a></p>
   </div>
+  <div class="wrap palco">
+    <ul class="pf l">
+      <li data-k="0"><b>Responde em segundos</b><span>24 horas, inclusive sábado à noite</span></li>
+      <li data-k="1"><b>Entende para quem é a aula</b><span>idade, experiência e objetivo</span></li>
+    </ul>
+    <div class="ph" id="ph1" aria-label="Demonstração: conversa da IA com um pai no WhatsApp"><div class="sc"><div class="bar"><i>E</i><div>Escola Exemplo<small>online</small></div></div><div class="log" aria-live="off"></div><div class="in-bar"><span>Mensagem</span><em></em></div></div></div>
+    <ul class="pf r">
+      <li data-k="2"><b>Manda a grade ao vivo</b><span>só os horários com vaga</span></li>
+      <li data-k="3"><b>Faz o cadastro do aluno</b><span>e avisa a recepção</span></li>
+    </ul>
+  </div>
+  <p class="demo-nota">Demonstração com nomes fictícios, no jeito que a IA atende de verdade</p>
   <div class="trust">
     <div class="wrap">
       <div class="t"><img class="evo" src="/assets/img/evo-parceiro.svg" alt="EVO"><span><b>Parceiro oficial EVO</b>lê os dados direto do EVO</span></div>
@@ -478,16 +571,42 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
         </div>
       </article>
     </div>
-    <div class="kb" id="kb">
-      <div class="kb-h"><div><span class="ilustra">Uma noite qualquer · história ilustrativa</span><h3>Do WhatsApp ao Kanban da manhã, sem ninguém procurar conversa</h3></div><button type="button" id="kbDe">Ver de novo</button></div>
-      <div class="kb-cols">
-        <div class="kb-col" data-i="0"><b>Novo contato <span>IA</span></b><div class="kb-card"><strong>Mariana L.</strong><small>Filha de 5 anos, nunca nadou</small><u>A IA respondeu na hora</u></div><p class="kb-cap"><time>22:47</time>A Mariana pergunta. A IA responde turma, horário e valor.</p></div>
-        <div class="kb-col" data-i="1"><b>Em espera <span>IA</span></b><div class="kb-card"><strong>Mariana L.</strong><small>Plano apresentado, sem decisão</small><u>Etiqueta da IA</u></div><p class="kb-cap"><time>22:55</time>Ela para de responder. A IA move o cartão sozinha.</p></div>
-        <div class="kb-col" data-i="2"><b>Retomar hoje <span>Recepção</span></b><div class="kb-card"><strong>Mariana L.</strong><small>"Bom dia! Conseguiu dar uma olhadinha?"</small><u>Recepção retomou · 09:04</u></div><p class="kb-cap"><time>09:04</time>De manhã a recepção abre o Kanban, acha a Mariana na coluna certa e retoma.</p></div>
-      </div>
-    </div>
+
   </div>
 </section>
+
+<!-- 3b · KANBAN: a conversa anda e o cartão anda junto -->
+<section class="crm-s" id="kanban">
+  <div class="wrap">
+    <span class="eyebrow">O funil se arruma sozinho</span>
+    <h2>Conforme a conversa anda, <em>o cartão anda junto</em></h2>
+    <p class="lead">Cada mensagem nova vira um cartão no Kanban da WasFit. A IA etiqueta, move de coluna e anota o motivo. A sua equipe abre de manhã e já sabe quem retomar.</p>
+    <div class="grid2">
+      <div class="ph" id="ph2" aria-label="Demonstração: conversa no WhatsApp"><div class="sc"><div class="bar"><i>E</i><div>Escola Exemplo<small>online</small></div></div><div class="log" aria-live="off"></div><div class="in-bar"><span>Mensagem</span><em></em></div></div></div>
+      <div class="win" id="crm" aria-label="Demonstração do Kanban da WasFit com dados fictícios">
+        <div class="top"><i></i><i></i><i></i><span>app.wasfit.com.br/crm</span></div>
+        <div class="tb"><div class="seg"><b>Tags</b><u>Filas</u></div><div class="q">Buscar negócios...</div><div class="nv">+ Novo Ticket</div></div>
+        <div class="cols">
+          <div class="col" data-c="0"><h5><i style="background:#3B82F6"></i>Novo contato <em>1</em></h5>
+            <div class="cd"><div class="c1"><span class="av" style="background:#8B5CF6">PL</span><div><strong>Paulo L.</strong><p>Tem turma de bebê?</p></div><time>21:58</time></div><div class="c2"><span>#48102</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
+          </div>
+          <div class="col" data-c="1"><h5><i style="background:#22C55E"></i>Qualificado <em>1</em></h5>
+            <div class="cd"><div class="c1"><span class="av" style="background:#F59E0B">CS</span><div><strong>Carla S.</strong><p>É pro meu filho de 7</p></div><time>20:14</time></div><div class="c2"><span>#48097</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
+          </div>
+          <div class="col" data-c="2"><h5><i style="background:#F59E0B"></i>Grade enviada <em>1</em></h5>
+            <div class="cd"><div class="c1"><span class="av" style="background:#06B6D4">MF</span><div><strong>Marcos F.</strong><p>Vou ver com a esposa</p></div><time>19:40</time></div><div class="c2"><span>#48090</span><span class="tg h">Adulto</span></div><div class="ab">Abrir chat</div></div>
+          </div>
+          <div class="col" data-c="3"><h5><i style="background:#EC4899"></i>Em espera <em>1</em></h5>
+            <div class="cd"><div class="c1"><span class="av" style="background:#64748B">JT</span><div><strong>Juliana T.</strong><p>Sem resposta há 1 dia</p></div><time>Ontem</time></div><div class="c2"><span>#48071</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
+          </div>
+        </div>
+        <div class="toast" role="status"></div>
+      </div>
+    </div>
+    <p class="note">Demonstração com nomes fictícios. As colunas e etiquetas são as que você definir para a sua escola.</p>
+  </div>
+</section>
+
 
 <!-- 3a · A CENTRAL POR DENTRO: telas reais -->
 <section class="dentro" id="por-dentro">
@@ -635,6 +754,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=7" defer></script>
+<script src="/modelo/modelo.js?v=8" defer></script>
 </body>
 </html>
