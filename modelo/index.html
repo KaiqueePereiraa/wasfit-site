@@ -117,6 +117,12 @@ section{padding:92px 0;position:relative}
 .fr li{display:flex;gap:10px;font-size:15px}
 .fr li:before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--teal)}
 .fr .shot{margin:18px 28px 0;flex:1;min-height:320px;position:relative;border-radius:16px 16px 0 0;overflow:hidden;background:#0b1a29}
+.fr .shot.chat{min-height:0;margin:22px 28px 28px;border-radius:0;background:none;overflow:visible;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fr .shot.chat .tel{display:block;width:min(300px,100%);border-radius:34px;background:#000;padding:9px;box-shadow:0 30px 60px -25px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);transition:transform .2s ease}
+.fr .shot.chat .tel:hover{transform:translateY(-3px)}
+.fr .shot.chat img{position:static;width:100%;height:auto;aspect-ratio:900/1599;border-radius:26px;display:block;object-fit:cover}
+.fr .shot.chat .leg{font-size:13.5px;line-height:1.5;color:var(--muted);text-align:center;max-width:380px;margin:0}
+.fr .shot.chat .leg a{color:var(--teal)}
 .fr .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;position:absolute;inset:0}
 .panel{position:relative;padding:18px;display:flex;flex-direction:column;gap:10px}
 .panel .row{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
@@ -213,7 +219,7 @@ footer a{color:var(--muted);margin-left:18px}
   .trust{margin-top:36px}
   .trust .wrap{display:grid;grid-template-columns:1fr;padding-top:20px;padding-bottom:20px;gap:14px}
   .trust img{height:34px}.trust .num{font-size:26px;min-width:34px;text-align:center}
-  .fr .shot{min-height:0}.fr .shot:has(img){min-height:300px}
+  .fr .shot{min-height:0}.fr .shot:has(img):not(.chat){min-height:300px}
   .dor-grid,.two,.quem .wrap,.rx-box,.faq .wrap{grid-template-columns:1fr}
   .conta{grid-template-columns:1fr}
   .conta input{width:130px}
@@ -285,9 +291,9 @@ footer a{color:var(--muted);margin-left:18px}
     <span class="eyebrow">Onde a matrícula escapa</span>
     <h2>Sua escola tem sistema e equipe. <em>Falta alguém lendo tudo todo dia.</em></h2>
     <div class="dor-grid">
-      <div class="card"><span class="when">Segunda, 8h</span><h3>40 conversas esperando e uma pessoa no balcão.</h3><p>No pico, e à noite e no fim de semana, a recepção responde quem dá. Quem esperou demais fecha com outra escola.</p><p class="sol">A IA responde todo mundo ao mesmo tempo, a qualquer hora.</p></div>
-      <div class="card"><span class="when">Todo dia</span><h3>Perguntou preço e grade, sumiu, e não ficou registrado em lugar nenhum.</h3><p>Quem só conversou no WhatsApp nunca entra no EVO. Ninguém sabe que ele existiu, então ninguém chama de novo.</p><p class="sol">Cada interessado vira um card no Kanban, na etapa em que parou.</p></div>
-      <div class="card"><span class="when">Fim do mês</span><h3>Uma consultora fecha metade do que a outra. E ninguém percebeu.</h3><p>O número está no sistema, mas ninguém tem tempo de abrir, comparar e cobrar.</p><p class="sol">A Central mostra quem converte menos e por onde começar.</p></div>
+      <div class="card"><span class="when">Segunda, 8h</span><h3>40 conversas esperando e uma pessoa no balcão.</h3><p>No pico, e à noite e no fim de semana, a recepção responde quem dá. Quem esperou demais fecha com outra escola.</p></div>
+      <div class="card"><span class="when">Todo dia</span><h3>Perguntou preço e grade, sumiu, e não ficou registrado em lugar nenhum.</h3><p>Quem só conversou no WhatsApp nunca entra no EVO. Ninguém sabe que ele existiu, então ninguém chama de novo.</p></div>
+      <div class="card"><span class="when">Fim do mês</span><h3>Uma consultora fecha metade do que a outra. E ninguém percebeu.</h3><p>O número está no sistema, mas ninguém tem tempo de abrir, comparar e cobrar.</p></div>
     </div>
     <div class="conta">
       <div class="in">
@@ -312,34 +318,34 @@ footer a{color:var(--muted);margin-left:18px}
       <article class="fr">
         <div class="top">
           <span class="k">Frente 1 · IA de conversas</span>
-          <h3>Responde na hora, de dia e de noite</h3>
-          <p>Fala como uma consultora de natação: touca, nível, experimental, reposição.</p>
+          <h3>Atende como uma consultora da sua escola</h3>
+          <p>Liga no WhatsApp que a escola já usa e fala a língua da natação: touca, nível, experimental, reposição.</p>
           <ul>
-            <li>Responde na hora, inclusive à noite e no fim de semana</li>
-            <li>Agenda a experimental no horário com vaga</li>
-            <li>Coloca cada interessado na etapa certa do Kanban</li>
+            <li>Aprende a grade, os planos e as regras da sua escola</li>
+            <li>Entende para quem é a aula e o objetivo, e agenda a experimental no horário com vaga</li>
+            <li>Etiqueta cada conversa e move o contato no Kanban sozinha</li>
           </ul>
         </div>
-        <div class="shot"><img src="/assets/img/conversa-1.webp" alt="Conversa real da IA com um pai, nome e telefone borrados" loading="lazy"></div>
+        <div class="shot chat"><a class="tel" href="/assets/img/conversa-1.jpg" target="_blank" rel="noopener" aria-label="Abrir a conversa em tamanho real"><img src="/assets/img/conversa-1.webp" alt="Conversa real da IA com um pai: pergunta para quem é a natação, entende o objetivo, apresenta a escola e a metodologia Gustavo Borges, e já coloca o contato na fila de vendas com a etiqueta Em Espera. Nome e telefone borrados." loading="lazy" width="900" height="1599"></a><p class="leg"><span class="dot"></span> Conversa real · a IA entende o objetivo do pai, apresenta a escola e já move o contato para a fila de vendas. <a href="/assets/img/conversa-1.jpg" target="_blank" rel="noopener">Ver em tamanho real</a></p></div>
       </article>
       <article class="fr">
         <div class="top">
           <span class="k">Frente 2 · Central de Tarefas</span>
-          <h3>Diz para a equipe o que fazer hoje</h3>
-          <p>Toda noite lê o seu EVO e monta a lista de cada pessoa, com a mensagem pronta.</p>
+          <h3>Toda manhã, uma lista para cada pessoa</h3>
+          <p>De noite a Central lê o seu EVO. De manhã cada pessoa da equipe abre a própria lista.</p>
           <ul>
             <li>Quem faltou, quem atrasou, quem não fechou depois da experimental</li>
-            <li>Mostra quem da equipe converte menos e por onde começar</li>
-            <li>Confere sozinha no EVO se a tarefa deu resultado</li>
+            <li>Cada tarefa já vem com a mensagem pronta para enviar</li>
+            <li>No dia seguinte confere no EVO se a tarefa deu resultado</li>
           </ul>
           <p class="req">Precisa do EVO. A IA de conversas funciona com ou sem ele.</p>
         </div>
         <div class="shot">
           <div class="panel">
-            <span class="ilustra">Painel do gestor · dados ilustrativos</span>
-            <div class="row"><b>A Júlia converte 22%. A Bianca, 41%.</b>Mesmo volume de interessados. <em>Sente com a Júlia e abram 3 conversas que não fecharam.</em></div>
+            <span class="ilustra">Lista da Bianca · dados ilustrativos</span>
+            <div class="row"><b>Laura, turma de terça · 2 semanas sem vir</b>Ligar hoje antes que vire cancelamento. <em>A mensagem já está pronta.</em></div>
             <div class="row"><b>4 interessados parados há 9 dias</b>Plano apresentado, ninguém retomou. <em>A mensagem já está pronta.</em></div>
-            <div class="team"><div><b>Bianca</b><br>14 de 18 contatos · <span class="bad">faltam 4</span></div><div><b>Júlia</b><br>20 de 18 contatos · <em style="font-style:normal;color:var(--teal)">bateu</em></div></div>
+            <div class="row"><b>Ontem: 3 de 4 tarefas feitas</b>A Central conferiu no EVO: <em>1 matrícula fechada, 1 aluno voltou.</em></div>
           </div>
         </div>
       </article>
@@ -367,10 +373,6 @@ footer a{color:var(--muted);margin-left:18px}
         <figure><picture><source srcset="/assets/img/ein-foto-1.webp" type="image/webp"><img src="/assets/img/ein-foto-1.jpg" alt="Demonstração para visitantes" loading="lazy"></picture></figure>
         <figure><picture><source srcset="/assets/img/ein-foto-3.webp" type="image/webp"><img src="/assets/img/ein-foto-3.jpg" alt="Demonstração para uma visitante" loading="lazy"></picture></figure>
       </div>
-    </div>
-    <div class="depo">
-      <span class="flag">Falta</span>
-      <div><q>Espaço para o depoimento de um dono de escola cliente, com o resultado em número no título.</q><div class="who">Nome · escola · cidade. Assim que tivermos o primeiro, entra aqui.</div></div>
     </div>
     <p class="cred">Fotos: @kevincastilho e @marcusftsport. Os valores antigos do painel foram desfocados.</p>
   </div>
