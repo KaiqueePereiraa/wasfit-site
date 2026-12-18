@@ -278,6 +278,7 @@ footer .wa{color:var(--teal)!important}
 .m.i{align-self:flex-start;background:#fff;border-top-left-radius:3px}
 .m.o{align-self:flex-end;background:#D9FDD3;border-top-right-radius:3px}
 .m small{display:block;text-align:right;font-size:10.5px;color:#667781;margin-top:2px}
+.m.o .who.rc{color:#0B7FCC}
 .m.o .who{display:block;font-size:11px;font-weight:600;color:#008069;margin-bottom:1px}
 .m .gr{display:grid;gap:5px;margin-top:6px}
 .m .gr div{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid #CFE9D3;border-radius:8px;padding:6px 8px;font-size:12.5px}
@@ -320,6 +321,7 @@ footer .wa{color:var(--teal)!important}
 .cd .tg{white-space:nowrap;font-size:10.5px;font-weight:600;border-radius:999px;padding:1px 7px;background:#FDECEC;color:#E5484D}
 .cd .tg.h{background:#E6F6FF;color:#0B7FCC}
 .cd .ab{border-top:1px solid #F0F2F5;text-align:center;font-size:11px;color:#4B5563;padding:6px;background:#FAFBFC}
+.cd.arr{transform:rotate(2deg);box-shadow:0 24px 40px -16px rgba(16,24,40,.45)}
 .cd.vivo{box-shadow:0 0 0 2px #1FD69A,0 10px 24px -12px rgba(31,214,154,.6)}
 .toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,20px);opacity:0;background:#0D1827;color:#E4ECF4;font-size:12.5px;border-radius:999px;padding:8px 14px;white-space:nowrap;transition:opacity .3s,transform .3s;display:flex;gap:7px;align-items:center}
 .toast:before{content:"";width:7px;height:7px;border-radius:50%;background:#1FD69A}
@@ -578,26 +580,26 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 <!-- 3b · KANBAN: a conversa anda e o cartão anda junto -->
 <section class="crm-s" id="kanban">
   <div class="wrap">
-    <span class="eyebrow">O funil se arruma sozinho</span>
-    <h2>Conforme a conversa anda, <em>o cartão anda junto</em></h2>
-    <p class="lead">Cada mensagem nova vira um cartão no Kanban da WasFit. A IA etiqueta, move de coluna e anota o motivo. A sua equipe abre de manhã e já sabe quem retomar.</p>
+    <span class="eyebrow">Ninguém some sem retorno</span>
+    <h2>O interessado sumiu? <em>Vai para Em espera</em></h2>
+    <p class="lead">Quando a pessoa para de responder, a IA coloca o cartão na primeira coluna do Kanban, com etiqueta e motivo. No dia seguinte a recepção manda a mensagem e arrasta para a próxima coluna.</p>
     <div class="grid2">
       <div class="ph" id="ph2" aria-label="Demonstração: conversa no WhatsApp"><div class="sc"><div class="bar"><i>E</i><div>Escola Exemplo<small>online</small></div></div><div class="log" aria-live="off"></div><div class="in-bar"><span>Mensagem</span><em></em></div></div></div>
       <div class="win" id="crm" aria-label="Demonstração do Kanban da WasFit com dados fictícios">
         <div class="top"><i></i><i></i><i></i><span>app.wasfit.com.br/crm</span></div>
         <div class="tb"><div class="seg"><b>Tags</b><u>Filas</u></div><div class="q">Buscar negócios...</div><div class="nv">+ Novo Ticket</div></div>
         <div class="cols">
-          <div class="col" data-c="0"><div class="ch"><i style="background:#3B82F6"></i>Novo contato <em>1</em></div>
-            <div class="cd"><div class="c1"><span class="av" style="background:#8B5CF6">PL</span><div><strong>Paulo L.</strong><p>Tem turma de bebê?</p></div><time>21:58</time></div><div class="c2"><span>#48102</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
+          <div class="col" data-c="0"><div class="ch"><i style="background:#EC4899"></i>Em espera <em>1</em></div>
+            <div class="cd"><div class="c1"><span class="av" style="background:#64748B">JT</span><div><strong>Juliana T.</strong><p>Sem resposta depois do preço</p></div><time>Ontem</time></div><div class="c2"><span>#48071</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
           </div>
-          <div class="col" data-c="1"><div class="ch"><i style="background:#22C55E"></i>Qualificado <em>1</em></div>
-            <div class="cd"><div class="c1"><span class="av" style="background:#F59E0B">CS</span><div><strong>Carla S.</strong><p>É pro meu filho de 7</p></div><time>20:14</time></div><div class="c2"><span>#48097</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
+          <div class="col" data-c="1"><div class="ch"><i style="background:#3B82F6"></i>Retomado <em>1</em></div>
+            <div class="cd"><div class="c1"><span class="av" style="background:#06B6D4">MF</span><div><strong>Marcos F.</strong><p>Bom dia, Marcos! Conseguiu…</p></div><time>08:52</time></div><div class="c2"><span>#48090</span><span class="tg h">Adulto</span></div><div class="ab">Abrir chat</div></div>
           </div>
-          <div class="col" data-c="2"><div class="ch"><i style="background:#F59E0B"></i>Grade enviada <em>1</em></div>
-            <div class="cd"><div class="c1"><span class="av" style="background:#06B6D4">MF</span><div><strong>Marcos F.</strong><p>Vou ver com a esposa</p></div><time>19:40</time></div><div class="c2"><span>#48090</span><span class="tg h">Adulto</span></div><div class="ab">Abrir chat</div></div>
+          <div class="col" data-c="2"><div class="ch"><i style="background:#F59E0B"></i>Respondeu <em>1</em></div>
+            <div class="cd"><div class="c1"><span class="av" style="background:#F59E0B">CS</span><div><strong>Carla S.</strong><p>Pode ser sábado?</p></div><time>08:40</time></div><div class="c2"><span>#48097</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
           </div>
-          <div class="col" data-c="3"><div class="ch"><i style="background:#EC4899"></i>Em espera <em>1</em></div>
-            <div class="cd"><div class="c1"><span class="av" style="background:#64748B">JT</span><div><strong>Juliana T.</strong><p>Sem resposta há 1 dia</p></div><time>Ontem</time></div><div class="c2"><span>#48071</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
+          <div class="col" data-c="3"><div class="ch"><i style="background:#22C55E"></i>Matrícula <em>1</em></div>
+            <div class="cd"><div class="c1"><span class="av" style="background:#8B5CF6">PL</span><div><strong>Paulo L.</strong><p>Matriculado · bebê</p></div><time>Ontem</time></div><div class="c2"><span>#48102</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
           </div>
         </div>
         <div class="toast" role="status"></div>
@@ -754,6 +756,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=9" defer></script>
+<script src="/modelo/modelo.js?v=10" defer></script>
 </body>
 </html>

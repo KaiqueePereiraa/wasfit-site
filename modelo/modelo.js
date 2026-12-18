@@ -124,7 +124,7 @@ function wfChat(root,passos,aoPasso,alvo){
     passos.forEach(function(p,i){
       if(p.o&&!reduz){var d0=t;tm.push(setTimeout(function(){el('dig','<span></span><span></span><span></span>')},d0));t+=900}
       tm.push(setTimeout(function(){var d=log.querySelector('.dig');if(d)d.remove();
-        if(p.s)el('sys2',p.s);else el('m '+(p.o?'o':'i'),(p.o?'<span class="who">IA da escola</span>':'')+p.h+'<small>'+p.hr+'</small>');
+        if(p.s)el('sys2',p.s);else el('m '+(p.o?'o':'i'),(p.o?(p.rc?'<span class="who rc">Recepção · Bianca</span>':'<span class="who">IA da escola</span>'):'')+p.h+'<small>'+p.hr+'</small>');
         if(aoPasso)aoPasso(p,i)},t));
       t+=p.w||1700;
     });
@@ -160,14 +160,20 @@ function wfChat(root,passos,aoPasso,alvo){
     conta();
     var box=win.querySelector('.cols');if(box.scrollWidth>box.clientWidth)box.scrollTo({left:cols[c].offsetLeft-14,behavior:'smooth'});
   }
+  function nasce(){
+    if(card)card.remove();card=document.createElement('div');card.className='cd vivo';
+    card.innerHTML='<div class="c1"><span class="av" style="background:#10B981">RA</span><div><strong>Roberta A.</strong><p>Sem resposta depois da grade</p></div><time>21:20</time></div><div class="c2"><span>#48117</span><span class="tg h">Hidro adulto</span></div><div class="ab">Abrir chat</div>';
+    cols[0].querySelector('.ch').after(card);card.animate([{opacity:0,transform:'translateY(-12px) scale(.94)'},{opacity:1,transform:'none'}],{duration:450});conta();
+    var box=win.querySelector('.cols');box.scrollTo&&box.scrollTo({left:0,behavior:'smooth'});
+  }
+  function arrasta(c,msg,hora){card.classList.add('arr');setTimeout(function(){move(c,msg);if(hora)card.querySelector('time').textContent=hora;setTimeout(function(){card.classList.remove('arr')},650)},350)}
   wfChat(ph,[
-    {h:'Boa noite! Quanto custa a hidro? É pra mim mesma',hr:'21:12',f:function(){
-      if(card)card.remove();card=document.createElement('div');card.className='cd vivo';
-      card.innerHTML='<div class="c1"><span class="av" style="background:#10B981">RA</span><div><strong>Roberta A.</strong><p>Quanto custa a hidro?</p></div><time>21:12</time></div><div class="c2"><span>#48117</span><span class="tg">Novo</span></div><div class="ab">Abrir chat</div>';
-      cols[0].querySelector('.ch').after(card);card.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:400});conta();aviso('Mensagem nova: o cartão nasce em Novo contato')}},
-    {o:1,h:'Boa noite! 😊 Você já faz alguma atividade? Tem algum objetivo, tipo dor nas costas ou condicionamento?',hr:'21:12'},
-    {h:'Quero cuidar da coluna, faz tempo que parei',hr:'21:14',f:function(){move(1,'Quer cuidar da coluna','Hidro adulto');aviso('A IA etiqueta "Hidro adulto" e move para Qualificado')}},
-    {o:1,h:'A hidro ajuda muito nisso! Horários com vaga:<div class="gr"><div>Ter e Qui · 8h <b>vaga</b></div><div>Ter e Qui · 18h <b>vaga</b></div></div>',hr:'21:14',w:2300,f:function(){move(2,'Recebeu os horários');aviso('Grade enviada: o cartão anda sozinho')}},
-    {s:'Roberta não respondeu',hr:'',w:2200,f:function(){move(3,'Sem resposta depois da grade');aviso('Sem resposta: vai para Em espera, com o motivo anotado')}}
+    {h:'Boa noite! Quanto custa a hidro? É pra mim mesma',hr:'21:12',f:function(){if(card){card.remove();card=null;conta()}}},
+    {o:1,h:'Boa noite! 😊 A hidro é ótima pra começar. Horários com vaga:<div class="gr"><div>Ter e Qui · 8h <b>vaga</b></div><div>Ter e Qui · 18h <b>vaga</b></div></div>',hr:'21:12',w:2300},
+    {s:'Roberta parou de responder',w:2400,f:function(){nasce();aviso('Sumiu: a IA põe o cartão em Em espera, com o motivo')}},
+    {s:'Dia seguinte · 08:58',w:1400},
+    {o:1,rc:1,h:'Bom dia, Roberta! Conseguiu ver os horários da hidro? Terça às 8h ainda tem vaga 😊',hr:'08:58',f:function(){arrasta(1,'Recepção mandou mensagem','08:58');aviso('A recepção manda a mensagem e arrasta para a próxima coluna')}},
+    {h:'Bom dia! Quero sim, pode reservar terça 8h',hr:'09:06',f:function(){arrasta(2,'Quer terça às 8h','09:06');aviso('Ela respondeu: o cartão anda para Respondeu')}},
+    {o:1,rc:1,h:'Reservado! Te espero terça às 8h 💙',hr:'09:07',w:2400,f:function(){arrasta(3,'Matrícula na hidro','09:07');aviso('Fechou: Matrícula')}}
   ],function(p){if(p.f)p.f()},win);
 })();
