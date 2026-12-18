@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Modelo · nova home WasFit</title>
+<meta name="description" content="WasFit: IA que atende o WhatsApp da escola de natação e agenda a experimental, e Central de Tarefas que lê o EVO e entrega a lista do dia de cada pessoa da equipe.">
+<meta property="og:title" content="WasFit · o coordenador comercial da sua escola de natação">
+<meta property="og:description" content="IA no WhatsApp e Central de Tarefas ligada ao EVO. Agende um Raio-X de 30 minutos.">
+<meta property="og:image" content="https://wasfit.com.br/assets/img/demo-wasfit-poster.jpg">
+<link rel="preload" as="image" href="/assets/img/demo-wasfit-poster.webp" fetchpriority="high">
 <link rel="icon" href="/assets/img/favicon-64.png">
 <link rel="preload" href="/assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -15,7 +20,7 @@
 :root{
   --navy:#0D1827;--deep:#04121B;--surface:#0F1E30;--surface-2:#13283D;--line:rgba(169,184,200,.14);
   --water-1:#5FB0CC;--water-2:#2F7FA3;--water-3:#1A5A7C;
-  --teal:#15EA9E;--lime:#9EEA4E;--mint:#6BFFCF;--ink:#E4ECF4;--muted:#A9B8C8;--dim:#8D9CAE;
+  --teal:#15EA9E;--lime:#9EEA4E;--mint:#6BFFCF;--ink:#E4ECF4;--muted:#A9B8C8;--dim:#9AAABD;
   --grad:linear-gradient(100deg,#15EA9E,#9EEA4E);--grad-ink:#06231A;
   --r:18px;--max:1140px;
   --display:'Chakra Petch',Bahnschrift,'Arial Narrow',sans-serif;
@@ -29,7 +34,9 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.04;text-wrap:balance;letter-spacing:-.005em}
 h1{font-size:clamp(36px,5.6vw,64px);text-transform:uppercase}
-h2{font-size:clamp(28px,3.8vw,42px);text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px;letter-spacing:-.01em}
+.final h2{text-transform:uppercase}
+a:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:10px}
 h3{font-size:20px}
 h1 em,h2 em{font-style:normal;color:var(--teal)}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;display:inline-flex;align-items:center;gap:8px}
@@ -104,6 +111,7 @@ section{padding:92px 0;position:relative}
 .conta .out small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
 .conta .out strong{font-family:var(--display);font-size:46px;line-height:1.05}
 .conta .out span{font-size:14px}
+.conta input.s{width:110px}
 
 /* como funciona */
 .como{background:var(--navy)}
@@ -111,7 +119,7 @@ section{padding:92px 0;position:relative}
 .fr{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .fr .top{padding:28px 28px 8px}
 .fr .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:600}
-.fr h3{font-size:26px;text-transform:uppercase;margin:8px 0 10px}
+.fr h3{font-size:26px;margin:8px 0 10px}
 .fr p{color:var(--muted);font-size:15.5px}
 .fr ul{list-style:none;margin:16px 0 6px;display:grid;gap:8px}
 .fr li{display:flex;gap:10px;font-size:15px}
@@ -157,10 +165,10 @@ section{padding:92px 0;position:relative}
 
 /* quem */
 .quem{background:var(--deep)}
-.quem .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.quem .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
 .quem .pic{position:relative}
 .quem .pic img.u{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%}
-.quem .f{position:absolute;left:-18px;bottom:-26px;display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 18px 12px 12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+.quem .f{position:absolute;left:16px;bottom:-26px;display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 18px 12px 12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
 .quem .f img{width:58px;height:58px;border-radius:12px;object-fit:cover;object-position:top}
 .quem .f b{display:block;font-size:15px}
 .quem .f span{font-size:13px;color:var(--muted)}
@@ -178,7 +186,7 @@ section{padding:92px 0;position:relative}
 .rx-box{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--surface);border:1px solid rgba(21,234,158,.3);border-radius:26px;padding:48px}
 .steps{display:grid;gap:14px;counter-reset:s}
 .steps li{list-style:none;display:flex;gap:16px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:18px}
-.steps li:before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:10px;background:var(--grad);color:var(--grad-ink);font-family:var(--display);font-size:18px;display:grid;place-items:center}
+.steps li:before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:10px;border:1.5px solid var(--teal);color:var(--teal);font-family:var(--display);font-size:18px;display:grid;place-items:center}
 .steps b{display:block;font-size:16px}
 .steps span{font-size:14.5px;color:var(--muted)}
 
@@ -198,7 +206,11 @@ details p{color:var(--muted);font-size:15.5px;padding:0 0 20px}
 .final .ctas{justify-content:center}
 footer{border-top:1px solid var(--line);padding:30px 0;font-size:13.5px;color:var(--dim)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a{color:var(--muted);margin-left:18px}
+footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0;white-space:nowrap}
+.conta .go{display:inline-block;margin-top:14px;color:var(--grad-ink);font-weight:600;font-size:14.5px;text-decoration:underline;padding:8px 0}
+.cred,.fr .shot.chat .leg{font-size:13px}
+.fr .shot.chat .leg a{display:inline-block;padding:8px 0}
+.mbar a{display:inline-block;padding:4px 0}
 
 /* barra do modelo */
 .mbar{position:fixed;left:16px;bottom:16px;z-index:60;background:#ffb35c;color:#2a1600;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);max-width:330px;line-height:1.35}
@@ -238,6 +250,11 @@ footer a{color:var(--muted);margin-left:18px}
   .sticky{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(4,18,27,.94);border-top:1px solid var(--line)}
   .sticky .btn{min-height:50px;padding:0 10px;font-size:14px;flex-direction:column;gap:0}
   footer{padding-bottom:90px}
+  footer .wrap>span:last-child{display:flex;flex-wrap:wrap;gap:0 18px}
+  footer .wrap>span:last-child a{margin-left:0}
+  .sticky{transform:translateY(110%);transition:transform .25s ease}
+  .sticky.on{transform:none}
+  .sticky{grid-template-columns:1fr!important}
 }
 </style>
 </head>
@@ -272,7 +289,7 @@ footer a{color:var(--muted);margin-left:18px}
       <p class="note">No Raio-X a gente olha a sua operação com você e mostra onde a matrícula está escapando.</p>
     </div>
     <figure class="vis demo">
-      <video src="/assets/demo-wasfit.mp4" poster="/assets/img/demo-wasfit-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="900" aria-label="Demonstração de 24 segundos: a IA responde 40 conversas, quem perguntou preço vira card no Kanban e a Central mostra a consultora que converte menos"></video>
+      <video src="/assets/demo-wasfit-v2.mp4" poster="/assets/img/demo-wasfit-poster.webp" autoplay muted loop playsinline preload="metadata" width="720" height="900" aria-label="Demonstração de 24 segundos: a IA responde 40 conversas, quem perguntou preço vira card no Kanban e a Central mostra a consultora que converte menos"></video>
     </figure>
   </div>
   <div class="trust">
@@ -280,7 +297,7 @@ footer a{color:var(--muted);margin-left:18px}
       <div class="t"><img class="evo" src="/assets/img/evo-parceiro.svg" alt="EVO"><span><b>Parceiro oficial EVO</b>lê os dados direto do sistema</span></div>
       <div class="t"><img src="/assets/img/mgb-credenciado.png" alt="Metodologia Gustavo Borges"><span><b>Metodologia Gustavo Borges</b>treinada dentro de escolas MGB</span></div>
       <div class="t"><img src="/assets/img/ein-simbolo.png" alt="EIN"><span><b>Lançada no EIN 2026</b>Encontro Internacional de Natação</span></div>
-      <div class="t"><span class="num">11</span><span><b>anos de operação</b>4 unidades próprias</span></div>
+      <div class="t"><span class="num">11</span><span><b>anos com escola própria</b>rede Positiva · 4 unidades</span></div>
     </div>
   </div>
 </section>
@@ -291,19 +308,20 @@ footer a{color:var(--muted);margin-left:18px}
     <span class="eyebrow">Onde a matrícula escapa</span>
     <h2>Sua escola tem sistema e equipe. <em>Falta alguém lendo tudo todo dia.</em></h2>
     <div class="dor-grid">
-      <div class="card"><span class="when">Segunda, 8h</span><h3>40 conversas esperando e uma pessoa no balcão.</h3><p>No pico, e à noite e no fim de semana, a recepção responde quem dá. Quem esperou demais fecha com outra escola.</p></div>
+      <div class="card"><span class="when">Segunda, 8h</span><h3>40 conversas esperando e uma pessoa no balcão.</h3><p>No pico, à noite e no fim de semana, a recepção responde quem dá. Quem esperou demais fecha com outra escola.</p></div>
       <div class="card"><span class="when">Todo dia</span><h3>Perguntou preço e grade, sumiu, e não ficou registrado em lugar nenhum.</h3><p>Quem só conversou no WhatsApp nunca entra no EVO. Ninguém sabe que ele existiu, então ninguém chama de novo.</p></div>
       <div class="card"><span class="when">Fim do mês</span><h3>Uma consultora fecha metade do que a outra. E ninguém percebeu.</h3><p>O número está no sistema, mas ninguém tem tempo de abrir, comparar e cobrar.</p></div>
     </div>
     <div class="conta">
       <div class="in">
-        <p>Cada matrícula que escapa não é uma mensalidade. São doze.</p>
+        <p>Cada matrícula que escapa leva junto todos os meses que o aluno ficaria.</p>
         <div class="fields">
           <label>Mensalidade (R$)<input id="tk" type="number" inputmode="numeric" value="250" min="0"></label>
           <label>Matrículas que escapam por mês<input id="qt" type="number" inputmode="numeric" value="2" min="0"></label>
+          <label>Meses que o aluno fica<input class="s" id="pm" type="number" inputmode="numeric" value="8" min="1"></label>
         </div>
       </div>
-      <div class="out"><small>Fica na mesa em um ano</small><strong id="res">R$ 72.000</strong><span id="exp">24 matrículas × 12 mensalidades de R$ 250</span></div>
+      <div class="out"><small>Fica na mesa em um ano</small><strong id="res">R$ 48.000</strong><span id="exp">24 matrículas no ano × 8 meses de R$ 250</span><a class="go" href="/raio-x/">Descobrir onde a minha escola perde matrícula →</a></div>
     </div>
   </div>
 </section>
@@ -312,32 +330,32 @@ footer a{color:var(--muted);margin-left:18px}
 <section class="como" id="como">
   <div class="wrap">
     <span class="eyebrow">Como funciona</span>
-    <h2>Um coordenador, <em>duas frentes.</em></h2>
+    <h2>O que a WasFit faz <em>pela sua escola</em></h2>
     <p class="lead">A IA traz o interessado. A Central garante que a equipe faça o resto: retorno, cobrança, quem sumiu.</p>
     <div class="two">
       <article class="fr">
         <div class="top">
-          <span class="k">Frente 1 · IA de conversas</span>
+          <span class="k">No WhatsApp · IA de conversas</span>
           <h3>Atende como uma consultora da sua escola</h3>
           <p>Liga no WhatsApp que a escola já usa e fala a língua da natação: touca, nível, experimental, reposição.</p>
           <ul>
             <li>Aprende a grade, os planos e as regras da sua escola</li>
             <li>Entende para quem é a aula e o objetivo, e agenda a experimental no horário com vaga</li>
-            <li>Etiqueta cada conversa e move o contato no Kanban sozinha</li>
+            <li>Etiqueta cada conversa e move o contato no funil (Kanban) sozinha</li>
           </ul>
         </div>
-        <div class="shot chat"><div class="tel"><video data-src="/assets/conversa-ia-v2.mp4" poster="/assets/img/conversa-ia-poster.jpg" muted loop playsinline preload="none" width="600" height="1066" aria-label="Conversa real da IA com um pai: pergunta para quem é a aula, entende o objetivo, move o contato no Kanban e apresenta a escola e a metodologia Gustavo Borges"></video></div><p class="leg"><span class="dot"></span> Conversa real, mensagem por mensagem: a IA entende o objetivo do pai, move o contato no Kanban e apresenta a escola. <a href="/assets/img/conversa-1.jpg" target="_blank" rel="noopener">Ver o print original</a></p></div>
+        <div class="shot chat"><div class="tel"><video data-src="/assets/conversa-ia-v3.mp4" poster="/assets/img/conversa-ia-poster.webp" muted loop playsinline preload="none" width="600" height="1066" aria-label="Conversa real da IA com um pai: pergunta para quem é a aula, entende o objetivo, move o contato no Kanban e apresenta a escola e a metodologia Gustavo Borges"></video></div><p class="leg"><span class="dot"></span> Trecho de conversa real, mensagem por mensagem: a IA descobre para quem é a aula e o objetivo, e move o contato no Kanban. <a href="/assets/img/conversa-1.jpg" target="_blank" rel="noopener">Ver o print original</a></p></div>
       </article>
       <article class="fr">
         <div class="top">
-          <span class="k">Frente 2 · Central de Tarefas</span>
+          <span class="k">Na equipe · Central de Tarefas</span>
           <h3>Toda manhã, uma lista para cada pessoa</h3>
-          <p>De noite a Central lê o seu EVO. De manhã cada pessoa abre a própria lista, e quem não cumprir é cobrado.</p>
+          <p>De noite a Central lê o seu EVO. De manhã cada pessoa da equipe abre a própria lista.</p>
           <ul>
             <li>Quem faltou, quem atrasou, quem não fechou depois da experimental</li>
             <li>Cada tarefa já vem com a mensagem pronta para enviar</li>
             <li>No dia seguinte confere no EVO se a tarefa deu resultado</li>
-            <li>Cobra quem não fez o mínimo do dia e pede a justificativa</li>
+            <li>Quem ficou abaixo do mínimo do dia é cobrado e responde o porquê. Você lê tudo num lugar só</li>
           </ul>
           <p class="req">Precisa do EVO. A IA de conversas funciona com ou sem ele.</p>
         </div>
@@ -345,7 +363,7 @@ footer a{color:var(--muted);margin-left:18px}
           <div class="panel">
             <span class="ilustra">Central de Tarefas · dados ilustrativos</span>
             <div class="row"><b>Laura, turma de terça · 2 semanas sem vir</b>Ligar hoje antes que vire cancelamento. <em>A mensagem já está pronta.</em></div>
-            <div class="row"><b>4 interessados parados há 9 dias</b>Plano apresentado, ninguém retomou. <em>A mensagem já está pronta.</em></div>
+            <div class="row"><b>4 interessados parados há 9 dias</b>Plano apresentado, ninguém retomou. <em>Estão na lista de hoje.</em></div>
             <div class="row"><b>Ontem: 3 de 4 tarefas feitas</b>A Central conferiu no EVO: <em>1 matrícula fechada, 1 aluno voltou.</em></div>
             <div class="row"><b>Júlia ficou abaixo do mínimo ontem · 9 de 18 contatos</b>A Central cobrou e pediu justificativa. <em>O gestor vê a resposta aqui.</em></div>
           </div>
@@ -361,22 +379,22 @@ footer a{color:var(--muted);margin-left:18px}
   <div class="wrap">
     <div class="ein-h">
       <div>
-        <span class="eyebrow">Prova · outubro de 2026</span>
-        <h2>Lançada no EIN 2026, <em>com o estande cheio.</em></h2>
+        <span class="eyebrow">Outubro de 2026</span>
+        <h2>Lançada no EIN 2026, <em>o Encontro Internacional de Natação.</em></h2>
         <p class="lead">Donos, coordenadores e professores pararam no estande para conversar com a IA no próprio celular e ver o Kanban funcionando.</p>
       </div>
       <img src="/assets/img/ein-lockup.png" alt="EIN · Encontro Internacional de Natação">
     </div>
     <div class="gal">
       <figure class="g1"><picture><source srcset="/assets/img/ein-gustavo-borges.webp" type="image/webp"><img src="/assets/img/ein-gustavo-borges.jpg" alt="Gustavo Borges com a equipe da WasFit no estande" loading="lazy"></picture><figcaption>Gustavo Borges no estande da WasFit</figcaption></figure>
-      <figure class="g2"><video data-src="/assets/ein-resumo.mp4" poster="/assets/img/ein-resumo-poster.jpg" muted loop playsinline preload="none" width="720" height="900" aria-label="Resumo de 14 segundos do estande da WasFit no EIN 2026"></video><figcaption><span class="dot"></span> o estande no EIN 2026</figcaption></figure>
+      <figure class="g2"><video data-src="/assets/ein-resumo-v2.mp4" poster="/assets/img/ein-resumo-poster.webp" muted loop playsinline preload="none" width="720" height="900" aria-label="Resumo de 14 segundos do estande da WasFit no EIN 2026"></video><figcaption><span class="dot"></span> o estande no EIN 2026</figcaption></figure>
       <div class="strip">
         <figure><picture><source srcset="/assets/img/ein-equipe-painel-v2.webp" type="image/webp"><img src="/assets/img/ein-equipe-painel-v2.jpg" alt="Equipe da WasFit em frente ao painel" loading="lazy" style="object-position:50% 20%"></picture></figure>
         <figure><picture><source srcset="/assets/img/ein-foto-1.webp" type="image/webp"><img src="/assets/img/ein-foto-1.jpg" alt="Demonstração para visitantes" loading="lazy"></picture></figure>
         <figure><picture><source srcset="/assets/img/ein-foto-3.webp" type="image/webp"><img src="/assets/img/ein-foto-3.jpg" alt="Demonstração para uma visitante" loading="lazy"></picture></figure>
       </div>
     </div>
-    <p class="cred">Fotos: @kevincastilho e @marcusftsport. Os valores antigos do painel foram desfocados.</p>
+    <p class="cred">Fotos: @kevincastilho e @marcusftsport.</p>
   </div>
 </section>
 
@@ -385,19 +403,19 @@ footer a{color:var(--muted);margin-left:18px}
   <div class="wrap">
     <div class="pic">
       <picture><source srcset="/assets/img/unidade-positiva.webp" type="image/webp"><img class="u" src="/assets/img/unidade-positiva.jpg" alt="Piscinas das unidades próprias" loading="lazy"></picture>
-      <div class="f"><picture><source srcset="/assets/img/felipe.webp" type="image/webp"><img src="/assets/img/felipe.jpg" alt="Felipe Oliveira" loading="lazy"></picture><div><b>Felipe Oliveira</b><span>fundador · 11 anos operando fitness e natação</span></div></div>
+      <div class="f"><picture><source srcset="/assets/img/felipe.webp" type="image/webp"><img src="/assets/img/felipe.jpg" alt="Felipe Oliveira" loading="lazy"></picture><div><b>Felipe Oliveira</b><span>fundador da rede Positiva</span></div></div>
     </div>
     <div class="txt">
       <span class="eyebrow">Quem construiu</span>
-      <h2>Nasceu na borda da piscina, <em>não numa startup.</em></h2>
-      <p class="lead">A WasFit nasceu para resolver o nosso problema: lead perdido no fim de semana, recepção afogada no sábado de matrícula, aluno que some sem ninguém perceber. Foram dois anos testando dentro das nossas escolas antes de abrir para outras.</p>
+      <h2>Feita na borda da piscina, <em>não numa startup.</em></h2>
+      <p class="lead">Criamos a WasFit para resolver o nosso problema: interessado perdido no fim de semana, recepção afogada no sábado de matrícula, aluno que some sem ninguém perceber. Testamos dentro das nossas escolas antes de abrir para outras.</p>
       <div class="stats">
         <div><b>4</b><span>unidades próprias</span></div>
         <div><b>11</b><span>anos de operação</span></div>
         <div><b>2</b><span>anos testando a IA em casa</span></div>
       </div>
       <div class="seals">
-        <div class="seal"><img src="/assets/img/mgb-credenciado.png" alt="">Escolas credenciadas Gustavo Borges</div>
+        <div class="seal"><img src="/assets/img/mgb-credenciado.png" alt="">Credenciadas Gustavo Borges</div>
         <div class="seal"><img class="evo" src="/assets/img/evo-parceiro.svg" alt="">Parceiro oficial EVO</div>
       </div>
     </div>
@@ -433,7 +451,7 @@ footer a{color:var(--muted);margin-left:18px}
       <details><summary>Preciso saber mexer no EVO ou tirar relatório?</summary><p>Não. A Central lê o seu EVO sozinha toda noite e já entrega o que fazer. A IA vem treinada em natação, e a nossa equipe coloca os dados da sua escola com você na implantação.</p></details>
       <details><summary>Minha escola não usa EVO. Funciona?</summary><p>A IA de conversas funciona. A Central de Tarefas precisa do EVO, porque é de lá que ela tira alunos, frequência, cobranças e vendas.</p></details>
       <details><summary>Serve para centro aquático e hidroginástica?</summary><p>Sim. Atendimento, experimental, cobrança e rematrícula funcionam do mesmo jeito. Na primeira semana ela aprende o vocabulário da sua operação.</p></details>
-      <details><summary>Os dados da escola ficam seguros?</summary><p>Os dados são da sua escola. Nada é vendido nem compartilhado, o acesso fica restrito a quem opera a sua conta e, se um dia você sair, leva a base e o histórico.</p></details>
+      <details><summary>Os dados da escola ficam seguros?</summary><p>Os dados são da sua escola. Não vendemos dados: só usamos os fornecedores necessários para o serviço funcionar, listados na <a href="/privacidade/" style="color:var(--teal)">Política de Privacidade</a>. O acesso fica restrito a quem opera a sua conta e, se um dia você sair, leva a base e o histórico.</p></details>
     </div>
   </div>
 </section>
@@ -442,8 +460,8 @@ footer a{color:var(--muted);margin-left:18px}
 <section class="final">
   <div class="wrap">
     <h2>Vamos olhar a sua <em>escola juntos?</em></h2>
-    <p class="lead">Marque 30 minutos com quem opera escola de natação há 11 anos.</p>
-    <div class="ctas"><a class="btn btn-p" href="/raio-x/">Agendar Raio-X · 30 min</a><a class="btn btn-g" href="/#testar">Testar a IA agora</a></div>
+    <p class="lead">30 minutos por vídeo. Você sai sabendo onde a sua escola perde matrícula.</p>
+    <div class="ctas"><a class="btn btn-p" href="/raio-x/">Agendar Raio-X · 30 min</a></div>
   </div>
 </section>
 
@@ -451,7 +469,7 @@ footer a{color:var(--muted);margin-left:18px}
   <div class="wrap"><span>© 2026 WasFit · Serra/ES · sac@wasfit.com.br</span><span><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="https://app.wasfit.com.br/login">Entrar no WasFit</a><a href="/gestao/">Central de Tarefas</a></span></div>
 </footer>
 
-<div class="sticky"><a class="btn btn-p" href="/raio-x/"><span>Agendar Raio-X</span><small>30 min por vídeo</small></a><a class="btn btn-g" href="/#testar">Testar a IA</a></div>
+<div class="sticky"><a class="btn btn-p" href="/raio-x/"><span>Agendar Raio-X</span><small>30 min por vídeo</small></a></div>
 
 <script src="/modelo/modelo.js" defer></script>
 </body>
