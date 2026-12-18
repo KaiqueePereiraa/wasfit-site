@@ -470,6 +470,15 @@ footer .wa{color:var(--teal)!important}
 .kp div{border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px}
 .kp small{font-size:12.5px;color:#64748B;display:block}.kp b{font-size:26px;font-weight:800;color:#059669;display:block;letter-spacing:-.01em}.kp em{font-style:normal;font-size:12.5px;color:#64748B}
 @media(max-width:900px){.cv-imgs{height:auto;min-height:0}.cv-imgs .tl{position:relative;inset:auto;display:none;padding:16px}.cv-imgs .tl.on{display:flex}.tk li{grid-template-columns:96px 1fr}.tk li em{grid-column:2}.eq .mb{display:none}.eq{font-size:14px}.kp b{font-size:21px}.tl-h .t4{display:block;font-size:18px}}
+
+/* v11: janela da Central do mesmo tamanho da lista */
+.dentro .cv{align-items:stretch}
+.cv-f{display:flex;flex-direction:column;position:static}
+.cv-f .win{flex:1;display:flex;flex-direction:column}
+.cv-f .cv-imgs{flex:1;height:auto;min-height:440px}
+.dentro .cv-l{display:flex;flex-direction:column;gap:10px}.dentro .cv-l li{flex:1 1 auto;display:flex}.dentro .cv-l button{display:flex;flex-direction:column;justify-content:center}
+.cv-cap{font-size:13px;color:var(--dim);margin-top:14px}.cv-cap b{color:var(--muted);font-weight:600}
+@media(max-width:900px){.cv-f .cv-imgs{min-height:0}.dentro .cv-l li{flex:none}}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .res .c{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
@@ -676,8 +685,8 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 <section class="crm-s" id="como">
   <div class="wrap">
     <div class="cab">
-      <span class="eyebrow">O que a WasFit faz pela sua escola</span>
-      <h2>Atende como uma consultora <em>da sua escola</em></h2>
+      <span class="eyebrow">O que a WasFit faz pela sua escola · 1. IA no WhatsApp</span>
+      <h2>Atende no WhatsApp como uma consultora <em>da sua escola</em></h2>
     </div>
     <div class="grid2">
       <ul class="tops" id="tops">
@@ -714,8 +723,8 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 <!-- 3a · A CENTRAL POR DENTRO: telas reais -->
 <section class="dentro" id="por-dentro">
   <div class="wrap">
-    <span class="eyebrow">Na equipe · Central de Tarefas</span>
-    <h2>Toda manhã, <em>uma lista para cada pessoa</em></h2>
+    <span class="eyebrow">O que a WasFit faz pela sua escola · 2. Coordenador</span>
+    <h2>O Coordenador monta, toda manhã, <em>uma lista para cada pessoa</em></h2>
     <p class="lead">De noite a Central lê o seu EVO. De manhã cada pessoa da equipe abre a própria lista, e você vê só o que precisa de você.</p>
     <div class="cv" id="cv">
       <ol class="cv-l">
@@ -788,9 +797,10 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
             </div>
           </div>
         </div>
-        <figcaption>Telas da Central com dados fictícios · <b>Precisa do EVO.</b> A IA de conversas funciona com ou sem ele.</figcaption>
+        
       </figure>
     </div>
+    <p class="cv-cap">Telas da Central com dados fictícios · <b>Precisa do EVO.</b> A IA de conversas funciona com ou sem ele.</p>
   </div>
 </section>
 
