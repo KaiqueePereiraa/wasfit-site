@@ -100,3 +100,12 @@
   document.getElementById('kbDe').addEventListener('click',roda);
   if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){roda();o.disconnect()}},{threshold:.35}).observe(kb)}else roda();
 })();
+// Blocos sobem suavemente ao entrar na tela (só com JS; sem JS tudo aparece)
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var sel='section h2, section .lead, .dor .card, .conta, .fr, .kb, .dentro video, .res .c, .ein figure, .quem .f, .faq details, .rx .steps li';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero')&&e.getBoundingClientRect().top>window.innerHeight});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,irm=[].slice.call(el.parentNode.children).filter(function(x){return x.classList.contains('rv')&&!x.classList.contains('in')});el.style.transitionDelay=Math.min(irm.indexOf(el),4)*90+'ms';el.classList.add('in');io.unobserve(el)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){e.classList.add('rv');io.observe(e)});
+})();
