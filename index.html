@@ -708,6 +708,14 @@ footer .badges img.evo-logo{background:#fff;border-radius:6px;padding:4px 6px;bo
 .tagbox .selo-ic{display:table;margin:0 auto 8px}
 
 @media(max-width:560px){.nav .nv-l{display:none}}
+.nav .entrar{position:relative}
+.nav:has(.entrar[open]){z-index:70}
+.nav .entrar summary{list-style:none;cursor:pointer}.nav .entrar summary::-webkit-details-marker{display:none}
+.nav .entrar summary:after{content:" ▾";font-size:10px}
+.entrar-m{position:absolute;right:0;top:calc(100% + 10px);background:var(--surface);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px;min-width:250px;box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:60}
+.entrar-m a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none}
+.entrar-m a:hover,.entrar-m a:focus-visible{background:var(--surface-2)}
+.entrar-m b{display:block;color:#fff;font-size:14px}.entrar-m small{color:var(--muted);font-size:12.5px}
 /* ============ HUB: duas frentes + Central de Tarefas (18/12) ============ */
 .frentes .fr-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:30px}
 .fr-card{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:26px 24px}
@@ -768,7 +776,7 @@ footer .badges img.evo-logo{background:#fff;border-radius:6px;padding:4px 6px;bo
       <a href="#frentes">Como funciona</a><a href="#prova">A IA</a><a href="#central">Central de Tarefas</a><a href="#diagnostico">Raio-x</a><a href="#faq">Perguntas</a>
     </nav>
     <a class="btn btn-primary" data-agendar data-evt="clique_reuniao" data-loc="nav" href="#diagnostico">Agendar<span class="nv-l"> raio-x</span></a>
-    <a class="login" href="https://app.wasfit.com.br/login">Entrar</a>
+    <details class="entrar"><summary class="login">Entrar</summary><div class="entrar-m"><a href="https://app.wasfit.com.br/login"><b>WasFit</b><small>IA, atendimento e Kanban</small></a><a href="/gestao/"><b>Central de Tarefas</b><small>tarefas da equipe e painel do gestor</small></a></div></details>
   </div>
 </header>
 <nav class="ruler" aria-label="Profundidade">
@@ -1191,7 +1199,7 @@ footer .badges img.evo-logo{background:#fff;border-radius:6px;padding:4px 6px;bo
       <div class="badges"><img src="/assets/img/mgb-credenciado.png" alt=""><span>Treinada na Metodologia Gustavo Borges</span></div>
       <div class="badges"><img src="/assets/img/evo-parceiro.svg" class="evo-logo" alt="" data-hide-se-faltar><span>Parceiro oficial EVO</span></div>
     </div>
-    <div><h4>Produto</h4><a href="#frentes">Como funciona</a><a href="#prova">A IA conversando</a><a href="#central">Central de Tarefas</a><a href="#testar">Testar a IA</a><a href="/raio-x/">Raio-x da escola</a><a href="#ias">As IAs</a><a href="#faq">Perguntas frequentes</a><a href="https://app.wasfit.com.br/login">Entrar na plataforma</a></div>
+    <div><h4>Produto</h4><a href="#frentes">Como funciona</a><a href="#prova">A IA conversando</a><a href="#central">Central de Tarefas</a><a href="#testar">Testar a IA</a><a href="/raio-x/">Raio-x da escola</a><a href="#ias">As IAs</a><a href="#faq">Perguntas frequentes</a><a href="https://app.wasfit.com.br/login">Entrar no WasFit</a><a href="/gestao/">Entrar na Central de Tarefas</a></div>
     <div><h4>Contato</h4><a class="js-wa" data-evt="clique_whatsapp" data-loc="footer" data-msg="geral" href="#">WhatsApp · (27) 99893-2954</a><a href="mailto:sac@wasfit.com.br">sac@wasfit.com.br</a><a href="https://instagram.com/wasfit.ia" rel="noopener">Instagram</a><h4 style="margin-top:18px">Empresa</h4><a href="/privacidade/">Política de privacidade</a><a href="/termos/">Termos de uso</a></div>
   </div>
   <div class="copy">© 2026 WasFit · Serra/ES · wasfit.com.br</div>
