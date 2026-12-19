@@ -562,6 +562,16 @@ footer .wa{color:var(--teal)!important}
 .pronta{margin:12px 0 0;font-size:16px;color:var(--muted);max-width:860px}.pronta b{color:var(--teal);font-weight:700}
 .tops li[data-t],.palco .pf li{cursor:pointer}.tops li[data-t]:hover{color:var(--ink)}.tops li[data-t]:focus-visible,.palco .pf li:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .dentro{padding-top:72px;padding-bottom:64px}.dentro .cv-l button{padding:13px 18px}.dentro .cv-l li.on span{max-height:60px}
+.ver{background:var(--deep);padding-top:72px;padding-bottom:72px}
+.ver-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.vc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.vc-h{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:12px}.vc-h em{font-style:normal;color:var(--teal);white-space:nowrap}
+.vb{display:grid;grid-template-columns:82px 1fr 38px;align-items:center;gap:10px;font-size:13.5px;padding:5px 0}.vb span{color:var(--ink)}.vb b{text-align:right}
+.vb i{height:8px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.vb u{display:block;height:100%;border-radius:9px;background:var(--teal);transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.vb.x u{background:#FF8A7A}.vb.x b,.vb.x span{color:#FF8A7A}
+.vc .t4{display:block;margin-top:16px;font-size:17px}.vc p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.ver:not(.on) .vb u{transform:scaleX(0)}
+@media(max-width:900px){.ver-g{grid-template-columns:1fr}}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .res .c{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
@@ -898,6 +908,41 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </section>
 
+<!-- 3c · O QUE VOCÊ PASSA A ENXERGAR: a resposta para as perguntas da equipe no Raio-X -->
+<section class="ver" id="enxergar">
+  <div class="wrap">
+    <span class="eyebrow">Com o Coordenador</span>
+    <h2>O que você passa a <em>enxergar</em></h2>
+    <div class="ver-g">
+      <div class="vc">
+        <div class="vc-h">Mensagens da recepção · ontem <em>mínimo 33</em></div>
+        <div class="vb"><span>Bianca</span><i><u style="width:84%"></u></i><b>38</b></div>
+        <div class="vb"><span>Júlia</span><i><u style="width:69%"></u></i><b>31</b></div>
+        <div class="vb x"><span>Camila</span><i><u style="width:24%"></u></i><b>11</b></div>
+        <strong class="t4">Quem está fazendo de verdade</strong>
+        <p>Quantas mensagens de prospecção e de retenção cada pessoa mandou. Sem perguntar.</p>
+      </div>
+      <div class="vc">
+        <div class="vc-h">Conversão da recepção · 30 dias <em>média 31%</em></div>
+        <div class="vb"><span>Bianca</span><i><u style="width:84%"></u></i><b>42%</b></div>
+        <div class="vb"><span>Júlia</span><i><u style="width:70%"></u></i><b>35%</b></div>
+        <div class="vb x"><span>Camila</span><i><u style="width:32%"></u></i><b>16%</b></div>
+        <strong class="t4">Quem precisa de treinamento</strong>
+        <p>De cada 10 interessados, quantos cada uma matricula. Quem está abaixo da média aparece sozinho.</p>
+      </div>
+      <div class="vc">
+        <div class="vc-h">Experimental → matrícula · 30 dias <em>média 52%</em></div>
+        <div class="vb"><span>Prof. Ana</span><i><u style="width:88%"></u></i><b>61%</b></div>
+        <div class="vb"><span>Prof. Lucas</span><i><u style="width:78%"></u></i><b>54%</b></div>
+        <div class="vb x"><span>Prof. Rafael</span><i><u style="width:26%"></u></i><b>18%</b></div>
+        <strong class="t4">Qual professor converte menos</strong>
+        <p>Você chama o professor certo para conversar, com o número na mão.</p>
+      </div>
+    </div>
+    <p class="cv-cap">Números fictícios, no formato que a Central mostra.</p>
+  </div>
+</section>
+
 <!-- 3b · RESULTADO -->
 <section class="res" id="resultado">
   <div class="wrap">
@@ -1044,6 +1089,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=21" defer></script>
+<script src="/modelo/modelo.js?v=22" defer></script>
 </body>
 </html>

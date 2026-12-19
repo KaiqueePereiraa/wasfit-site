@@ -278,3 +278,8 @@ function wfChat(root,passos,aoPasso,alvo){
   if(!('IntersectionObserver' in window)){vis=true;ciclo();return}
   new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!rod)ciclo()},{threshold:.35}).observe(sc);
 })();
+
+(function(){var v=document.querySelector('.ver');if(!v)return;
+  if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){v.classList.add('on');return}
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){v.classList.add('on');o.disconnect()}},{threshold:.35}).observe(v);
+})();
