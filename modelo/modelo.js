@@ -193,7 +193,7 @@ function wfChat(root,passos,aoPasso,alvo){
     {o:1,h:'Aqui a gente segue a Metodologia Gustavo Borges 🏊 O Theo começa na adaptação, com a touca do nível dele, e troca de touca conforme evolui.',hr:'19:40',w:2600},
     {s:'Com o EVO · mensalidade vencida há 3 dias',w:1200,f:function(){topo(5);quem('Roberta A.','RA','#10B981')}},
     {o:1,h:'Oi, Roberta! A mensalidade da hidro venceu dia 10. Quer que eu mande o link para pagar? 😊',hr:'10:02',w:2600}
-  ],function(p){if(p.f)p.f()},win);
+  ],function(p){if(p.f)p.f()},ph.closest('.crm-s')||win);
   var ini={0:0,1:1,2:2,3:4,4:7,5:10};
   tops.forEach(function(l){l.setAttribute('role','button');l.tabIndex=0;function vai(){ch2.ir(ini[+l.dataset.t])}
     l.addEventListener('click',vai);l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();vai()}})});
