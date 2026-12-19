@@ -124,17 +124,18 @@ function wfChat(root,passos,aoPasso,alvo){
     if(aoPasso)aoPasso(p,i)}
   /* começa do passo "de": os anteriores aparecem na hora, o resto segue no ritmo normal */
   function roda(de){
-    de=de||0;tm.forEach(clearTimeout);tm=[];log.innerHTML='';var t=de?250:600;
-    for(var a=0;a<de;a++)mostra(passos[a],a);
-    passos.forEach(function(p,i){if(i<de)return;
+    var pula=de!=null&&de>=0;de=pula?de:-1;tm.forEach(clearTimeout);tm=[];log.innerHTML='';var t=pula?1200:600;
+    for(var a=0;a<=de;a++)mostra(passos[a],a);
+    if(pula)log.scrollTop=log.scrollHeight;
+    passos.forEach(function(p,i){if(i<=de)return;
       if(p.o&&!reduz){var d0=t;tm.push(setTimeout(function(){el('dig','<span></span><span></span><span></span>')},d0));t+=900}
       tm.push(setTimeout(function(){mostra(p,i)},t));
       t+=p.w||1700;
     });
-    tm.push(setTimeout(function(){roda(0)},t+4000));
+    tm.push(setTimeout(function(){roda()},t+4000));
   }
   var ok=false;
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting&&!ok){ok=true;roda(0)}},{threshold:.25}).observe(alvo||root)}else{ok=true;roda(0)}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting&&!ok){ok=true;roda()}},{threshold:.25}).observe(alvo||root)}else{ok=true;roda()}
   return {ir:function(n){ok=true;roda(n)}};
 }
 (function(){
