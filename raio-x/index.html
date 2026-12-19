@@ -6,7 +6,7 @@
 <!-- CSP também vai por cabeçalho (.htaccess/_headers/netlify.toml). Esta <meta> é a única
      proteção no GitHub Pages, que não lê aqueles arquivos. Os hashes são dos <script>
      inline DESTA página: se editar qualquer um deles, recalcule. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-+skJ+JYAGuSc7uQjyOIpjGvQIwrbvZ+u/n+l67+o8Zw=' 'sha256-XlXghU+xlMp/KNKjrvnIkC4hwlKeLUG/cxR0xhMvv9M='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-/bG/Ho9yluE+Mfij5MS8m4glLcbnwxGb2Dk/d0wRmuc=' 'sha256-XlXghU+xlMp/KNKjrvnIkC4hwlKeLUG/cxR0xhMvv9M='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <!-- sem cadeado nunca: quem chega por http:// vai para https:// (o Cloudflare ainda nao redireciona sozinho) -->
 <script>if(location.protocol==='http:'&&/(^|\.)wasfit\.com\.br$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
 <script src="/assets/js/meta-pixel.js"></script>
@@ -128,9 +128,10 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
   <!-- PASSO 2 -->
   <div class="card" id="p3" hidden>
     <div class="score"><div class="gauge" id="gauge" style="--p:0"><b id="gn">0</b></div><div><h2 id="rt"></h2><p id="rs"></p></div></div>
-    <ul class="leaks" id="leaks"></ul>
     <div class="money" id="money"></div>
     <button class="btn btn-primary" type="button" id="querBtn">Quero ver na reunião como fechar esses furos · 30 min</button>
+    <ul class="leaks" id="leaks"></ul>
+    <button class="btn btn-primary" type="button" id="querBtn2">Quero ver na reunião como fechar esses furos · 30 min</button>
     <p class="fine">Cenário ilustrativo com ticket médio de R$ 250 e contrato de 12 meses. A WasFit não garante resultados comerciais.</p>
   </div>
 
@@ -192,7 +193,7 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
   ];
   var lead={},ans={},res=null,enviado=false;
   var p1=document.getElementById('p1'),p2=document.getElementById('p2'),p3=document.getElementById('p3');
-  function step(n){['s1','s2','s3'].forEach(function(id,i){document.getElementById(id).classList.toggle('on',i<n)});window.scrollTo({top:0,behavior:'smooth'})}
+  function step(n){['s1','s2','s3'].forEach(function(id,i){document.getElementById(id).classList.toggle('on',i<n)});var c=document.getElementById(n==2?'p3':n==3?'p1':'p2');window.scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-90),behavior:'smooth'})}
   function push(ev,extra){var d={event:ev};for(var k in (extra||{}))d[k]=extra[k];window.dataLayer.push(d)}
   /* monta o corpo no mesmo formato que a plataforma reconhece */
   function corpo(){
@@ -243,11 +244,11 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
     p2.hidden=true;p3.hidden=false;step(2);
   });
   /* quer a reunião: abre os dados */
-  document.getElementById('querBtn').addEventListener('click',function(){
+  ['querBtn','querBtn2'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){
     push('abriu_agendar',{local:'raiox_pagina'});
     p3.hidden=true;p1.hidden=false;step(3);
-    setTimeout(function(){document.getElementById('nome').focus()},300);
-  });
+    setTimeout(function(){document.getElementById('nome').focus({preventScroll:true})},300);
+  })});
   /* PASSO 3: confirma os dados, manda para a plataforma e a planilha, segue para a agenda */
   p1.addEventListener('submit',function(e){
     e.preventDefault();if(enviado)return;
