@@ -6,7 +6,7 @@
 <!-- CSP também vai por cabeçalho (.htaccess/_headers/netlify.toml). Esta <meta> é a única
      proteção no GitHub Pages, que não lê aqueles arquivos. Os hashes são dos <script>
      inline DESTA página: se editar qualquer um deles, recalcule. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-ktX7iuuroNc3e6uSjxdl/UQ9g4t91kqWnps4sQkedHE=' 'sha256-XlXghU+xlMp/KNKjrvnIkC4hwlKeLUG/cxR0xhMvv9M='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-i+5TtAINj/F4xi27NtkL6Dp5S+5QASycxKGXJ9Ihcuw=' 'sha256-XlXghU+xlMp/KNKjrvnIkC4hwlKeLUG/cxR0xhMvv9M='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <!-- sem cadeado nunca: quem chega por http:// vai para https:// (o Cloudflare ainda nao redireciona sozinho) -->
 <script>if(location.protocol==='http:'&&/(^|\.)wasfit\.com\.br$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
 <script src="/assets/js/meta-pixel.js"></script>
@@ -249,7 +249,7 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
     var ul=document.getElementById('leaks');ul.innerHTML='';
     Q.filter(function(q){return !ans[q.k]}).concat(Q.filter(function(q){return ans[q.k]})).forEach(function(q){var li=document.createElement('li');li.className=ans[q.k]?'ok':'';li.innerHTML='<b>'+q.t+'</b><span>'+(ans[q.k]?q.ok:q.leak)+'</span>';ul.appendChild(li)});
     var m=document.getElementById('money');
-    if(vaz>0){var mat=Math.max(1,vaz);m.innerHTML='<strong>~R$ '+(mat*36000).toLocaleString('pt-BR')+' por ano em receita contratada</strong>'+(mat==1?'Se esse furo custar só 1 aluno por mês.':'Se cada um dos '+vaz+' furos custar só 1 aluno por mês (R$ 250 × 12 meses × 12).')+'<small>Conta ilustrativa. A reunião usa os números da sua escola.</small>'}
+    if(vaz>0){var mat=Math.max(1,vaz);m.innerHTML='<strong>~R$ '+(mat*36000).toLocaleString('pt-BR')+' por ano em mensalidades que deixam de entrar</strong>'+vaz+(vaz==1?' furo':' furos')+' × 1 aluno por mês × R$ 250 × 12 meses de contrato.'+'<small>Conta ilustrativa. A reunião usa os números da sua escola.</small>'}
     else{m.innerHTML='<strong>A pergunta muda</strong>Não é o que vaza. É quantas matrículas a mais a mesma equipe fecha. É isso que a gente mostra na reunião.'}
     res={score:n+'/'+tot,n:n,vaz:vaz,t:t,evo:ans.evo?'sim':'não',
       furos:Q.filter(function(q){return !q.neutral&&!ans[q.k]}).map(function(q){return q.k}).join(', ')||'nenhum'};
