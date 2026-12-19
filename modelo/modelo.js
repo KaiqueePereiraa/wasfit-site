@@ -220,8 +220,8 @@ function wfChat(root,passos,aoPasso,alvo){
   function $(r,q){return r.querySelector(q)}
   function cena1(r,fim){var q=$(r,'.q'),bd=$(r,'.badge'),rel=$(r,'.rel'),ft=$(r,'.ft'),x=$(r,'.x');
     var ns=[['MT','Mãe do Theo'],['RC','Rafael · adulto'],['JS','Juliana · hidro'],['PA','Pai da Alice'],['CL','Camila · bebê'],['DF','Diego · 2x semana'],['LN','Letícia · reposição']],n=0,m=0,t=[];
-    q.innerHTML='';ft.classList.remove('on');bd.textContent='0';rel.textContent='08:00';x.textContent='0';
-    var iv=setInterval(function(){n=Math.min(40,n+3);m+=15;bd.textContent=n;var hh=8+Math.floor(m/60);rel.textContent=(hh<10?'0':'')+hh+':'+('0'+m%60).slice(-2);
+    q.innerHTML='';ft.classList.remove('on');bd.textContent='40';rel.textContent='08:00';x.textContent='0';
+    var iv=setInterval(function(){n=Math.min(40,n+3);m+=15;var hh=8+Math.floor(m/60);rel.textContent=(hh<10?'0':'')+hh+':'+('0'+m%60).slice(-2);
       if(t.length<ns.length){var e=document.createElement('div');e.className='r';var d=ns[t.length];e.innerHTML='<i>'+d[0]+'</i><b>'+d[1]+'</b><span>agora</span>';q.insertBefore(e,q.firstChild);t.push({e:e,a:0});if(q.children.length>4)q.removeChild(q.lastChild)}
       t.forEach(function(o){o.a+=15;var sp=o.e.querySelector('span');sp.textContent='esperando '+(o.a<60?o.a+' min':Math.floor(o.a/60)+'h'+(o.a%60?('0'+o.a%60).slice(-2):''));if(o.a>=60)o.e.classList.add('late')});
       if(n>=40){clearInterval(iv);var g=0;[].slice.call(q.children).reverse().slice(0,3).forEach(function(e,k){setTimeout(function(){e.classList.add('gone');e.querySelector('span').textContent='fechou em outra escola';x.textContent=++g},500+k*500)});setTimeout(function(){ft.classList.add('on')},1900);setTimeout(fim,5200)}},420);
@@ -247,7 +247,7 @@ function wfChat(root,passos,aoPasso,alvo){
     new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!rodando)roda()},{threshold:.4}).observe(r)});
 })();
 
-// Resultados: a linha dos 48 dias enche; os números já aparecem no valor final
+// Resultados: linha dos 48 dias e números já parados no valor final (nada de 'dia 33' no meio da animação)
 (function(){
   var g=document.getElementById('resg'),tl=document.getElementById('tl48');if(!g||!tl)return;
   var bs=[].slice.call(document.querySelectorAll('#resg b[data-n]')),cs=[].slice.call(g.querySelectorAll('.c')),ln=tl.querySelector('i'),em=tl.querySelector('em'),u=tl.querySelector('u');
@@ -255,8 +255,7 @@ function wfChat(root,passos,aoPasso,alvo){
   function fmt(b,v){return (b.dataset.p||'')+Math.round(v).toLocaleString('pt-BR')}
   function quadro(t){var e=1-Math.pow(1-t,3);ln.style.width=(t*100)+'%';em.style.left=(t*100)+'%';u.textContent=Math.max(1,Math.round(t*48));
     cs.forEach(function(c){c.style.setProperty('--p',(t*100)+'%')})}
-  if(reduz||!('IntersectionObserver' in window)){quadro(1);g.classList.add('fim');return}
-  quadro(0);
+  quadro(1);g.classList.add('fim');return;
   var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var t0=performance.now(),D=3600;
     (function f(now){var t=Math.min(1,(now-t0)/D);quadro(t);if(t<1)requestAnimationFrame(f);else g.classList.add('fim')})(t0)},{threshold:.35});
   io.observe(g);

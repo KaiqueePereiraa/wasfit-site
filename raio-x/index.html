@@ -6,7 +6,7 @@
 <!-- CSP também vai por cabeçalho (.htaccess/_headers/netlify.toml). Esta <meta> é a única
      proteção no GitHub Pages, que não lê aqueles arquivos. Os hashes são dos <script>
      inline DESTA página: se editar qualquer um deles, recalcule. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-J40OnJ+KWMq2+4ctLKkcIVuh00+LE4ZQvDdKmX/OCJ8=' 'sha256-XlXghU+xlMp/KNKjrvnIkC4hwlKeLUG/cxR0xhMvv9M='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-ktX7iuuroNc3e6uSjxdl/UQ9g4t91kqWnps4sQkedHE=' 'sha256-XlXghU+xlMp/KNKjrvnIkC4hwlKeLUG/cxR0xhMvv9M='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <!-- sem cadeado nunca: quem chega por http:// vai para https:// (o Cloudflare ainda nao redireciona sozinho) -->
 <script>if(location.protocol==='http:'&&/(^|\.)wasfit\.com\.br$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
 <script src="/assets/js/meta-pixel.js"></script>
@@ -105,7 +105,7 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){.wavi-fx a{animation:none}}
 @media(max-width:860px){.wavi-fx{display:none}}
 .dica{font-size:14px;color:var(--muted);margin:-4px 0 10px}.dica b{color:#fff}
-.cont{position:sticky;top:0;z-index:5;background:rgba(4,18,27,.96);padding:10px 0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.08)}.cont b{color:var(--teal);font-size:14px}
+.cont{position:sticky;top:0;z-index:5;background:var(--surface);padding:10px 0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.08)}.cont b{color:var(--teal);font-size:14px}
 .sn button{min-height:48px;min-width:84px;font-size:13px}.sn{gap:12px}
 #verRes.falta{opacity:.55}
 @media(max-width:700px){.sn{width:100%}.sn button{flex:1}}
@@ -126,7 +126,6 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
   <!-- PASSO 1 -->
   <div class="card" id="p2">
     <h2>Responda com sinceridade</h2>
-    <p class="dica">Se não souber, marque <b>Não</b>. Quase toda escola marca.</p>
     <div class="cont" id="cont" aria-live="polite"><b id="contN">0</b> de 10 respondidas</div>
     <div id="qs"></div>
     <button class="btn btn-primary" id="verRes" disabled>Faltam 10 respostas</button>
@@ -155,8 +154,8 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
         <div><label for="cidade">Cidade / UF</label><input id="cidade" name="cidade" required placeholder="Vitória / ES"></div>
       </div>
       <div class="row2">
-        <div><label for="alunos">Alunos ativos</label><select id="alunos" name="alunos"><option>0 a 150</option><option>150 a 300</option><option>300 a 500</option><option>mais de 500</option></select></div>
-        <div><label for="cargo">Você é</label><select id="cargo" name="cargo"><option>Dono(a) / gestor(a)</option><option>Coordenador(a)</option><option>Professor(a)</option><option>Recepção</option></select></div>
+        <div><label for="alunos">Alunos ativos</label><select id="alunos" name="alunos" required><option value="" selected disabled>Escolha</option><option>0 a 150</option><option>150 a 300</option><option>300 a 500</option><option>mais de 500</option></select></div>
+        <div><label for="cargo">Você é</label><select id="cargo" name="cargo" required><option value="" selected disabled>Escolha</option><option>Dono(a) / gestor(a)</option><option>Coordenador(a)</option><option>Professor(a)</option><option>Recepção</option></select></div>
       </div>
     </div>
     <div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -260,7 +259,7 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
   /* quer a reunião: abre os dados */
   ['querBtn','querBtn2'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){
     push('abriu_agendar',{local:'raiox_pagina'});
-    p3.hidden=true;p1.hidden=false;step(3);
+    document.getElementById('querBtn').hidden=true;document.getElementById('querBtn2').hidden=true;p1.hidden=false;step(3);
     setTimeout(function(){document.getElementById('nome').focus({preventScroll:true})},300);
   })});
   /* PASSO 3: confirma os dados, manda para a plataforma e a planilha, segue para a agenda */
