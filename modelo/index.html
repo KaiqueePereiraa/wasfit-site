@@ -572,14 +572,14 @@ footer .wa{color:var(--teal)!important}
 .vc .t4{display:block;margin-top:16px;font-size:17px}.vc p{color:var(--muted);font-size:14.5px;margin-top:6px}
 @media(max-width:900px){.ver-g{grid-template-columns:1fr}}
 .ver-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.ver-tg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
-.ver-tg button{border:0;background:none;color:var(--muted);font:600 14px var(--text);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px;transition:background .25s,color .25s}
+.ver-tg{display:flex;align-items:center;gap:14px;margin-top:26px}
+.ver-tg button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 14px var(--text);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px;transition:background .25s,color .25s}
 .ver-tg button[aria-pressed=true]{background:var(--teal);color:#04121B}
 .ver.m0 .ver-tg button[data-m="0"]{background:#FF8A7A;color:#04121B}
-.ver-tg button[data-m="1"]{position:relative;overflow:hidden}.ver-tg .lt{position:relative}
-.ver-tg .ld{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(21,234,158,.28);border-right:2px solid var(--teal);border-radius:999px 0 0 999px}
+.ver-tg .trk{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.ver-tg .ld{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF8A7A,var(--teal));border-radius:9px}
 .ver-tg .ld.vai{width:100%;transition:width 6s linear}
-.ver.m1 .ver-tg .ld{opacity:0}
+.ver.m1 .ver-tg .ld{width:100%;transition:width .4s}
 .vc{position:relative;display:flex;flex-direction:column}
 .vc-q{order:3;margin-top:14px;background:rgba(255,138,122,.1);border:1px solid rgba(255,138,122,.35);border-radius:14px 14px 14px 4px;padding:10px 13px}
 .vc-q b{display:block;font-size:15px;color:#fff}.vc-q small{display:block;font-size:13.5px;color:#FF8A7A;font-weight:600;margin-top:2px}
@@ -599,7 +599,7 @@ footer .wa{color:var(--teal)!important}
 .ver-g .vc:nth-child(2) .vc-a{transition-delay:1.35s}.ver-g .vc:nth-child(3) .vc-a{transition-delay:1.6s}
 .ver.m1 .vb.x span,.ver.m1 .vb.x b{animation:vxp 1.6s 1.1s 2}
 @keyframes vxp{50%{color:#fff}}
-@media(max-width:900px){.ver-tg{width:100%}.ver-tg button{flex:1}}
+@media(max-width:900px){.ver-tg{gap:8px}.ver-tg button{padding:10px 12px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.vc-a,.vc-q,.vc .vb,.vb u{transition:none!important}.ver.m1 .vb.x span,.ver.m1 .vb.x b{animation:none}}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
@@ -918,9 +918,9 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 <section class="ver" id="enxergar">
   <div class="wrap">
     <span class="eyebrow">Com o Coordenador</span>
-    <div class="ver-top"><h2>O que você passa a <em>enxergar</em></h2>
-      <div class="ver-tg" role="group" aria-label="Comparar"><button type="button" data-m="0">Hoje</button><button type="button" data-m="1"><span class="ld" aria-hidden="true"></span><span class="lt">Com o Coordenador</span></button></div></div>
+    <div class="ver-top"><h2>O que você passa a <em>enxergar</em></h2></div>
     <p class="ver-s">Você não precisa interpretar número. O Coordenador compara cada pessoa com a média e <b>já diz o que fazer.</b></p>
+    <div class="ver-tg" role="group" aria-label="Comparar"><button type="button" data-m="0">Hoje</button><span class="trk" aria-hidden="true"><span class="ld"></span></span><button type="button" data-m="1">Com o Coordenador</button></div>
     <div class="ver-g">
       <div class="vc">
         <div class="vc-q"><b>Quem mandou mensagem ontem?</b><small>Hoje você não tem esse número. Só descobre quando o aluno já foi embora.</small></div>
@@ -1107,6 +1107,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=31" defer></script>
+<script src="/modelo/modelo.js?v=32" defer></script>
 </body>
 </html>
