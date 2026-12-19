@@ -579,6 +579,14 @@ footer .wa{color:var(--teal)!important}
 .ver-tg .trk{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
 .ver-tg .ld{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF8A7A,var(--teal));border-radius:9px}
 .ver-tg .ld.vai{width:100%;transition:width 6s linear}
+.ver-tg button[data-m="1"]{position:relative;overflow:visible}
+.ver-tg button:hover{color:var(--ink);border-color:var(--teal)}
+.ver-tg .mao{position:absolute;right:14px;bottom:-22px;font-size:24px;line-height:1;pointer-events:none;animation:mao 1.4s ease-in-out infinite}
+@keyframes mao{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-7px) scale(.9)}}
+.ver.m1 .ver-tg .mao,.ver.clicou .ver-tg .mao{display:none}
+.ver-dica{margin-top:10px;text-align:center;font-size:13px;color:var(--muted)}.ver-dica b{color:var(--ink);font-weight:600}
+.ver-dica .tc{display:none}@media(hover:none){.ver-dica .tc{display:inline}.ver-dica .pc{display:none}}
+@media(prefers-reduced-motion:reduce){.ver-tg .mao{animation:none}}
 .ver.m1 .ver-tg .ld{width:100%;transition:width .4s}
 .vc{position:relative;display:flex;flex-direction:column}
 .vc-q{order:3;margin-top:14px;background:rgba(255,138,122,.1);border:1px solid rgba(255,138,122,.35);border-radius:14px 14px 14px 4px;padding:10px 13px}
@@ -599,7 +607,7 @@ footer .wa{color:var(--teal)!important}
 .ver-g .vc:nth-child(2) .vc-a{transition-delay:1.35s}.ver-g .vc:nth-child(3) .vc-a{transition-delay:1.6s}
 .ver.m1 .vb.x span,.ver.m1 .vb.x b{animation:vxp 1.6s 1.1s 2}
 @keyframes vxp{50%{color:#fff}}
-@media(max-width:900px){.ver-tg{gap:8px}.ver-tg button{padding:10px 12px;font-size:13.5px}}
+@media(max-width:900px){.ver-dica{margin-top:20px;text-align:left}.ver-tg{gap:8px}.ver-tg button{padding:10px 12px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.vc-a,.vc-q,.vc .vb,.vb u{transition:none!important}.ver.m1 .vb.x span,.ver.m1 .vb.x b{animation:none}}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
@@ -921,7 +929,8 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
     <span class="eyebrow">Com o Coordenador</span>
     <div class="ver-top"><h2>O que você passa a <em>enxergar</em></h2></div>
     <p class="ver-s">Você não precisa interpretar número. O Coordenador compara cada pessoa com a média e <b>já diz o que fazer.</b></p>
-    <div class="ver-tg" role="group" aria-label="Comparar"><button type="button" data-m="0">Hoje</button><span class="trk" aria-hidden="true"><span class="ld"></span></span><button type="button" data-m="1">Com o Coordenador</button></div>
+    <div class="ver-tg" role="group" aria-label="Comparar"><button type="button" data-m="0">Hoje</button><span class="trk" aria-hidden="true"><span class="ld"></span></span><button type="button" data-m="1">Com o Coordenador<span class="mao" aria-hidden="true">👆</span></button></div>
+    <p class="ver-dica"><span class="pc">Clique</span><span class="tc">Toque</span> em <b>Hoje</b> ou <b>Com o Coordenador</b> para comparar</p>
     <div class="ver-g">
       <div class="vc">
         <div class="vc-q"><b>Quem mandou mensagem ontem?</b><small>Hoje você não tem esse número. Só descobre quando o aluno já foi embora.</small></div>
@@ -1108,6 +1117,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=32" defer></script>
+<script src="/modelo/modelo.js?v=33" defer></script>
 </body>
 </html>
