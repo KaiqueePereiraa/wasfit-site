@@ -629,7 +629,9 @@ footer .wa{color:var(--teal)!important}
 .gal .g2 video{position:absolute;inset:0}
 .gal .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .gal .strip figure{aspect-ratio:4/3}
-@media(min-width:901px){.ein{padding:0}.ein .wrap{height:max(100svh,600px);display:flex;flex-direction:column;padding-top:92px;padding-bottom:28px}.ein h2{font-size:clamp(28px,3.4vw,44px)}.ein .lead{margin-top:8px}.ein-h img{width:150px}.gal{flex:1;min-height:0;margin-top:20px;max-height:680px;grid-template-rows:minmax(0,1fr) 30%}.gal .g1{aspect-ratio:auto;min-height:0}.gal .g1 img{object-position:50% 8%}.gal .strip{min-height:0}.gal .strip figure{aspect-ratio:auto;height:100%}}
+.gal .strip figure{cursor:pointer;transition:transform .2s,box-shadow .2s}.gal .strip figure:hover,.gal .strip figure:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px var(--teal);outline:0}
+.gal .g1 picture{display:block;height:100%;animation:gtroca .35s ease}@keyframes gtroca{from{opacity:.3}to{opacity:1}}
+@media(min-width:901px){.ein{padding:0}.ein .wrap{height:max(100svh,600px);display:flex;flex-direction:column;padding-top:92px;padding-bottom:28px}.ein h2{font-size:clamp(28px,3.4vw,44px)}.ein .lead{margin-top:8px}.ein-h img{width:150px}.gal{flex:1;min-height:0;margin-top:20px;max-height:680px;grid-template-rows:minmax(0,1fr) 19%}.gal{grid-template-columns:minmax(0,1fr) auto}.gal .g2{height:100%;width:auto;aspect-ratio:720/900}.gal .g1{aspect-ratio:auto;min-height:0}.gal .g1 img{object-position:50% 8%}.gal .strip{min-height:0}.gal .strip figure{aspect-ratio:auto;height:100%}}
 .gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(4,18,27,.78);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:99px;display:flex;align-items:center;gap:7px}
 .gal .g2 figcaption{top:12px;bottom:auto}
 .depo{margin-top:14px;border:1.5px dashed rgba(169,184,200,.4);border-radius:var(--r);padding:22px 26px;display:flex;gap:18px;align-items:center;color:var(--muted)}
@@ -996,12 +998,12 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
       <img src="/assets/img/ein-lockup.png" alt="EIN · Encontro Internacional de Natação">
     </div>
     <div class="gal">
-      <figure class="g1"><picture><source srcset="/assets/img/ein-gustavo-borges.webp" type="image/webp"><img src="/assets/img/ein-gustavo-borges.jpg" alt="Gustavo Borges com a equipe da WasFit no estande" loading="lazy"></picture><figcaption>Gustavo Borges no estande da WasFit</figcaption></figure>
+      <figure class="g1"><picture data-cap="Gustavo Borges no estande da WasFit"><source srcset="/assets/img/ein-gustavo-borges.webp" type="image/webp"><img src="/assets/img/ein-gustavo-borges.jpg" alt="Gustavo Borges com a equipe da WasFit no estande" loading="lazy"></picture><figcaption>Gustavo Borges no estande da WasFit</figcaption></figure>
       <figure class="g2"><video data-src="/assets/ein-resumo-v2.mp4" poster="/assets/img/ein-resumo-poster.webp" muted loop playsinline preload="none" width="720" height="900" aria-label="Resumo de 14 segundos do estande da WasFit no EIN 2026"></video><figcaption><span class="dot"></span> o estande no EIN 2026</figcaption></figure>
       <div class="strip">
-        <figure><picture><source srcset="/assets/img/ein-equipe-painel-v2.webp" type="image/webp"><img src="/assets/img/ein-equipe-painel-v2.jpg" alt="Equipe da WasFit em frente ao painel" loading="lazy" style="object-position:50% 20%"></picture></figure>
-        <figure><picture><source srcset="/assets/img/ein-foto-1.webp" type="image/webp"><img src="/assets/img/ein-foto-1.jpg" alt="Demonstração para visitantes" loading="lazy"></picture></figure>
-        <figure><picture><source srcset="/assets/img/ein-foto-3.webp" type="image/webp"><img src="/assets/img/ein-foto-3.jpg" alt="Demonstração para uma visitante" loading="lazy"></picture></figure>
+        <figure role="button" tabindex="0" aria-label="Ver esta foto grande"><picture data-cap="A equipe da WasFit no estande"><source srcset="/assets/img/ein-equipe-painel-v2.webp" type="image/webp"><img src="/assets/img/ein-equipe-painel-v2.jpg" alt="Equipe da WasFit em frente ao painel" loading="lazy" style="object-position:50% 20%"></picture></figure>
+        <figure role="button" tabindex="0" aria-label="Ver esta foto grande"><picture data-cap="Demonstração para visitantes"><source srcset="/assets/img/ein-foto-1.webp" type="image/webp"><img src="/assets/img/ein-foto-1.jpg" alt="Demonstração para visitantes" loading="lazy"></picture></figure>
+        <figure role="button" tabindex="0" aria-label="Ver esta foto grande"><picture data-cap="Demonstração da IA no celular"><source srcset="/assets/img/ein-foto-3.webp" type="image/webp"><img src="/assets/img/ein-foto-3.jpg" alt="Demonstração para uma visitante" loading="lazy"></picture></figure>
       </div>
     </div>
   </div>
@@ -1117,6 +1119,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=33" defer></script>
+<script src="/modelo/modelo.js?v=34" defer></script>
 </body>
 </html>

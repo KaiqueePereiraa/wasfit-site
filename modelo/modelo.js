@@ -297,3 +297,12 @@ function wfChat(root,passos,aoPasso,alvo){
   var ld=v.querySelector('.ld');
   new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();if(ld){ld.offsetWidth;ld.classList.add('vai')}tm=setTimeout(function(){if(auto)modo(1)},6000)}},{threshold:.4}).observe(v);
 })();
+
+// EIN: clicar numa foto pequena troca de lugar com a grande
+(function(){var g=document.querySelector('.gal .g1');if(!g)return;var cap=g.querySelector('figcaption');
+  [].slice.call(document.querySelectorAll('.gal .strip figure')).forEach(function(f){
+    function troca(){var a=g.querySelector('picture'),b=f.querySelector('picture');if(!a||!b)return;
+      g.insertBefore(b,g.firstChild);f.insertBefore(a,f.firstChild);
+      if(cap&&b.dataset.cap){var d=cap.querySelector('i,span');cap.lastChild.nodeValue=b.dataset.cap}}
+    f.addEventListener('click',troca);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();troca()}})});
+})();
