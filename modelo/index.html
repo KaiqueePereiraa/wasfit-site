@@ -789,6 +789,21 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   .crm-s .grid2{gap:12px!important}
 }
 .sc-m{margin-top:12px;font-size:13px;color:#4b5563;line-height:1.4}.sc-m span{font-size:12px;color:#6b7280}.sc-m b{color:#dc2626;font-size:15px}
+/* ritmo de leitura: seções claras alternando com as escuras (feedback de gestor: "tudo parece uma coisa só") */
+.claro{--ink:#0B1726;--muted:#3E4C5C;--dim:#5B6878;--line:rgba(11,23,38,.12);--surface:#FFFFFF;--surface-2:#EEF3F7;background:#F3F6F9!important;color:var(--ink)}
+.claro h2,.claro h3{color:#0B1726}.claro h2 em,.claro h1 em{color:#079464}.claro .eyebrow{color:#079464}
+.claro .card{background:#fff;border-color:rgba(11,23,38,.10);box-shadow:0 18px 40px rgba(11,23,38,.08)}
+.claro .card h3{color:#0B1726}.claro .card p{color:#3E4C5C}.claro .card .when{color:#079464}
+.claro .faq-g details{background:#fff;border-color:rgba(11,23,38,.12)}.claro .faq-g details[open]{border-color:#079464}
+.claro .faq-g summary{color:#0B1726}.claro .faq-g p{color:#3E4C5C}
+.claro .cena{--ink:#E4ECF4;--muted:#A9B8C8;--dim:#9AAABD;--line:rgba(169,184,200,.14);--surface:#0F1E30;--surface-2:#13283D;color:#E4ECF4}
+.claro .conta input{background:#fff!important;color:#0B1726!important;border:1px solid rgba(11,23,38,.18)!important}
+.claro .conta .in{background:#fff}
+section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:999px;font-size:12.5px;background:rgba(21,234,158,.08)}.claro .eyebrow{background:rgba(7,148,100,.07)}
+.claro .vc{--ink:#E4ECF4;--muted:#A9B8C8;--dim:#9AAABD;--line:rgba(169,184,200,.14);--surface:#0F1E30;--surface-2:#13283D;color:#E4ECF4}
+.claro .ver-s,.claro .ver-dica{color:#3E4C5C}.claro .ver-s b,.claro .ver-dica b{color:#079464}
+.claro .ver-nota,.claro .nota{color:#5B6878}
+:root{--muted:#BAC7D4}
 </style>
 </head>
 <body>
@@ -844,9 +859,9 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 </section>
 
 <!-- 2 · DOR + CUSTO: o problema e quanto custa não agir, juntos -->
-<section class="dor">
+<section class="dor claro">
   <div class="wrap">
-    <span class="eyebrow">Onde a matrícula escapa</span>
+    <span class="eyebrow">O problema</span>
     <h2>Sua escola não perde matrícula por falta de interessado. <em>Perde pela demora e pela falta de acompanhamento.</em></h2>
     <div class="dor-grid">
       <div class="card"><div class="cena c1" aria-hidden="true"><div class="hd">WhatsApp da escola <em class="rel">08:00</em><span class="badge">0</span></div><div class="bd"><div class="q"></div></div><div class="ft">1 pessoa no balcão · <span class="x">0</span> foram para outra escola</div></div><span class="when">Segunda, 8h</span><h3>40 conversas esperando e uma pessoa no balcão.</h3><p>No pico, à noite e no fim de semana, a recepção responde quem dá. Quem esperou demais fecha com outra escola.</p></div>
@@ -874,7 +889,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 <section class="crm-s" id="como">
   <div class="wrap">
     <div class="cab">
-      <span class="eyebrow">O que a WasFit faz pela sua escola · 1. IA no WhatsApp</span>
+      <span class="eyebrow">A solução · parte 1 · IA no WhatsApp</span>
       <h2>Atende no WhatsApp como uma consultora <em>da sua escola</em></h2>
     </div>
     <div class="grid2">
@@ -912,7 +927,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 <!-- 3a · A CENTRAL POR DENTRO: telas reais -->
 <section class="dentro" id="por-dentro">
   <div class="wrap">
-    <span class="eyebrow">O que a WasFit faz pela sua escola · 2. Coordenador</span>
+    <span class="eyebrow">A solução · parte 2 · Coordenador</span>
     <h2>O Coordenador monta, toda manhã, <em>uma lista para cada pessoa</em></h2>
     <div class="cv" id="cv">
       <ol class="cv-l">
@@ -976,9 +991,9 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 </section>
 
 <!-- 3c · O QUE VOCÊ PASSA A ENXERGAR: a resposta para as perguntas da equipe no Raio-X -->
-<section class="ver" id="enxergar">
+<section class="ver claro" id="enxergar">
   <div class="wrap">
-    <span class="eyebrow">Com o Coordenador</span>
+    <span class="eyebrow">O que muda para você</span>
     <div class="ver-top"><h2>O que você passa a <em>enxergar</em></h2></div>
     <p class="ver-s">Você não precisa interpretar número. O Coordenador compara cada pessoa com a média e <b>já diz o que fazer.</b></p>
     <div class="ver-tg" role="group" aria-label="Comparar"><button type="button" data-m="0">Hoje</button><span class="trk" aria-hidden="true"><span class="ld"></span></span><button type="button" data-m="1">Com o Coordenador</button></div>
@@ -1022,7 +1037,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 <!-- 3b · RESULTADO -->
 <section class="res" id="resultado">
   <div class="wrap">
-    <span class="eyebrow">A escola da WasFit</span>
+    <span class="eyebrow">Resultado real · a escola da WasFit</span>
     <h2>O que o Coordenador trouxe para a Positiva Acqua <em>nos últimos 48 dias</em></h2>
     <p class="lead">Dinheiro que entrou, contrato renovado e aluno em risco que voltou. Os números saem da própria plataforma, conferidos no EVO.</p>
     <div class="tl48" id="tl48" aria-hidden="true"><span>1º/11</span><div class="ln"><i></i><em>dia <u>0</u></em></div><span>18/12</span></div>
@@ -1041,7 +1056,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   <div class="wrap">
     <div class="ein-h">
       <div>
-        <span class="eyebrow">Outubro de 2026</span>
+        <span class="eyebrow">Lançamento · outubro de 2026</span>
         <h2>Lançada no EIN 2026, <em>o Encontro Internacional de Natação.</em></h2>
         <p class="lead">Donos, coordenadores e professores pararam no estande para conversar com a IA no próprio celular e ver o Kanban funcionando.</p>
       </div>
@@ -1087,7 +1102,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 
 
 <!-- 7 · FAQ curto: só as objeções que travam a decisão -->
-<section class="faq" id="faq">
+<section class="faq claro" id="faq">
   <div class="wrap">
     <div class="faq-h"><span class="eyebrow">Dúvidas</span><h2>O que os donos <em>perguntam primeiro</em></h2></div>
     <div class="faq-g">
