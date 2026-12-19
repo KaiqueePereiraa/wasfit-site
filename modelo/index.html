@@ -770,6 +770,23 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   .dentro .cv-l{order:-1}.dentro .cv-f{order:0}
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.swh i{animation:none}}
+
+.tops .ct{display:none}
+@media(max-width:700px){
+  .crm-s .tops{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;grid-column:auto}
+  .dentro .cv-l{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important}
+  .dentro .cv-l li{display:block}
+  .dentro .cv-l button{padding:10px 10px 12px!important;border-radius:14px}
+  .dentro .cv-l b{font-size:12.5px;line-height:1.3}
+  .dentro .cv-l span{display:none}
+  .md-bar span{font-size:10px!important}.md-bar span[style*="left:73%"]{left:62%!important}
+  .crm-s .ph .sc{height:400px}
+  .tops li{padding:9px 11px!important;border:1px solid var(--line);background:rgba(15,30,48,.55);border-radius:14px;font-size:13.5px!important;line-height:1.3!important}
+  .tops li:before{display:none}
+  .tops li .lg{display:none}.tops li .ct{display:block;color:var(--ink);font-weight:700}
+  .tops li.on{border-color:var(--teal);background:rgba(21,234,158,.08)}.tops li.on .ct{color:var(--teal)}
+  .crm-s .grid2{gap:12px!important}
+}
 </style>
 </head>
 <body>
@@ -860,12 +877,12 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
     </div>
     <div class="grid2">
       <ul class="tops" id="tops">
-        <li data-t="0">Apresenta a grade, os horários e as regras da sua escola</li>
-        <li data-t="1">Entende para quem é a aula e o objetivo, e agenda a experimental no horário com vaga</li>
-        <li data-t="2">Etiqueta cada conversa e move o cartão no Kanban sozinha. Quem some vai para Em espera, com o motivo</li>
-        <li data-t="3">No dia seguinte a recepção retoma e arrasta para a próxima coluna</li>
-        <li data-t="4">Apresenta a Metodologia Gustavo Borges, nível, touca e adaptação</li>
-        <li data-t="5">Com o EVO, também cobra quem está em atraso e chama quem sumiu há 7 dias</li>
+        <li data-t="0"><b class="ct">Manda a grade e as regras</b><span class="lg">Apresenta a grade, os horários e as regras da sua escola</span></li>
+        <li data-t="1"><b class="ct">Agenda a experimental</b><span class="lg">Entende para quem é a aula e o objetivo, e agenda a experimental no horário com vaga</span></li>
+        <li data-t="2"><b class="ct">Etiqueta no Kanban</b><span class="lg">Etiqueta cada conversa e move o cartão no Kanban sozinha. Quem some vai para Em espera, com o motivo</span></li>
+        <li data-t="3"><b class="ct">Recepção retoma</b><span class="lg">No dia seguinte a recepção retoma e arrasta para a próxima coluna</span></li>
+        <li data-t="4"><b class="ct">Fala a língua da MGB</b><span class="lg">Apresenta a Metodologia Gustavo Borges, nível, touca e adaptação</span></li>
+        <li data-t="5"><b class="ct">Cobra e chama, com o EVO</b><span class="lg">Com o EVO, também cobra quem está em atraso e chama quem sumiu há 7 dias</span></li>
       </ul>
       <div class="ph" id="ph2" aria-label="Demonstração: conversa com a Roberta no WhatsApp"><div class="sc"><div class="bar"><i style="background:#10B981">RA</i><div>Roberta A.<small>online</small></div></div><div class="log" aria-live="off"></div><div class="in-bar"><span>Mensagem</span><em></em></div></div></div>
       <div class="win" id="crm" aria-label="Demonstração do Kanban da WasFit com dados fictícios">
@@ -1150,6 +1167,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=36" defer></script>
+<script src="/modelo/modelo.js?v=38" defer></script>
 </body>
 </html>

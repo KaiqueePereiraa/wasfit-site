@@ -337,6 +337,4 @@ function wfChat(root,passos,aoPasso,alvo){
     bs[1].addEventListener('click',function(){some();pick((at()+1)%its.length)});
     conta(at());
   }
-  var t=document.getElementById('tops');if(t)swipe(t,function(i){t.children[i].click()});
-  var c=document.querySelector('#cv .cv-l');if(c)swipe(c,function(i){c.children[i].querySelector('button').click()});
 })();
