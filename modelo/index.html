@@ -576,13 +576,17 @@ footer .wa{color:var(--teal)!important}
 .ver-tg button{border:0;background:none;color:var(--muted);font:600 14px var(--text);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px;transition:background .25s,color .25s}
 .ver-tg button[aria-pressed=true]{background:var(--teal);color:#04121B}
 .ver.m0 .ver-tg button[data-m="0"]{background:#FF8A7A;color:#04121B}
-.vc{position:relative;overflow:hidden}
+.vc{position:relative;display:flex;flex-direction:column}
+.vc-q{order:3;margin-top:14px;background:rgba(255,138,122,.1);border:1px solid rgba(255,138,122,.35);border-radius:14px 14px 14px 4px;padding:10px 13px}
+.vc-q b{display:block;font-size:15px;color:#fff}.vc-q small{display:block;font-size:13.5px;color:#FF8A7A;font-weight:600;margin-top:2px}
+.vc-a{order:3}.vc .t4{order:4}
+.ver.m1 .vc-q{display:none}.ver.m0 .vc-a{display:none}
 .vc .vb{transition:filter .5s,opacity .5s}
-.vc-q{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;padding:24px;background:rgba(10,20,32,.72);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .45s}
+
 .vc-a small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
-.vc-q b{font-size:19px;color:#fff}.vc-q small{font-size:14px;color:#FF8A7A;font-weight:600}
-.vc-q:before{content:"?";font:700 44px var(--display);color:rgba(255,138,122,.9);line-height:1}
-.ver.m0 .vc-q{opacity:1}.ver.m0 .vc>:not(.vc-q){filter:blur(5px);opacity:.35}.vc>:not(.vc-q){transition:filter .5s,opacity .5s}
+
+
+
 .ver.m0 .vb u{transform:scaleX(0)}
 .ver-g .vc:nth-child(2) .vb u{transition-delay:.25s}.ver-g .vc:nth-child(3) .vb u{transition-delay:.5s}
 .ver-s{margin-top:10px;font-size:17px;color:var(--muted);max-width:760px}.ver-s b{color:var(--teal)}
@@ -849,9 +853,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
       <ol class="cv-l">
         <li class="on"><button type="button" data-i="0"><b>Cada pessoa abre o próprio dia</b><span>Quanto falta para o mínimo e por onde começar.</span><i></i></button></li>
         <li><button type="button" data-i="1"><b>A lista já vem pronta</b><span>Clica, manda do jeito dela e o contato fica marcado.</span><i></i></button></li>
-        <li><button type="button" data-i="2"><b>Quem ficou abaixo do mínimo</b><span>Quem não bateu hoje e o motivo.</span><i></i></button></li>
-        <li><button type="button" data-i="3"><b>O que precisa da sua atenção</b><span>Professor que converte menos, recepção que manda menos.</span><i></i></button></li>
-        <li><button type="button" data-i="4"><b>No dia seguinte, confere no EVO</b><span>Quem pagou, voltou e renovou, em reais.</span><i></i></button></li>
+        <li><button type="button" data-i="2"><b>No dia seguinte, confere no EVO</b><span>Quem pagou, voltou e renovou, em reais.</span><i></i></button></li>
       </ol>
       <figure class="cv-f">
         <div class="win"><div class="top"><i></i><i></i><i></i><span>wasfit.com.br/gestao</span></div>
@@ -885,26 +887,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
               <p class="tl-s">Um toque abre a conversa da pessoa certa. Quando você manda, o contato fica marcado sozinho.</p>
             </div>
             <div class="tl">
-              <div class="tl-h"><div><small>Equipe · hoje às 16h</small><strong class="t4">Mínimo do dia: 33 contatos</strong></div></div>
-              <table class="eq">
-                <tr><th>Pessoa</th><th>Contatos</th><th>Motivo</th></tr>
-                <tr><td>Bianca</td><td><b class="n g">38</b><i class="mb"><u style="width:100%"></u></i></td><td>—</td></tr>
-                <tr><td>Júlia</td><td><b class="n">31</b><i class="mb"><u style="width:94%"></u></i></td><td>—</td></tr>
-                <tr class="ru"><td>Camila</td><td><b class="n r">11</b><i class="mb"><u style="width:33%"></u></i></td><td>"Fiquei no balcão a manhã toda"</td></tr>
-                <tr class="ru"><td>Renata</td><td><b class="n r">0</b><i class="mb"><u style="width:0"></u></i></td><td>Não abriu a lista hoje</td></tr>
-              </table>
-              <p class="tl-s"><b>2 pessoas abaixo do mínimo.</b> Dá tempo de agir hoje, não no fim do mês.</p>
-            </div>
-            <div class="tl">
-              <div class="tl-h"><div><small>Painel do gestor</small><strong class="t4">Precisa da sua atenção</strong></div><span class="pill r">4</span></div>
-              <ul class="at">
-                <li><b>Prof. Rafael converte 18% das experimentais</b><span>Os outros professores convertem 52%. Vale assistir uma aula dele.</span></li>
-                <li><b>A recepção da tarde mandou 9 mensagens ontem</b><span>A da manhã mandou 41, com a mesma lista.</span></li>
-                <li><b>Camila está abaixo do mínimo há 3 dias</b><span>Motivo dado: balcão cheio. Veja se falta gente no horário.</span></li>
-                <li><b>12 alunos do infantil sem treinar há 2 semanas</b><span>Já estão na lista de risco de amanhã.</span></li>
-              </ul>
-            </div>
-            <div class="tl">
               <div class="tl-h"><div><small>Resultado da semana · conferido no EVO</small><strong class="t4">O que voltou depois do contato</strong></div></div>
               <div class="kp">
                 <div><small>Mensalidade recebida</small><b>R$ 4.820</b><em>19 pagaram</em></div>
@@ -924,7 +906,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
         
       </figure>
     </div>
-    <p class="cv-cap">Telas da Central com dados fictícios · <b>Precisa do EVO.</b> A IA de conversas funciona com ou sem ele.</p>
+    <p class="cv-cap">Telas da Central com dados fictícios. O Coordenador trabalha em cima do EVO (a WasFit é parceira oficial); a IA no WhatsApp funciona com ou sem ele.</p>
   </div>
 </section>
 
@@ -937,7 +919,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
     <p class="ver-s">Você não precisa interpretar número. O Coordenador compara cada pessoa com a média e <b>já diz o que fazer.</b></p>
     <div class="ver-g">
       <div class="vc">
-        <div class="vc-q"><b>Quem mandou mensagem ontem?</b><small>Hoje você não sabe. Só descobre no fim do mês.</small></div>
+        <div class="vc-q"><b>Quem mandou mensagem ontem?</b><small>Hoje você não tem esse número. Só descobre quando o aluno já foi embora.</small></div>
         <div class="vc-h">Mensagens da recepção · ontem <em>mínimo 33</em></div>
         <div class="vb"><span>Bianca</span><i><u style="width:84%"></u></i><b>38</b></div>
         <div class="vb"><span>Júlia</span><i><u style="width:69%"></u></i><b>31</b></div>
@@ -947,7 +929,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
         
       </div>
       <div class="vc">
-        <div class="vc-q"><b>Quem converte e quem não converte?</b><small>Hoje você não sabe. Só descobre no fim do mês.</small></div>
+        <div class="vc-q"><b>Quem converte e quem não converte?</b><small>Hoje você não tem esse número. Só descobre quando o aluno já foi embora.</small></div>
         <div class="vc-h">Conversão da recepção · 30 dias <em>média 31%</em></div>
         <div class="vb"><span>Bianca</span><i><u style="width:84%"></u></i><b>42%</b></div>
         <div class="vb"><span>Júlia</span><i><u style="width:70%"></u></i><b>35%</b></div>
@@ -957,7 +939,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
         
       </div>
       <div class="vc">
-        <div class="vc-q"><b>Qual professor perde a experimental?</b><small>Hoje você não sabe. Só descobre no fim do mês.</small></div>
+        <div class="vc-q"><b>Qual professor perde a experimental?</b><small>Hoje você não tem esse número. Só descobre quando o aluno já foi embora.</small></div>
         <div class="vc-h">Experimental → matrícula · 30 dias <em>média 52%</em></div>
         <div class="vb"><span>Prof. Ana</span><i><u style="width:88%"></u></i><b>61%</b></div>
         <div class="vb"><span>Prof. Lucas</span><i><u style="width:78%"></u></i><b>54%</b></div>
@@ -967,7 +949,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
         
       </div>
     </div>
-    <p class="cv-cap">Números fictícios, no formato que a Central mostra.</p>
+    <p class="cv-cap">Números fictícios. As mensagens e a conversão da recepção são contadas na própria plataforma WasFit, onde a equipe atende. A conversão dos professores vem do EVO.</p>
   </div>
 </section>
 
@@ -1117,6 +1099,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=23" defer></script>
+<script src="/modelo/modelo.js?v=24" defer></script>
 </body>
 </html>
