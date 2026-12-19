@@ -338,7 +338,7 @@ footer .wa{color:var(--teal)!important}
 .tops li:before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--teal);opacity:.5;transition:opacity .3s}
 .tops li.on{color:var(--ink);background:rgba(21,234,158,.07);border-color:rgba(21,234,158,.35)}
 .tops li.on:before{opacity:1}
-.dentro .cv{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start;margin-top:40px}
+.dentro .cv{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start;margin-top:26px}
 .cv-l{list-style:none;display:grid;gap:8px}
 .cv-l button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(15,30,48,.55);position:relative;overflow:hidden;transition:background .3s,border-color .3s}
 .cv-l button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
@@ -475,7 +475,7 @@ footer .wa{color:var(--teal)!important}
 .dentro .cv{align-items:stretch}
 .cv-f{display:flex;flex-direction:column;position:static}
 .cv-f .win{flex:1;display:flex;flex-direction:column}
-.cv-f .cv-imgs{flex:1;height:auto;min-height:440px}
+.cv-f .cv-imgs{flex:1;height:auto;min-height:400px}
 .dentro .cv-l{display:flex;flex-direction:column;gap:10px}.dentro .cv-l li{flex:1 1 auto;display:flex}.dentro .cv-l button{display:flex;flex-direction:column;justify-content:center}
 .cv-cap{font-size:13px;color:var(--dim);margin-top:14px}.cv-cap b{color:var(--muted);font-weight:600}
 @media(max-width:900px){.cv-f .cv-imgs{min-height:0}.dentro .cv-l li{flex:none}}
@@ -558,6 +558,8 @@ footer .wa{color:var(--teal)!important}
 @media(max-width:900px){.md-top{grid-template-columns:84px 1fr;gap:14px}.md-ring{width:84px;height:84px}.md-ring b{font-size:28px}.md-ring small{font-size:6.5px}.md-seq{gap:5px}.md-seq i{width:19px;height:19px}.md-fogo{margin-right:2px}.md-h{font-size:18px}.md-ls{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.md-ring .fg{stroke-dashoffset:208}.md-bar i{width:27%}}
 .pronta{margin:12px 0 0;font-size:16px;color:var(--muted);max-width:860px}.pronta b{color:var(--teal);font-weight:700}
+.tops li[data-t],.palco .pf li{cursor:pointer}.tops li[data-t]:hover{color:var(--ink)}.tops li[data-t]:focus-visible,.palco .pf li:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dentro{padding-top:72px;padding-bottom:64px}.dentro .cv-l button{padding:13px 18px}.dentro .cv-l li.on span{max-height:60px}
 .res{background:var(--bg2,#0B1522)}
 .res .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .res .c{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
@@ -805,15 +807,14 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   <div class="wrap">
     <span class="eyebrow">O que a WasFit faz pela sua escola · 2. Coordenador</span>
     <h2>O Coordenador monta, toda manhã, <em>uma lista para cada pessoa</em></h2>
-    <p class="lead">De noite a Central lê o seu EVO. De manhã cada pessoa da equipe abre a própria lista, e você vê só o que precisa de você.</p>
-    <p class="pronta"><b>Você não precisa saber ler número.</b> Não precisa tirar relatório nem entender o que ele significa: o Coordenador lê o EVO, compara a equipe e diz o que fazer. Por exemplo: "o Prof. Rafael converte 18% das experimentais e os outros 52%; vale assistir uma aula dele".</p>
+    <p class="pronta"><b>Você não precisa saber ler número.</b> O Coordenador lê o EVO de noite, compara a equipe e diz o que fazer.</p>
     <div class="cv" id="cv">
       <ol class="cv-l">
-        <li class="on"><button type="button" data-i="0"><b>Cada pessoa abre o próprio dia</b><span>Bom dia com o nome, quantos contatos faltam para o mínimo, a sequência de dias e um botão para começar pela lista certa.</span><i></i></button></li>
-        <li><button type="button" data-i="1"><b>A lista já vem pronta</b><span>A pessoa só clica, manda a mensagem do jeito dela e o contato fica marcado.</span><i></i></button></li>
-        <li><button type="button" data-i="2"><b>Quem ficou abaixo do mínimo</b><span>Quem não bateu o mínimo hoje e o motivo que deu, para você agir no mesmo dia.</span><i></i></button></li>
-        <li><button type="button" data-i="3"><b>O que precisa da sua atenção</b><span>A Central compara a equipe e aponta o que está fora: professor que converte menos, recepção que manda menos.</span><i></i></button></li>
-        <li><button type="button" data-i="4"><b>No dia seguinte, confere no EVO</b><span>Quem pagou, quem voltou e quem renovou depois do contato, em reais.</span><i></i></button></li>
+        <li class="on"><button type="button" data-i="0"><b>Cada pessoa abre o próprio dia</b><span>Quanto falta para o mínimo e por onde começar.</span><i></i></button></li>
+        <li><button type="button" data-i="1"><b>A lista já vem pronta</b><span>Clica, manda do jeito dela e o contato fica marcado.</span><i></i></button></li>
+        <li><button type="button" data-i="2"><b>Quem ficou abaixo do mínimo</b><span>Quem não bateu hoje e o motivo.</span><i></i></button></li>
+        <li><button type="button" data-i="3"><b>O que precisa da sua atenção</b><span>Professor que converte menos, recepção que manda menos.</span><i></i></button></li>
+        <li><button type="button" data-i="4"><b>No dia seguinte, confere no EVO</b><span>Quem pagou, voltou e renovou, em reais.</span><i></i></button></li>
       </ol>
       <figure class="cv-f">
         <div class="win"><div class="top"><i></i><i></i><i></i><span>wasfit.com.br/gestao</span></div>
@@ -1037,6 +1038,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=19" defer></script>
+<script src="/modelo/modelo.js?v=20" defer></script>
 </body>
 </html>

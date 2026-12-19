@@ -119,25 +119,29 @@
 function wfChat(root,passos,aoPasso,alvo){
   var log=root.querySelector('.log'),tm=[],reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function el(c,h){var d=document.createElement('div');d.className=c;d.innerHTML=h;log.appendChild(d);while(log.children.length>14)log.removeChild(log.firstChild);return d}
-  function roda(){
-    tm.forEach(clearTimeout);tm=[];log.innerHTML='';var t=600;
-    passos.forEach(function(p,i){
+  function mostra(p,i){var d=log.querySelector('.dig');if(d)d.remove();
+    if(p.s)el('sys2',p.s);else el('m '+(p.o?'o':'i'),(p.o?(p.rc?'<span class="who rc">Recepção · Bianca</span>':'<span class="who">IA da escola</span>'):'')+p.h+'<small>'+p.hr+'</small>');
+    if(aoPasso)aoPasso(p,i)}
+  /* começa do passo "de": os anteriores aparecem na hora, o resto segue no ritmo normal */
+  function roda(de){
+    de=de||0;tm.forEach(clearTimeout);tm=[];log.innerHTML='';var t=de?250:600;
+    for(var a=0;a<de;a++)mostra(passos[a],a);
+    passos.forEach(function(p,i){if(i<de)return;
       if(p.o&&!reduz){var d0=t;tm.push(setTimeout(function(){el('dig','<span></span><span></span><span></span>')},d0));t+=900}
-      tm.push(setTimeout(function(){var d=log.querySelector('.dig');if(d)d.remove();
-        if(p.s)el('sys2',p.s);else el('m '+(p.o?'o':'i'),(p.o?(p.rc?'<span class="who rc">Recepção · Bianca</span>':'<span class="who">IA da escola</span>'):'')+p.h+'<small>'+p.hr+'</small>');
-        if(aoPasso)aoPasso(p,i)},t));
+      tm.push(setTimeout(function(){mostra(p,i)},t));
       t+=p.w||1700;
     });
-    tm.push(setTimeout(roda,t+4000));
+    tm.push(setTimeout(function(){roda(0)},t+4000));
   }
-  var vis=false,ok=false;
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!ok){ok=true;roda()}vis=v},{threshold:.25}).observe(alvo||root)}else roda();
+  var ok=false;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting&&!ok){ok=true;roda(0)}},{threshold:.25}).observe(alvo||root)}else{ok=true;roda(0)}
+  return {ir:function(n){ok=true;roda(n)}};
 }
 (function(){
   var ph=document.getElementById('ph1');if(!ph)return;
   var lis=[].slice.call(document.querySelectorAll('.palco .pf li'));
   function acende(k){lis.forEach(function(l){l.classList.toggle('on',+l.dataset.k===k)})}
-  wfChat(ph,[
+  var ch1=wfChat(ph,[
     {h:'Oi! Vocês têm natação pra criança de 5 anos?',hr:'22:47',k:0},
     {o:1,h:'Oi! Temos sim 😊 Ela já teve contato com piscina ou vai começar agora?',hr:'22:47',k:0},
     {h:'Nunca nadou, mas adora água',hr:'22:48',k:1},
@@ -148,6 +152,9 @@ function wfChat(root,passos,aoPasso,alvo){
     {h:'Laura Mendes, 12/03/2021',hr:'22:51',k:3},
     {o:1,h:'<div class="ok">✓ Cadastro feito</div><p>Laura Mendes · Adaptação · Ter e Qui, 9h. Já avisei a recepção. Qualquer dúvida é só chamar 💙</p>',hr:'22:51',k:3,w:2400}
   ],function(p){acende(p.k)});
+  var ini={0:0,1:2,2:4,3:6};
+  lis.forEach(function(l){l.setAttribute('role','button');l.tabIndex=0;function vai(){ch1.ir(ini[+l.dataset.k])}
+    l.addEventListener('click',vai);l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();vai()}})});
 })();
 (function(){
   var ph=document.getElementById('ph2'),win=document.getElementById('crm');if(!ph||!win)return;
@@ -170,7 +177,7 @@ function wfChat(root,passos,aoPasso,alvo){
   var tops=[].slice.call(document.querySelectorAll('#tops li[data-t]'));
   function topo(n){tops.forEach(function(l){l.classList.toggle('on',+l.dataset.t===n)})}
   function arrasta(c,msg,hora){card.classList.add('arr');setTimeout(function(){move(c,msg);if(hora)card.querySelector('time').textContent=hora;setTimeout(function(){card.classList.remove('arr')},650)},350)}
-  wfChat(ph,[
+  var ch2=wfChat(ph,[
     {h:'Boa noite! Quanto custa a hidro? É pra mim mesma',hr:'21:12',f:function(){if(card){card.remove();card=null;conta()}topo(1)}},
     {o:1,h:'Boa noite! 😊 A hidro é ótima pra começar. Horários com vaga:<div class="gr"><div>Ter e Qui · 8h <b>vaga</b></div><div>Ter e Qui · 18h <b>vaga</b></div></div>',hr:'21:12',w:2300,f:function(){topo(0)}},
     {s:'Roberta parou de responder',w:2400,f:function(){topo(2);nasce();aviso('Sumiu: a IA põe o cartão em Em espera, com o motivo')}},
@@ -179,6 +186,9 @@ function wfChat(root,passos,aoPasso,alvo){
     {h:'Bom dia! Quero sim, pode reservar terça 8h',hr:'09:06',f:function(){card.querySelector('p').textContent='Quer terça às 8h';card.querySelector('time').textContent='09:06';aviso('Ela respondeu e escolheu o horário')}},
     {o:1,rc:1,h:'Reservado! Te espero terça às 8h 💙',hr:'09:07',w:2400,f:function(){arrasta(2,'Matrícula na hidro','09:07');aviso('Fechou: Matrícula')}}
   ],function(p){if(p.f)p.f()},win);
+  var ini={0:1,1:0,2:2,3:4};
+  tops.forEach(function(l){l.setAttribute('role','button');l.tabIndex=0;function vai(){ch2.ir(ini[+l.dataset.t])}
+    l.addEventListener('click',vai);l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();vai()}})});
 })();
 
 // Central: cada item troca a tela; roda sozinho enquanto visível, para no clique
