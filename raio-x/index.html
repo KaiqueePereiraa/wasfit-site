@@ -6,7 +6,7 @@
 <!-- CSP também vai por cabeçalho (.htaccess/_headers/netlify.toml). Esta <meta> é a única
      proteção no GitHub Pages, que não lê aqueles arquivos. Os hashes são dos <script>
      inline DESTA página: se editar qualquer um deles, recalcule. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-o/0dTzZ8uliKiABKAxzu4/E4MN2/8ystZIGUuw6cmk0=' 'sha256-XlXghU+xlMp/KNKjrvnIkC4hwlKeLUG/cxR0xhMvv9M='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-J40OnJ+KWMq2+4ctLKkcIVuh00+LE4ZQvDdKmX/OCJ8=' 'sha256-XlXghU+xlMp/KNKjrvnIkC4hwlKeLUG/cxR0xhMvv9M='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <!-- sem cadeado nunca: quem chega por http:// vai para https:// (o Cloudflare ainda nao redireciona sozinho) -->
 <script>if(location.protocol==='http:'&&/(^|\.)wasfit\.com\.br$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
 <script src="/assets/js/meta-pixel.js"></script>
@@ -104,25 +104,32 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
 @media(max-width:860px){.wavi-fx{top:68px;right:6px}.wavi-fx a{width:88px;height:88px}.wavi-fx .say{display:none}}
 @media(prefers-reduced-motion:reduce){.wavi-fx a{animation:none}}
 @media(max-width:860px){.wavi-fx{display:none}}
+.dica{font-size:14px;color:var(--muted);margin:-4px 0 10px}.dica b{color:#fff}
+.cont{position:sticky;top:0;z-index:5;background:rgba(4,18,27,.96);padding:10px 0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.08)}.cont b{color:var(--teal);font-size:14px}
+.sn button{min-height:48px;min-width:84px;font-size:13px}.sn{gap:12px}
+#verRes.falta{opacity:.55}
+@media(max-width:700px){.sn{width:100%}.sn button{flex:1}}
 </style>
 </head>
 <body>
 <div class="wavi-fx" id="waviFx">
   <a class="js-demo" href="#" aria-label="Testar a IA no WhatsApp"><img src="/assets/img/wavi.png" alt="" width="320" height="226"></a>
-  <div class="say" id="waviSay"><b>WasFit</b>Responde com sinceridade. O resultado sai na hora, sem cadastro.</div>
+  <div class="say" id="waviSay"><b>WasFit</b>Responda com sinceridade. O resultado sai na hora, sem cadastro.</div>
 </div>
 <header class="nav"><div class="wrap"><a class="brand" href="/"><img src="/assets/img/logo-mark.png" alt="" width="88" height="65"> WasFit</a><a class="back" href="/">← voltar ao site</a></div></header>
 <main><div class="wrap">
   <span class="label">Raio-x da escola · grátis · 2 minutos</span>
   <h1>Onde a matrícula da sua escola <em>está vazando?</em></h1>
   <p class="lead">Dez perguntas de sim ou não, sobre o atendimento e sobre a equipe. O resultado aparece na hora, com o que está vazando e quanto isso pode custar. Sem cadastro para ver o resultado.</p>
-  <div class="steps"><span class="on" id="s1">1 · Dez perguntas</span><span id="s2">2 · Resultado</span><span id="s3">3 · Agendar</span></div>
+  <div class="steps"><span class="on" id="s1">1 · Dez perguntas</span><span id="s2">2 · Resultado</span><span id="s3">3 · Conversa (se quiser)</span></div>
 
   <!-- PASSO 1 -->
   <div class="card" id="p2">
     <h2>Responda com sinceridade</h2>
+    <p class="dica">Se não souber, marque <b>Não</b>. Quase toda escola marca.</p>
+    <div class="cont" id="cont" aria-live="polite"><b id="contN">0</b> de 10 respondidas</div>
     <div id="qs"></div>
-    <button class="btn btn-primary" id="verRes" disabled>Ver o meu resultado</button>
+    <button class="btn btn-primary" id="verRes" disabled>Faltam 10 respostas</button>
   </div>
 
   <!-- PASSO 2 -->
@@ -180,14 +187,14 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
   var utm={};(function(){var q=new URLSearchParams(location.search);
     ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){utm[k]=q.get(k)||''})})();
   var Q=[
-    {k:'noite',t:'Se um pai mandar mensagem agora, num sábado às 22h, alguém responde em menos de 5 minutos?',s:'É quando as famílias pesquisam escola.',leak:'Mensagem de sábado respondida na segunda já encontrou o pai matriculado em outra escola.',ok:'Você atende quando o pai procura.'},
-    {k:'parados',t:'Você sabe quantas pessoas perguntaram preço esta semana e ainda não tiveram retorno?',s:'Um número, sem abrir conversa por conversa.',leak:'Se você não sabe o número, também não sabe quantas matrículas esfriaram esperando resposta.',ok:'Ninguém fica esperando sem a equipe saber.'},
+    {k:'noite',t:'Se um pai ou mãe mandar mensagem agora, num sábado às 22h, alguém responde em menos de 5 minutos?',s:'É quando as famílias pesquisam escola.',leak:'Mensagem de sábado respondida na segunda já encontrou o pai matriculado em outra escola.',ok:'Você atende quando o pai procura.'},
+    {k:'parados',t:'Dá para saber, sem abrir conversa por conversa, quantas pessoas perguntaram preço esta semana e ainda estão sem resposta?',s:'Um número, não uma impressão.',leak:'Se você não sabe o número, também não sabe quantas matrículas esfriaram esperando resposta.',ok:'Ninguém fica esperando sem a equipe saber.'},
     {k:'followup',t:'Quem pediu preço e sumiu recebe outra mensagem, toda vez?',s:'Não só quando alguém lembra.',leak:'Quem pergunta o preço e some é a matrícula mais barata de recuperar. Hoje ninguém volta nela.',ok:'Você recupera quem esfriou.'},
-    {k:'professor',t:'Você sabe quantas experimentais cada professor recebeu este mês e quantas viraram matrícula?',s:'A conversão de cada um, em número.',leak:'Um professor pode estar recebendo as experimentais e devolvendo poucas matrículas, e o número que mostraria isso ninguém tira.',ok:'Você sabe quem da piscina converte.'},
-    {k:'pior',t:'Se a escola tem uma média de conversão, você sabe qual professor e qual consultora ou recepcionista estão abaixo dela?',s:'Com o número na mão para chamar cada um para conversar amanhã.',leak:'Sem número, a conversa vira impressão, e quem está mandando mal, na piscina ou no balcão, continua igual mais um mês.',ok:'Você chama a pessoa certa com o número na mão.'},
-    {k:'conversao',t:'Você sabe quantas mensagens de prospecção e de retenção a sua recepção mandou esta semana, e quantas cada pessoa manda por dia?',s:'Se estão mandando, e quanto, sem precisar perguntar.',leak:'Sem esse controle, você só descobre que ninguém chamou o interessado ou o aluno sumido quando ele já foi embora.',ok:'Você sabe quem da recepção está trabalhando a lista.'},
+    {k:'professor',t:'Você sabe quantas aulas experimentais cada professor deu este mês e quantas viraram matrícula?',s:'Um número para cada professor.',leak:'Um professor pode estar recebendo as experimentais e devolvendo poucas matrículas, e o número que mostraria isso ninguém tira.',ok:'Você sabe quem da piscina converte.'},
+    {k:'pior',t:'Você sabe qual professor e qual pessoa da recepção matriculam menos que os outros?',s:'Com o número na mão, para chamar cada um para conversar amanhã.',leak:'Sem número, a conversa vira impressão, e quem está mandando mal, na piscina ou no balcão, continua igual mais um mês.',ok:'Você chama a pessoa certa com o número na mão.'},
+    {k:'conversao',t:'Alguém confere quantas mensagens cada pessoa da recepção manda por dia para interessados e alunos sumidos?',s:'Sem precisar perguntar a ela.',leak:'Sem esse controle, você só descobre que ninguém chamou o interessado ou o aluno sumido quando ele já foi embora.',ok:'Você sabe quem da recepção está trabalhando a lista.'},
     {k:'experimental',t:'Quem fez a experimental e não matriculou recebe outro contato em até 2 dias?',s:'Toda vez, não só quando alguém lembra.',leak:'É a matrícula mais barata de fechar: a família já conhece a escola e o professor. Sem retorno, ela esfria em uma semana.',ok:'Você aproveita quem já conhece a escola.'},
-    {k:'renovacao',t:'Você sabe quais planos vencem nos próximos 30 dias e quem já recebeu contato?',s:'Antes de vencer, não depois.',leak:'Plano que vence sem ninguém falar com o aluno vira cancelamento silencioso.',ok:'Você renova antes de o aluno pensar em sair.'},
+    {k:'renovacao',t:'Quem tem plano vencendo nos próximos 30 dias já recebeu contato da escola?',s:'Antes de vencer, não depois.',leak:'Plano que vence sem ninguém falar com o aluno vira cancelamento silencioso.',ok:'Você renova antes de o aluno pensar em sair.'},
     {k:'vencidos',t:'Você sabe quem já venceu o plano e não renovou, e se essa pessoa já recebeu contato?',s:'O nome de cada um, não uma impressão.',leak:'Quem venceu e ninguém chamou vira ex-aluno sem a escola perceber, e é o aluno mais fácil de trazer de volta.',ok:'Você traz de volta quem venceu antes de ele esquecer a escola.'},
     {k:'evo',t:'A escola usa o EVO?',s:'Sistema de gestão.',leak:'Não conta ponto. Na reunião a gente vê onde a sua escola guarda os dados hoje.',ok:'Não conta ponto. A WasFit é parceira oficial da EVO.',neutral:true}
   ];
@@ -218,10 +225,17 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
   function agenda(){location.href=AGENDAR}
   /* PASSO 1: as perguntas aparecem já na abertura, sem cadastro */
   var qs=document.getElementById('qs');
-  Q.forEach(function(q){var d=document.createElement('div');d.className='q';d.innerHTML='<p>'+q.t+'<small>'+q.s+'</small></p><div class="sn" data-k="'+q.k+'"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div>';qs.appendChild(d)});
-  qs.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var box=b.parentNode,k=box.getAttribute('data-k');ans[k]=+b.getAttribute('data-v');box.querySelectorAll('button').forEach(function(x){x.className=''});b.className=ans[k]?'s':'n';document.getElementById('verRes').disabled=Object.keys(ans).length<Q.length});
+  Q.forEach(function(q){var d=document.createElement('div');d.className='q';var id='q-'+q.k;d.innerHTML='<p id="'+id+'">'+q.t+'<small>'+q.s+'</small></p><div class="sn" role="group" aria-labelledby="'+id+'" data-k="'+q.k+'"><button type="button" data-v="1" aria-pressed="false">Sim</button><button type="button" data-v="0" aria-pressed="false">Não</button></div>';qs.appendChild(d)});
+  qs.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var box=b.parentNode,k=box.getAttribute('data-k');ans[k]=+b.getAttribute('data-v');box.querySelectorAll('button').forEach(function(x){x.className='';x.setAttribute('aria-pressed','false')});b.className=ans[k]?'s':'n';b.setAttribute('aria-pressed','true');conta();
+    /* no celular, desce sozinho para a próxima pergunta sem resposta */
+    var nx=falta()[0];if(nx&&window.matchMedia&&matchMedia('(max-width:700px)').matches)setTimeout(function(){vai(nx)},250)});
+  function falta(){return [].slice.call(qs.querySelectorAll('.sn')).filter(function(x){return !(x.getAttribute('data-k') in ans)})}
+  function vai(box){var q=box.parentNode;window.scrollTo({top:Math.max(0,q.getBoundingClientRect().top+scrollY-70),behavior:'smooth'})}
+  function conta(){var n=Object.keys(ans).length,f=Q.length-n,vr=document.getElementById('verRes');document.getElementById('contN').textContent=n;vr.classList.toggle('falta',f>0);if(!vr.dataset.feito)vr.textContent=f>0?(f==1?'Falta 1 resposta':'Faltam '+f+' respostas'):'Ver o meu resultado'}
+  document.getElementById('verRes').disabled=false;
   /* PASSO 2: resultado */
   document.getElementById('verRes').addEventListener('click',function(){
+    var fl=falta();if(fl.length){vai(fl[0]);fl[0].querySelector('button').focus({preventScroll:true});return}
     var scored=Q.filter(function(q){return !q.neutral}),n=scored.filter(function(q){return ans[q.k]}).length,tot=scored.length,vaz=tot-n;
     var t,s,fe=['noite','parados','followup'].filter(function(k){return !ans[k]}).length,fd=vaz-fe;
     var ar=fd==0?'na entrada':fe==0?'dentro da escola':'na entrada e dentro da escola',
@@ -241,7 +255,7 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
     res={score:n+'/'+tot,n:n,vaz:vaz,t:t,evo:ans.evo?'sim':'não',
       furos:Q.filter(function(q){return !q.neutral&&!ans[q.k]}).map(function(q){return q.k}).join(', ')||'nenhum'};
     push('raiox_resultado',{score:n,vazamentos:vaz,evo:ans.evo?1:0});
-    document.getElementById('verRes').textContent='Atualizar o resultado';p3.hidden=false;step(2);
+    var vr=document.getElementById('verRes');vr.dataset.feito='1';vr.textContent='Atualizar o resultado';p3.hidden=false;step(2);
   });
   /* quer a reunião: abre os dados */
   ['querBtn','querBtn2'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){

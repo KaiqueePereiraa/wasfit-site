@@ -21,11 +21,14 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)liga(e.target);else if(e.target.src)e.target.pause()})},{rootMargin:'200px 0px'});
   vs.forEach(function(v){io.observe(v)});
 })();
-// celular: a barra fixa só aparece depois que o topo sai da tela
+// celular: a barra fixa aparece depois que o topo sai da tela e some no bloco final do Raio-X e no rodapé
 (function(){
   var st=document.querySelector('.sticky'),h=document.querySelector('.hero .ctas')||document.querySelector('.hero');
   if(!st||!h||!('IntersectionObserver' in window)){if(st)st.classList.add('on');return}
-  new IntersectionObserver(function(es){var e=es[0];st.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)}).observe(h);
+  var passou=false,fim=false,rx=document.querySelector('#raiox .rx-box')||document.getElementById('raiox'),ft=document.querySelector('footer');
+  function at(){st.classList.toggle('on',passou&&!fim)}
+  new IntersectionObserver(function(es){var e=es[0];passou=!e.isIntersecting&&e.boundingClientRect.top<0;at()}).observe(h);
+  var vis={};new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target===ft?'f':'r']=e.isIntersecting});fim=!!(vis.f||vis.r);at()}).observe(rx);if(ft)new IntersectionObserver(function(es){vis.f=es[0].isIntersecting;fim=!!(vis.f||vis.r);at()}).observe(ft);
 })();
 // Testar a IA: abre o formulário aqui mesmo (mesmo webhook e planilha da home)
 (function(){
@@ -244,14 +247,14 @@ function wfChat(root,passos,aoPasso,alvo){
     new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!rodando)roda()},{threshold:.4}).observe(r)});
 })();
 
-// Resultados: a linha dos 48 dias enche e os números sobem junto
+// Resultados: a linha dos 48 dias enche; os números já aparecem no valor final
 (function(){
   var g=document.getElementById('resg'),tl=document.getElementById('tl48');if(!g||!tl)return;
   var bs=[].slice.call(document.querySelectorAll('#resg b[data-n]')),cs=[].slice.call(g.querySelectorAll('.c')),ln=tl.querySelector('i'),em=tl.querySelector('em'),u=tl.querySelector('u');
   var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fmt(b,v){return (b.dataset.p||'')+Math.round(v).toLocaleString('pt-BR')}
   function quadro(t){var e=1-Math.pow(1-t,3);ln.style.width=(t*100)+'%';em.style.left=(t*100)+'%';u.textContent=Math.max(1,Math.round(t*48));
-    bs.forEach(function(b){b.textContent=fmt(b,+b.dataset.n*e)});cs.forEach(function(c){c.style.setProperty('--p',(t*100)+'%')})}
+    cs.forEach(function(c){c.style.setProperty('--p',(t*100)+'%')})}
   if(reduz||!('IntersectionObserver' in window)){quadro(1);g.classList.add('fim');return}
   quadro(0);
   var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var t0=performance.now(),D=3600;
@@ -294,9 +297,8 @@ function wfChat(root,passos,aoPasso,alvo){
   function modo(m){v.classList.toggle('m0',!m);v.classList.toggle('m1',!!m);if(!m)ns.forEach(function(b){b.textContent='—'});bt.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.m===m))});if(m)conta()}
   bt.forEach(function(b){b.addEventListener('click',function(){auto=false;v.classList.add('clicou');clearTimeout(tm);var l=v.querySelector('.ld');if(l)l.classList.remove('vai');modo(+b.dataset.m)})});
   if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){modo(1);return}
-  modo(0);
-  var ld=v.querySelector('.ld');
-  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();if(ld){ld.offsetWidth;ld.classList.add('vai')}tm=setTimeout(function(){if(auto)modo(1)},6000)}},{threshold:.4}).observe(v);
+  modo(1);
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();if(auto)conta()}},{threshold:.4}).observe(v);
 })();
 
 // EIN: clicar numa foto pequena troca de lugar com a grande
