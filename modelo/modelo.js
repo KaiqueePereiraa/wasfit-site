@@ -23,9 +23,9 @@
 })();
 // celular: a barra fixa só aparece depois que o topo sai da tela
 (function(){
-  var st=document.querySelector('.sticky'),h=document.querySelector('.hero');
+  var st=document.querySelector('.sticky'),h=document.querySelector('.hero .ctas')||document.querySelector('.hero');
   if(!st||!h||!('IntersectionObserver' in window)){if(st)st.classList.add('on');return}
-  new IntersectionObserver(function(es){st.classList.toggle('on',!es[0].isIntersecting)}).observe(h);
+  new IntersectionObserver(function(es){var e=es[0];st.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)}).observe(h);
 })();
 // Testar a IA: abre o formulário aqui mesmo (mesmo webhook e planilha da home)
 (function(){
@@ -177,7 +177,8 @@ function wfChat(root,passos,aoPasso,alvo){
   }
   function quem(n,i,c){var b=ph.querySelector('.bar');if(!b)return;var e=b.querySelector('i');e.textContent=i;e.style.background=c;b.querySelector('div').firstChild.nodeValue=n}
   var tops=[].slice.call(document.querySelectorAll('#tops li[data-t]'));
-  function topo(n){tops.forEach(function(l){l.classList.toggle('on',+l.dataset.t===n)})}
+  var sec=ph.closest('.crm-s');
+  function topo(n){tops.forEach(function(l){l.classList.toggle('on',+l.dataset.t===n)});if(sec)sec.classList.toggle('vk',n===2||n===3)}
   function arrasta(c,msg,hora){if(!card)nasce();var k=card;k.classList.add('arr');setTimeout(function(){if(card!==k)return;move(c,msg);if(hora)k.querySelector('time').textContent=hora;setTimeout(function(){k.classList.remove('arr')},650)},350)}
   var ch2=wfChat(ph,[
     {h:'Boa noite! Quanto custa a hidro? É pra mim mesma',hr:'21:12',f:function(){quem('Roberta A.','RA','#10B981');if(card){card.remove();card=null;conta()}topo(0)}},
@@ -311,3 +312,31 @@ function wfChat(root,passos,aoPasso,alvo){
 (function(){var q=location.search;if(!/[?&](utm_|fbclid|gclid)/.test(q))return;
   [].slice.call(document.querySelectorAll('a[href^="/raio-x/"]')).forEach(function(a){var h=a.getAttribute('href'),i=h.indexOf('#'),base=i<0?h:h.slice(0,i),hs=i<0?'':h.slice(i);
     a.setAttribute('href',base+(base.indexOf('?')<0?q:'&'+q.slice(1))+hs)})})();
+
+// celular: listas viram telas de arrastar, com setas, contador e dica
+(function(){
+  if(!window.matchMedia||!matchMedia('(max-width:700px)').matches)return;
+  function swipe(ul,pick){
+    var its=[].slice.call(ul.children);if(its.length<2)return;
+    ul.classList.add('sw');
+    var nav=document.createElement('div');nav.className='swn';
+    nav.innerHTML='<button type="button" aria-label="Anterior">‹</button><span class="swc"></span><button type="button" aria-label="Próximo">›</button>';
+    var dica=document.createElement('div');dica.className='swh';dica.innerHTML='<i aria-hidden="true">👆</i> Arraste para o lado';
+    ul.after(nav);nav.after(dica);
+    var cont=nav.querySelector('.swc'),prog=0,mexeu=false,tm;
+    function at(){for(var k=0;k<its.length;k++)if(its[k].classList.contains('on'))return k;return 0}
+    function conta(i){cont.textContent=(i+1)+' de '+its.length}
+    function mostra(i){var e=its[i];prog=Date.now();ul.scrollTo({left:e.offsetLeft-(ul.clientWidth-e.offsetWidth)/2,behavior:'smooth'});conta(i)}
+    function some(){mexeu=true;dica.classList.add('off')}
+    function centro(){var c=ul.scrollLeft+ul.clientWidth/2,b=0,d=1e9;its.forEach(function(e,k){var x=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(x<d){d=x;b=k}});return b}
+    var mo=new MutationObserver(function(){mostra(at())});its.forEach(function(e){mo.observe(e,{attributes:true,attributeFilter:['class']})});
+    ['touchstart','pointerdown','wheel'].forEach(function(ev){ul.addEventListener(ev,some,{passive:true})});
+    ul.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){if(!mexeu||Date.now()-prog<700)return;var i=centro();conta(i);if(i!==at())pick(i)},160)},{passive:true});
+    var bs=nav.querySelectorAll('button');
+    bs[0].addEventListener('click',function(){some();pick((at()-1+its.length)%its.length)});
+    bs[1].addEventListener('click',function(){some();pick((at()+1)%its.length)});
+    conta(at());
+  }
+  var t=document.getElementById('tops');if(t)swipe(t,function(i){t.children[i].click()});
+  var c=document.querySelector('#cv .cv-l');if(c)swipe(c,function(i){c.children[i].querySelector('button').click()});
+})();

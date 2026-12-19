@@ -7,7 +7,7 @@
 <title>Modelo · nova home WasFit</title>
 <meta name="description" content="WasFit: IA que atende o WhatsApp da escola de natação e agenda a experimental, e Central de Tarefas que lê o EVO e entrega a lista do dia de cada pessoa da equipe.">
 <meta property="og:title" content="WasFit · o coordenador e a consultora 24 horas da sua escola de natação">
-<meta property="og:description" content="IA no WhatsApp e Central de Tarefas ligada ao EVO. Agende um Raio-X de 30 minutos.">
+<meta property="og:description" content="IA no WhatsApp e Central de Tarefas ligada ao EVO. Faça o Raio-X grátis da sua escola.">
 <meta property="og:image" content="https://wasfit.com.br/assets/img/demo-wasfit-poster.jpg">
 <link rel="preload" as="image" href="/assets/img/demo-wasfit-poster.webp" fetchpriority="high">
 <link rel="icon" href="/assets/img/favicon-64.png">
@@ -702,8 +702,8 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
 
 @media(max-width:900px){
   section{padding:64px 0}
-  .nav ul,.nav .in{display:none}
-  .nav .btn{margin-left:auto}
+  .nav ul,.nav .btn{display:none}
+  .nav .in{margin-left:auto;display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-weight:600}
   .hero{padding-top:40px}
   .hero .wrap{grid-template-columns:1fr;gap:10px}
   .vis{height:430px;max-width:380px;margin:20px auto 0;width:100%}
@@ -737,8 +737,39 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   footer .wrap>span:last-child a{margin-left:0}
   .sticky{transform:translateY(110%);transition:transform .25s ease}
   .sticky.on{transform:none}
-  .sticky{grid-template-columns:1fr!important}
+  .sticky{grid-template-columns:1fr 1fr!important}
 }
+
+/* celular: chips do 1º telefone, telas de arrastar (IA e Coordenador) */
+@media(max-width:700px){
+  .hero2 .wrap.palco{gap:8px}
+  .pf{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-flow:row;width:100%;gap:8px;overflow:visible;padding:0}
+  .pf li,.pf li.on{display:block!important;min-width:0;width:auto;padding:9px 11px;transform:none}
+  .pf li span{display:none}.pf li b{font-size:13.5px;line-height:1.3}
+  .hero2 .ph .sc{height:470px}
+  .sw{display:flex!important;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;padding:2px 7%;margin:0 -20px;scroll-padding:0 7%}
+  .sw::-webkit-scrollbar{display:none}
+  .sw{flex-direction:row!important}
+  .sw>li,.dentro .cv-l.sw li{flex:0 0 86%!important;scroll-snap-align:center;display:flex}
+  .sw>li>button{height:100%}
+  .tops.sw li{border-color:var(--line);background:rgba(15,30,48,.55);color:var(--ink);font-size:15px;padding:14px 16px;align-items:flex-start}
+  .tops.sw li.on{border-color:var(--teal);background:rgba(21,234,158,.08)}
+  .cv-l.sw span{max-height:none;opacity:1}
+  .swn{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px;position:relative}
+  .swn button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+  .swn .swc{font:600 13.5px var(--text);color:var(--muted);min-width:64px;text-align:center}
+  .swh{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;font-size:13px;color:var(--teal);font-weight:600}
+  .swh i{font-style:normal;display:inline-block;animation:swm 1.6s ease-in-out infinite}
+  @keyframes swm{0%,100%{transform:translateX(10px)}50%{transform:translateX(-14px)}}
+  .swh.off{display:none}
+  .crm-s .ph{display:block!important}
+  .crm-s .ph .sc{height:440px}
+  .crm-s.vk .ph{display:none!important}
+  .crm-s:not(.vk) .win{display:none}
+  .crm-s .win{zoom:.74;width:100%;max-width:100%}
+  .dentro .cv-l{order:-1}.dentro .cv-f{order:0}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.swh i{animation:none}}
 </style>
 </head>
 <body>
@@ -755,7 +786,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
       <li><a href="#faq">Dúvidas</a></li>
     </ul>
     <a class="in" href="https://app.wasfit.com.br/login">Entrar</a>
-    <a class="btn btn-p" href="/raio-x/">Agendar Raio-X</a>
+    <a class="btn btn-p" href="/raio-x/">Fazer o Raio-X grátis</a>
   </div>
 </header>
 
@@ -766,7 +797,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
     <h1>O coordenador e a consultora 24 horas que a sua <em>escola de natação</em> não tem</h1>
     <p class="lead">Uma IA atende o WhatsApp da escola 24 horas e leva o interessado até a matrícula. A Central de Tarefas lê o seu EVO e <b>diz a cada pessoa da equipe o que fazer hoje.</b></p>
     <div class="ctas">
-      <a class="btn btn-p" href="/raio-x/"><span>Agendar Raio-X da escola<small>30 min por vídeo</small></span></a>
+      <a class="btn btn-p" href="/raio-x/"><span>Fazer o Raio-X grátis<small>2 min · resultado na hora</small></span></a>
       <a class="btn btn-g js-testar" href="#testar" data-loc="hero">Testar a IA no WhatsApp</a>
     </div>
     <p class="pronta0"><b>Já vem pronta:</b> você não configura nada e não precisa saber ler número.</p>
@@ -1046,7 +1077,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
       <details><summary>Tenho mais de uma unidade. Como funciona?</summary><p>Cada unidade atende no próprio número de WhatsApp, e a Central separa a lista e os números de cada uma. Se as suas unidades atendem por um número só, também funciona.</p></details>
       <details><summary>Preciso trocar o meu número?</summary><p>Não. Os seus alunos continuam falando com o número que já conhecem.</p></details>
       <details><summary>E quando a IA não sabe responder?</summary><p>Ela não inventa. Passa a conversa para a sua consultora, que continua dali no mesmo WhatsApp, com todo o histórico na tela.</p></details>
-      <details><summary>Como é o Raio-X? É uma reunião de venda?</summary><p>É uma conversa de 30 minutos por vídeo com a nossa equipe comercial. A gente olha como a sua escola atende, vende e cobra hoje e mostra onde está perdendo matrícula. Se fizer sentido, apresentamos o pacote certo para você. Se não fizer, você sai com o diagnóstico do mesmo jeito.</p></details>
+      <details><summary>Como é o Raio-X? É uma reunião de venda?</summary><p>Começa com 10 perguntas de sim ou não, em 2 minutos, e o resultado sai na hora, sem cadastro. Depois, se quiser, você agenda uma conversa de 30 minutos por vídeo com a nossa equipe comercial: a gente olha como a sua escola atende, vende e cobra hoje e mostra onde está perdendo matrícula. Se fizer sentido, apresentamos o pacote certo para você. Se não fizer, você sai com o diagnóstico do mesmo jeito.</p></details>
       <details><summary>Isso substitui a minha recepção?</summary><p>Não. A IA cuida do repetitivo e entrega o interessado qualificado. Quem acolhe e fecha continua sendo a sua equipe, com mais tempo para isso.</p></details>
       <details><summary>Preciso saber mexer no EVO ou tirar relatório?</summary><p>Não. A Central lê o seu EVO sozinha toda noite e já entrega o que fazer. A IA vem treinada em natação, e a nossa equipe coloca os dados da sua escola com você na implantação.</p></details>
       <details><summary>Minha escola não usa EVO. Funciona?</summary><p>A IA de conversas funciona. A Central de Tarefas precisa do EVO, porque é de lá que ela tira alunos, frequência, cobranças e vendas.</p></details>
@@ -1064,8 +1095,8 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
       <div>
         <span class="eyebrow">Próximo passo</span>
         <h2>Comece pelo <em>Raio-X da escola.</em></h2>
-        <p class="lead">30 minutos por vídeo com a nossa equipe. Você sai sabendo onde a sua escola perde matrícula, mesmo que não feche nada com a gente.</p>
-        <div class="ctas"><a class="btn btn-p btn-xl" href="/raio-x/"><span>Agendar meu Raio-X →<small>escolha o horário na hora · 30 min por vídeo</small></span></a></div>
+        <p class="lead">10 perguntas em 2 minutos e você vê na hora onde a sua escola perde matrícula. Depois, se quiser, escolhe o horário de 30 minutos por vídeo com a nossa equipe, mesmo que não feche nada com a gente.</p>
+        <div class="ctas"><a class="btn btn-p btn-xl" href="/raio-x/"><span>Fazer meu Raio-X grátis →<small>2 min de perguntas · depois você escolhe o horário</small></span></a></div>
       </div>
       <div class="scan" id="scan" aria-hidden="true">
         <div class="sc-h"><b>Raio-X · Escola Exemplo</b><span class="sc-st">analisando…</span></div>
@@ -1091,7 +1122,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   <div class="wrap"><span>© 2026 WasFit LTDA · CNPJ 40.986.156/0001-08 · Serra/ES · sac@wasfit.com.br</span><span><a class="wa" href="https://wa.me/5527998932954?text=Oi!%20Vim%20pelo%20site%20da%20WasFit%20e%20quero%20entender%20como%20funciona." rel="noopener">WhatsApp (27) 99893-2954</a><a href="https://instagram.com/wasfit.ia" rel="noopener">Instagram</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="https://app.wasfit.com.br/login">Entrar no WasFit</a><a href="/gestao/">Central de Tarefas</a></span></div>
 </footer>
 
-<div class="sticky"><a class="btn btn-p" href="/raio-x/"><span>Agendar Raio-X</span><small>30 min por vídeo</small></a></div>
+<div class="sticky"><a class="btn btn-g js-testar" href="#testar" data-loc="barra"><span>Testar a IA</span><small>no seu WhatsApp</small></a><a class="btn btn-p" href="/raio-x/"><span>Raio-X grátis</span><small>2 min · resultado na hora</small></a></div>
 
 <div class="tm" id="tm" hidden>
   <div class="tm-bg" data-tm-close></div>
@@ -1119,6 +1150,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=35" defer></script>
+<script src="/modelo/modelo.js?v=36" defer></script>
 </body>
 </html>
