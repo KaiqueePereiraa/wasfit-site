@@ -576,6 +576,10 @@ footer .wa{color:var(--teal)!important}
 .ver-tg button{border:0;background:none;color:var(--muted);font:600 14px var(--text);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px;transition:background .25s,color .25s}
 .ver-tg button[aria-pressed=true]{background:var(--teal);color:#04121B}
 .ver.m0 .ver-tg button[data-m="0"]{background:#FF8A7A;color:#04121B}
+.ver-tg button[data-m="1"]{position:relative;overflow:hidden}.ver-tg .lt{position:relative}
+.ver-tg .ld{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(21,234,158,.28);border-right:2px solid var(--teal);border-radius:999px 0 0 999px}
+.ver-tg .ld.vai{width:100%;transition:width 6s linear}
+.ver.m1 .ver-tg .ld{opacity:0}
 .vc{position:relative;display:flex;flex-direction:column}
 .vc-q{order:3;margin-top:14px;background:rgba(255,138,122,.1);border:1px solid rgba(255,138,122,.35);border-radius:14px 14px 14px 4px;padding:10px 13px}
 .vc-q b{display:block;font-size:15px;color:#fff}.vc-q small{display:block;font-size:13.5px;color:#FF8A7A;font-weight:600;margin-top:2px}
@@ -915,7 +919,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   <div class="wrap">
     <span class="eyebrow">Com o Coordenador</span>
     <div class="ver-top"><h2>O que você passa a <em>enxergar</em></h2>
-      <div class="ver-tg" role="group" aria-label="Comparar"><button type="button" data-m="0">Hoje</button><button type="button" data-m="1">Com o Coordenador</button></div></div>
+      <div class="ver-tg" role="group" aria-label="Comparar"><button type="button" data-m="0">Hoje</button><button type="button" data-m="1"><span class="ld" aria-hidden="true"></span><span class="lt">Com o Coordenador</span></button></div></div>
     <p class="ver-s">Você não precisa interpretar número. O Coordenador compara cada pessoa com a média e <b>já diz o que fazer.</b></p>
     <div class="ver-g">
       <div class="vc">
@@ -1103,6 +1107,6 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=30" defer></script>
+<script src="/modelo/modelo.js?v=31" defer></script>
 </body>
 </html>

@@ -291,8 +291,9 @@ function wfChat(root,passos,aoPasso,alvo){
   function conta(){ns.forEach(function(b){var f=b.dataset.f,pc=/%$/.test(f),n=parseInt(f,10),t0=null;
     function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1000);b.textContent=Math.round(n*k)+(pc?'%':'');if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)})}
   function modo(m){v.classList.toggle('m0',!m);v.classList.toggle('m1',!!m);if(!m)ns.forEach(function(b){b.textContent='—'});bt.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.m===m))});if(m)conta()}
-  bt.forEach(function(b){b.addEventListener('click',function(){auto=false;clearTimeout(tm);modo(+b.dataset.m)})});
+  bt.forEach(function(b){b.addEventListener('click',function(){auto=false;clearTimeout(tm);var l=v.querySelector('.ld');if(l)l.classList.remove('vai');modo(+b.dataset.m)})});
   if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){modo(1);return}
   modo(0);
-  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();tm=setTimeout(function(){if(auto)modo(1)},1800)}},{threshold:.4}).observe(v);
+  var ld=v.querySelector('.ld');
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();if(ld){ld.offsetWidth;ld.classList.add('vai')}tm=setTimeout(function(){if(auto)modo(1)},6000)}},{threshold:.4}).observe(v);
 })();
