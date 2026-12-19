@@ -6,7 +6,7 @@
 <!-- CSP também vai por cabeçalho (.htaccess/_headers/netlify.toml). Esta <meta> é a única
      proteção no GitHub Pages, que não lê aqueles arquivos. Os hashes são dos <script>
      inline DESTA página: se editar qualquer um deles, recalcule. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-HKRi1+ooS4TLU/ziMlkLa4YVQnhZ06+VXW9Vp0NmgdM='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-tYREn/257fTM0S8opjRsyZ+Hezl62RpwPbU2vvywCBw='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <!-- sem cadeado nunca: quem chega por http:// vai para https:// (o Cloudflare ainda nao redireciona sozinho) -->
 <script>if(location.protocol==='http:'&&/(^|\.)wasfit\.com\.br$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
 <script src="/assets/js/meta-pixel.js"></script>
@@ -1055,7 +1055,7 @@ footer .badges img.evo-logo{background:#fff;border-radius:6px;padding:4px 6px;bo
         <span class="label">Raio-x da sua escola · 2&nbsp;minutos</span>
         <h3>Onde a matrícula da sua escola está vazando?</h3>
         <p>Dez perguntas de sim ou não, do atendimento à equipe. O resultado aparece aqui, na hora.</p>
-        <div class="rx-res" id="rxRes"><div class="gauge" id="rxG" style="--p:0"><b id="rxN">–</b></div><div><b id="rxT">Responda as sete</b><span id="rxS">O resultado aparece aqui.</span></div></div>
+        <div class="rx-res" id="rxRes"><div class="gauge" id="rxG" style="--p:0"><b id="rxN">–</b></div><div><b id="rxT">Responda as dez</b><span id="rxS">O resultado aparece aqui.</span></div></div>
         <div class="rx-cta" id="rxCta" hidden><button class="btn btn-primary" type="button" id="rxAg" data-agendar data-evt="clique_raiox" data-loc="raiox-home">Agendar chamada de vídeo · 30 min</button></div>
       </div>
       <div class="rx-q" id="rxQ"></div>
@@ -1494,16 +1494,25 @@ footer .badges img.evo-logo{background:#fff;border-radius:6px;padding:4px 6px;bo
     document.getElementById('r2').textContent=f(y);document.getElementById('r2s').textContent=(12*m)+' matrículas × '+f(a);}
   [rT,rM].forEach(function(i){if(i)i.addEventListener('input',roi)});roi();
 
-  /* raio-x na home */
-  var RXQ=[['Quem manda mensagem à noite ou no fim de semana recebe resposta na hora?'],['Você consegue ver agora quantos interessados estão parados esperando a equipe?'],['Quem fez a experimental e não matriculou recebe outro contato em até 2 dias?'],['Você sabe quanto cada consultora converte, em porcentagem?'],['Quando um aluno fica 2 semanas sem vir, alguém liga antes de ele cancelar?'],['Quem atrasa a mensalidade é cobrado já na primeira semana?'],['A escola usa o EVO?']],rxA={},rxBox=document.getElementById('rxQ');
+  /* raio-x na home: as mesmas 10 perguntas do /raio-x/ (a ultima, EVO, nao conta ponto) */
+  var RXK=['noite','parados','followup','professor','pior','conversao','experimental','renovacao','vencidos','evo'],
+    RXQ=[['Se um pai mandar mensagem agora, num sábado às 22h, alguém responde em menos de 5 minutos?'],['Você sabe quantas pessoas perguntaram preço esta semana e ainda não tiveram retorno?'],['Quem pediu preço e sumiu recebe outra mensagem, toda vez?'],['Você sabe quantas experimentais cada professor recebeu este mês e quantas viraram matrícula?'],['Se a escola tem uma média de conversão, você sabe qual professor e qual consultora ou recepcionista estão abaixo dela?'],['Você sabe quantas mensagens de prospecção e de retenção a sua recepção mandou esta semana, e quantas cada pessoa manda por dia?'],['Quem fez a experimental e não matriculou recebe outro contato em até 2 dias?'],['Você sabe quais planos vencem nos próximos 30 dias e quem já recebeu contato?'],['Você sabe quem já venceu o plano e não renovou, e se essa pessoa já recebeu contato?'],['A escola usa o EVO?']],
+    RXT=RXQ.length,RXP=RXT-1,rxA={},rxBox=document.getElementById('rxQ');
   if(rxBox){RXQ.forEach(function(q,i){var d=document.createElement('div');d.className='q';d.innerHTML='<p>'+q[0]+'</p><div class="sn" data-i="'+i+'"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div>';rxBox.appendChild(d)});
+    /* no celular o resultado fica embaixo das perguntas, nao em cima */
+    if(innerWidth<861){var rxW=rxBox.parentNode;rxW.appendChild(document.getElementById('rxRes'));rxW.appendChild(document.getElementById('rxCta'))}
     rxBox.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var box=b.parentNode,i=box.getAttribute('data-i');rxA[i]=+b.getAttribute('data-v');box.querySelectorAll('button').forEach(function(x){x.className=''});b.className=rxA[i]?'s':'n';rxShow()});}
-  function rxShow(){var done=Object.keys(rxA).length,tot=6,n=0;for(var i=0;i<6;i++)if(rxA[i])n++;var vaz=tot-n;
-    document.getElementById('rxN').textContent=(done>=7?n:'–')+'/6';document.getElementById('rxG').style.setProperty('--p',Math.round(n/tot*100));
-    if(done<7){document.getElementById('rxT').textContent='Faltam '+(7-done);document.getElementById('rxS').textContent='Responda todas para ver o resultado.';return}
-    var t,st,fe=(rxA[0]?0:1)+(rxA[1]?0:1),fd=vaz-fe;if(vaz==0){t='Operação afinada';st='Aqui a WasFit amplifica: mais volume com a mesma equipe.'}else if(fd==0){t='Vazando na entrada';st='Você perde quem chega. É o que a IA de conversas resolve.'}else if(fe==0){t='Vazando dentro da escola';st='A escola perde depois que o interessado chega. É o que a Central de Tarefas resolve.'}else{t=vaz>=4?'Vazando por todo lado':'Vazando na entrada e dentro da escola';st='A IA cuida da entrada e a Central de Tarefas organiza a equipe.'}
+  function rxShow(){var done=Object.keys(rxA).length,n=0;for(var i=0;i<RXP;i++)if(rxA[i])n++;var vaz=RXP-n;
+    document.getElementById('rxN').textContent=(done>=RXT?n:'–')+'/'+RXP;document.getElementById('rxG').style.setProperty('--p',Math.round(n/RXP*100));
+    if(done<RXT){document.getElementById('rxT').textContent='Faltam '+(RXT-done);document.getElementById('rxS').textContent='Responda todas para ver o resultado.';return}
+    var t,st,fe=(rxA[0]?0:1)+(rxA[1]?0:1)+(rxA[2]?0:1),fd=vaz-fe;
+    if(vaz==0){t='Operação afinada';st='Pouca coisa vaza. Na reunião a gente mostra onde ainda dá para crescer com a mesma equipe.'}
+    else if(vaz<=2){t='Poucos furos, mas eles custam';st='A base está boa. Mesmo assim, cada "não" é matrícula ou aluno que escapa todo mês sem aparecer em relatório nenhum.'}
+    else if(vaz<=4){t='Vazando '+(fd==0?'na entrada':fe==0?'dentro da escola':'na entrada e dentro da escola');st='Já são '+vaz+' pontos sem controle. Cada "não" é dinheiro saindo todo mês.'}
+    else if(vaz<=6){t='Vazando por todo lado';st='Mais da metade da escola está no escuro: '+vaz+' de '+RXP+' pontos sem controle. Você só descobre no fim do mês, quando o dinheiro já não entrou.'}
+    else{t='Ninguém está no controle';st='São '+vaz+' de '+RXP+' pontos sem ninguém olhando. A escola funciona no improviso, e todo mês sai matrícula pela porta.'}
     document.getElementById('rxT').textContent=t;document.getElementById('rxS').textContent=st+(vaz?' Cada furo pode valer ~R$ 36 mil/ano em receita contratada.':'');var cta=document.getElementById('rxCta');if(cta.hidden&&innerWidth<861)document.getElementById('rxRes').scrollIntoView({behavior:'smooth',block:'center'});cta.hidden=false;
-    window.dataLayer.push({event:'raiox_home',score:n,vazamentos:vaz,evo:rxA[6]?1:0})}
+    window.dataLayer.push({event:'raiox_home',score:n,vazamentos:vaz,evo:rxA[RXP]?1:0})}
   /* agendar chamada: todo [data-agendar] abre a janela #ag (igual a do "Testar a IA").
      Vai para a planilha e para a plataforma no formato do /raio-x/ (WEBHOOK.raiox);
      se a pessoa respondeu o raio-x da home, o resultado vai junto. Depois do
@@ -1512,14 +1521,13 @@ footer .badges img.evo-logo{background:#fff;border-radius:6px;padding:4px 6px;bo
     var ag=document.getElementById('ag'),f=document.getElementById('agFormEl');if(!ag||!f)return;
     var elF=document.getElementById('agForm'),rxInfo=document.getElementById('agRx'),
         send=document.getElementById('agSend'),spin=send.querySelector('.tm-spin'),rot=send.querySelector('span'),fone=document.getElementById('agFone'),ultimo=null,origemClique='';
-    var CH=['noite','parados','experimental','conversao','faltas','cobranca'];
     function arr(v){v=(v||'').trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/^instagram\.com\//i,'').replace(/[/?#].*$/,'').replace(/^@+/,'');return v?'@'+v.substring(0,80):''}
-    function rx(){if(Object.keys(rxA).length<7)return null;var n=0,fu=[];for(var i=0;i<6;i++){if(rxA[i])n++;else fu.push(CH[i])}return{n:n,furos:fu,evo:rxA[6]?'sim':'não',t:document.getElementById('rxT').textContent}}
+    function rx(){if(Object.keys(rxA).length<RXT)return null;var n=0,fu=[];for(var i=0;i<RXP;i++){if(rxA[i])n++;else fu.push(RXK[i])}return{n:n,furos:fu,evo:rxA[RXP]?'sim':'não',t:document.getElementById('rxT').textContent}}
     function abrir(loc){
       ultimo=document.activeElement;origemClique=loc||'';
       elF.hidden=false;f.reset();send.disabled=false;spin.hidden=true;rot.textContent='Confirmar e escolher o horário';
       [].forEach.call(f.querySelectorAll('input'),function(i){i.setAttribute('aria-invalid','false')});
-      var r=rx();rxInfo.hidden=!r;if(r)rxInfo.innerHTML='<b>Seu raio-x vai junto:</b> '+r.n+'/5 · '+r.t.toLowerCase();
+      var r=rx();rxInfo.hidden=!r;if(r)rxInfo.innerHTML='<b>Seu raio-x vai junto:</b> '+r.n+'/'+RXP+' · '+r.t.toLowerCase();
       ag.hidden=false;document.body.classList.add('tm-open');
       setTimeout(function(){document.getElementById('agNome').focus()},60);
       window.dataLayer.push({event:'abriu_agendar',local:origemClique});
@@ -1546,10 +1554,10 @@ footer .badges img.evo-logo{background:#fff;border-radius:6px;padding:4px 6px;bo
       var r=rx(),D={customer:{name:L.nome,phone:'55'+d},source:'site-wasfit',contexto:'raio-x',local:'home',etapa:'agendar',origem_clique:origemClique,
         id:'agh-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),
         instagram:arr(L.instagram),escola:arr(L.instagram),cidade:L.cidade,alunos:L.alunos,cargo:L.cargo,
-        score:r?r.n+'/6':'não respondeu',vazamentos:r?6-r.n:'',furos:r?(r.furos.join(', ')||'nenhum'):'',usa_evo:r?r.evo:'',resultado:r?r.t:'',
+        score:r?r.n+'/'+RXP:'não respondeu',vazamentos:r?RXP-r.n:'',furos:r?(r.furos.join(', ')||'nenhum'):'',usa_evo:r?r.evo:'',resultado:r?r.t:'',
         data_hora:new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})};
       /* cada resposta do raio-x vira um campo do cadastro no WasFit (resp_noite, resp_parados...) */
-      ['noite','parados','experimental','conversao','faltas','cobranca','evo'].forEach(function(k,i){D['resp_'+k]=r?(rxA[i]?'Sim':'Não'):''});
+      RXK.forEach(function(k,i){D['resp_'+k]=r?(rxA[i]?'Sim':'Não'):''});
       ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){D[k]=utm[k]||''});
       var payload={data:D};
       var feito=false;
