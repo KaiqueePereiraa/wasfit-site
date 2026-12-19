@@ -6,12 +6,12 @@
 <!-- CSP também vai por cabeçalho (.htaccess/_headers/netlify.toml). Esta <meta> é a única
      proteção no GitHub Pages, que não lê aqueles arquivos. Os hashes são dos <script>
      inline DESTA página: se editar qualquer um deles, recalcule. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-Jl/TN+BcbILiIbBvW6CBb83exHWGqN6rPRtFtyBBoy0=' 'sha256-XlXghU+xlMp/KNKjrvnIkC4hwlKeLUG/cxR0xhMvv9M='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://www.facebook.com; frame-src https://www.facebook.com; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net 'sha256-Hg1a4n1Ywa1JbUXFk9h5HvqunCRBdX+SGUEdU36X3bc=' 'sha256-djPdT5J1kuWFwawDhtbzz0YHt/63i3CUBG3CyUjLa4c=' 'sha256-+skJ+JYAGuSc7uQjyOIpjGvQIwrbvZ+u/n+l67+o8Zw=' 'sha256-XlXghU+xlMp/KNKjrvnIkC4hwlKeLUG/cxR0xhMvv9M='; connect-src 'self' https://script.google.com https://v1.api.wasfit.com.br https://www.facebook.com https://connect.facebook.net; media-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <!-- sem cadeado nunca: quem chega por http:// vai para https:// (o Cloudflare ainda nao redireciona sozinho) -->
 <script>if(location.protocol==='http:'&&/(^|\.)wasfit\.com\.br$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
 <script src="/assets/js/meta-pixel.js"></script>
 <title>Raio-X da escola · WasFit</title>
-<meta name="description" content="Em 2 minutos: 7 perguntas de sim ou não e o resultado na hora, mostrando onde a matrícula da sua escola de natação está vazando.">
+<meta name="description" content="Em 2 minutos: 10 perguntas de sim ou não e o resultado na hora, mostrando onde a matrícula da sua escola de natação está vazando.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://wasfit.com.br/raio-x/">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://wasfit.com.br/raio-x/">
 <meta property="og:title" content="Raio-X da escola · WasFit">
-<meta property="og:description" content="Em 2 minutos: 7 perguntas de sim ou não e o resultado na hora, mostrando onde a matrícula da sua escola de natação está vazando.">
+<meta property="og:description" content="Em 2 minutos: 10 perguntas de sim ou não e o resultado na hora, mostrando onde a matrícula da sua escola de natação está vazando.">
 <meta property="og:image" content="https://wasfit.com.br/assets/img/unidade-positiva.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#04121B">
@@ -115,8 +115,8 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
 <main><div class="wrap">
   <span class="label">Raio-x da escola · grátis · 2 minutos</span>
   <h1>Onde a matrícula da sua escola <em>está vazando?</em></h1>
-  <p class="lead">Sete perguntas de sim ou não, do atendimento à cobrança. O resultado aparece na hora, com o que está vazando e quanto isso pode custar. Sem cadastro para ver o resultado.</p>
-  <div class="steps"><span class="on" id="s1">1 · Sete perguntas</span><span id="s2">2 · Resultado</span><span id="s3">3 · Agendar</span></div>
+  <p class="lead">Dez perguntas de sim ou não, sobre o atendimento e sobre a equipe. O resultado aparece na hora, com o que está vazando e quanto isso pode custar. Sem cadastro para ver o resultado.</p>
+  <div class="steps"><span class="on" id="s1">1 · Dez perguntas</span><span id="s2">2 · Resultado</span><span id="s3">3 · Agendar</span></div>
 
   <!-- PASSO 1 -->
   <div class="card" id="p2">
@@ -130,7 +130,7 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
     <div class="score"><div class="gauge" id="gauge" style="--p:0"><b id="gn">0</b></div><div><h2 id="rt"></h2><p id="rs"></p></div></div>
     <ul class="leaks" id="leaks"></ul>
     <div class="money" id="money"></div>
-    <button class="btn btn-primary" type="button" id="querBtn">Quero agendar a reunião · 30 min</button>
+    <button class="btn btn-primary" type="button" id="querBtn">Quero ver na reunião como fechar esses furos · 30 min</button>
     <p class="fine">Cenário ilustrativo com ticket médio de R$ 250 e contrato de 12 meses. A WasFit não garante resultados comerciais.</p>
   </div>
 
@@ -179,13 +179,16 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
   var utm={};(function(){var q=new URLSearchParams(location.search);
     ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){utm[k]=q.get(k)||''})})();
   var Q=[
-    {k:'noite',t:'Quem manda mensagem à noite ou no fim de semana recebe resposta na hora?',s:'É quando as famílias pesquisam.',leak:'Mensagem de domingo respondida na segunda já encontrou o pai matriculado em outra escola.',ok:'Você atende quando o pai procura.'},
-    {k:'parados',t:'Você consegue ver agora quantos interessados estão parados esperando a equipe?',s:'Sem abrir conversa por conversa.',leak:'Sem essa visão, quem pediu preço fica esperando, esfria e ninguém percebe.',ok:'Ninguém fica esperando sem a equipe saber.'},
+    {k:'noite',t:'Se um pai mandar mensagem agora, num sábado às 22h, alguém responde em menos de 5 minutos?',s:'É quando as famílias pesquisam escola.',leak:'Mensagem de sábado respondida na segunda já encontrou o pai matriculado em outra escola.',ok:'Você atende quando o pai procura.'},
+    {k:'parados',t:'Você sabe quantas pessoas perguntaram preço esta semana e ainda não tiveram retorno?',s:'Um número, sem abrir conversa por conversa.',leak:'Se você não sabe o número, também não sabe quantas matrículas esfriaram esperando resposta.',ok:'Ninguém fica esperando sem a equipe saber.'},
+    {k:'followup',t:'Quem pediu preço e sumiu recebe outra mensagem, toda vez?',s:'Não só quando alguém lembra.',leak:'Quem pergunta o preço e some é a matrícula mais barata de recuperar. Hoje ninguém volta nela.',ok:'Você recupera quem esfriou.'},
+    {k:'professor',t:'Você sabe quantas experimentais cada professor recebeu este mês e quantas viraram matrícula?',s:'A conversão de cada um, em número.',leak:'Um professor pode estar recebendo as experimentais e devolvendo poucas matrículas, e o número que mostraria isso ninguém tira.',ok:'Você sabe quem da piscina converte.'},
+    {k:'pior',t:'Se a escola tem uma média de conversão, você sabe qual professor e qual consultora ou recepcionista estão abaixo dela?',s:'Com o número na mão para chamar cada um para conversar amanhã.',leak:'Sem número, a conversa vira impressão, e quem está mandando mal, na piscina ou no balcão, continua igual mais um mês.',ok:'Você chama a pessoa certa com o número na mão.'},
+    {k:'conversao',t:'Você sabe quantas mensagens de prospecção e de retenção a sua recepção mandou esta semana, e quantas cada pessoa manda por dia?',s:'Se estão mandando, e quanto, sem precisar perguntar.',leak:'Sem esse controle, você só descobre que ninguém chamou o interessado ou o aluno sumido quando ele já foi embora.',ok:'Você sabe quem da recepção está trabalhando a lista.'},
     {k:'experimental',t:'Quem fez a experimental e não matriculou recebe outro contato em até 2 dias?',s:'Toda vez, não só quando alguém lembra.',leak:'É a matrícula mais barata de fechar: a família já conhece a escola e o professor. Sem retorno, ela esfria em uma semana.',ok:'Você aproveita quem já conhece a escola.'},
-    {k:'conversao',t:'Você sabe quanto cada consultora converte, em porcentagem?',s:'De cada 10 interessados, quantos ela matricula.',leak:'Sem esse número, a diferença entre quem vende e quem não vende fica escondida, e ninguém sabe quem precisa de ajuda.',ok:'Você sabe quem da equipe precisa de ajuda.'},
-    {k:'faltas',t:'Quando um aluno fica 2 semanas sem vir, alguém liga antes de ele cancelar?',s:'Antes do pedido de cancelamento, não depois.',leak:'O aluno que some quase nunca avisa. Quando a escola percebe, ele já decidiu sair.',ok:'Você segura o aluno antes de ele decidir sair.'},
-    {k:'cobranca',t:'Quem atrasa a mensalidade é cobrado já na primeira semana?',s:'Com mensagem, não só com o boleto.',leak:'Quanto mais tempo passa, mais difícil receber, e o atraso que ninguém cobra vira hábito.',ok:'O dinheiro que já é da escola entra.'},
-    {k:'evo',t:'A escola usa o EVO?',s:'Sistema de gestão.',leak:'Não é vazamento: a IA de conversas funciona sem EVO. A Central de Tarefas precisa dele para ler os dados da escola.',ok:'A WasFit é parceira oficial da EVO: a Central e todas as IAs usam os dados da sua escola.',neutral:true}
+    {k:'renovacao',t:'Você sabe quais planos vencem nos próximos 30 dias e quem já recebeu contato?',s:'Antes de vencer, não depois.',leak:'Plano que vence sem ninguém falar com o aluno vira cancelamento silencioso.',ok:'Você renova antes de o aluno pensar em sair.'},
+    {k:'vencidos',t:'Você sabe quem já venceu o plano e não renovou, e se essa pessoa já recebeu contato?',s:'O nome de cada um, não uma impressão.',leak:'Quem venceu e ninguém chamou vira ex-aluno sem a escola perceber, e é o aluno mais fácil de trazer de volta.',ok:'Você traz de volta quem venceu antes de ele esquecer a escola.'},
+    {k:'evo',t:'A escola usa o EVO?',s:'Sistema de gestão.',leak:'Não conta ponto. Na reunião a gente vê onde a sua escola guarda os dados hoje.',ok:'Não conta ponto. A WasFit é parceira oficial da EVO.',neutral:true}
   ];
   var lead={},ans={},res=null,enviado=false;
   var p1=document.getElementById('p1'),p2=document.getElementById('p2'),p3=document.getElementById('p3');
@@ -219,18 +222,21 @@ h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
   /* PASSO 2: resultado */
   document.getElementById('verRes').addEventListener('click',function(){
     var scored=Q.filter(function(q){return !q.neutral}),n=scored.filter(function(q){return ans[q.k]}).length,tot=scored.length,vaz=tot-n;
-    var t,s,fe=['noite','parados'].filter(function(k){return !ans[k]}).length,fd=vaz-fe;
-    if(vaz==0){t='Operação afinada';s='Pouca coisa vaza. Aqui a WasFit não conserta, amplifica: mais volume com a mesma equipe.'}
-    else if(fd==0){t='Vazando na entrada';s='Você cuida bem de quem já está na escola, mas perde quem chega. É o que a IA de conversas resolve.'}
-    else if(fe==0){t='Vazando dentro da escola';s='Quem chega é atendido, mas a escola perde depois: na experimental, na equipe, na falta e na cobrança. É o que a Central de Tarefas resolve.'}
-    else{t=vaz>=4?'Vazando por todo lado':'Vazando na entrada e dentro da escola';s='Perde quem chega e perde quem já está. A IA cuida da entrada e a Central de Tarefas organiza a equipe.'}
+    var t,s,fe=['noite','parados','followup'].filter(function(k){return !ans[k]}).length,fd=vaz-fe;
+    var ar=fd==0?'na entrada':fe==0?'dentro da escola':'na entrada e dentro da escola',
+      af=fd==0?'Quem procura a sua escola está esperando e esfriando sem ninguém perceber.':fe==0?'Quem chega é atendido, mas depois ninguém sabe quem converte, quem está mandando mensagem nem quem vai sair.':'A escola perde quem chega e perde quem já está.';
+    if(vaz==0){t='Operação afinada';s='Pouca coisa vaza. Na reunião a gente mostra onde ainda dá para crescer com a mesma equipe.'}
+    else if(vaz<=2){t='Poucos furos, mas eles custam';s='A base está boa. Mesmo assim, '+(vaz==1?'esse \"não\" abaixo é':'cada \"não\" abaixo é')+' matrícula ou aluno que escapa todo mês sem aparecer em relatório nenhum.'}
+    else if(vaz<=4){t='Vazando '+ar;s='Já são '+vaz+' pontos sem controle. '+af+' Cada \"não\" abaixo é dinheiro saindo todo mês.'}
+    else if(vaz<=6){t='Vazando por todo lado';s='Mais da metade da escola está no escuro: '+vaz+' de '+tot+' pontos sem controle. Você perde quem chega e quem já está, e só descobre no fim do mês, quando o dinheiro já não entrou.'}
+    else{t='Ninguém está no controle';s='São '+vaz+' de '+tot+' pontos sem ninguém olhando. A escola funciona no improviso: o interessado espera, o aluno some, o plano vence e ninguém chama. Todo mês sai matrícula pela porta, e você não vê.'}
     document.getElementById('gn').textContent=n+'/'+tot;document.getElementById('gauge').style.setProperty('--p',Math.round(n/tot*100));
     document.getElementById('rt').textContent=t;document.getElementById('rs').textContent=s;
     var ul=document.getElementById('leaks');ul.innerHTML='';
-    Q.forEach(function(q){var li=document.createElement('li');li.className=ans[q.k]?'ok':'';li.innerHTML='<b>'+q.t+'</b><span>'+(ans[q.k]?q.ok:q.leak)+'</span>';ul.appendChild(li)});
+    Q.filter(function(q){return !ans[q.k]}).concat(Q.filter(function(q){return ans[q.k]})).forEach(function(q){var li=document.createElement('li');li.className=ans[q.k]?'ok':'';li.innerHTML='<b>'+q.t+'</b><span>'+(ans[q.k]?q.ok:q.leak)+'</span>';ul.appendChild(li)});
     var m=document.getElementById('money');
     if(vaz>0){var mat=Math.max(1,vaz);m.innerHTML='<strong>~R$ '+(mat*36000).toLocaleString('pt-BR')+' por ano em receita contratada</strong>'+(mat==1?'Se esse furo custar só 1 aluno por mês.':'Se cada um dos '+vaz+' furos custar só 1 aluno por mês (R$ 250 × 12 meses × 12).')+'<small>Conta ilustrativa. A reunião usa os números da sua escola.</small>'}
-    else{m.innerHTML='<strong>A pergunta muda</strong>Não é o que vaza. É quantas matrículas a mais a mesma equipe fecha com a IA respondendo 24 horas e a Central dizendo o que fazer.'}
+    else{m.innerHTML='<strong>A pergunta muda</strong>Não é o que vaza. É quantas matrículas a mais a mesma equipe fecha. É isso que a gente mostra na reunião.'}
     res={score:n+'/'+tot,n:n,vaz:vaz,t:t,evo:ans.evo?'sim':'não',
       furos:Q.filter(function(q){return !q.neutral&&!ans[q.k]}).map(function(q){return q.k}).join(', ')||'nenhum'};
     push('raiox_resultado',{score:n,vazamentos:vaz,evo:ans.evo?1:0});
