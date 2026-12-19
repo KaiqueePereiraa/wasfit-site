@@ -277,12 +277,12 @@ function wfChat(root,passos,aoPasso,alvo){
 (function(){
   var sc=document.getElementById('scan');if(!sc)return;
   var lis=[].slice.call(sc.querySelectorAll('li')),bar=sc.querySelector('.sc-bar i'),st=sc.querySelector('.sc-st'),tm=[],vis=false,rod=false;
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){lis.forEach(function(l){l.classList.add('on')});bar.style.width='100%';sc.classList.add('ok');st.textContent='4 pontos de perda';return}
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){lis.forEach(function(l){l.classList.add('on')});bar.style.width='100%';sc.classList.add('ok');st.textContent='nota 5 de 9 · 4 furos';return}
   function ciclo(){if(!vis){rod=false;return}rod=true;tm.forEach(clearTimeout);tm=[];
     lis.forEach(function(l){l.classList.remove('on')});sc.classList.remove('ok');sc.classList.add('run');st.textContent='analisando…';
     bar.style.transition='none';bar.style.width='0';bar.offsetWidth;bar.style.transition='width 4.4s linear';bar.style.width='100%';
     lis.forEach(function(l,k){tm.push(setTimeout(function(){l.classList.add('on')},900+k*1000))});
-    tm.push(setTimeout(function(){sc.classList.remove('run');sc.classList.add('ok');st.textContent='4 pontos de perda'},4600));
+    tm.push(setTimeout(function(){sc.classList.remove('run');sc.classList.add('ok');st.textContent='nota 5 de 9 · 4 furos'},4600));
     tm.push(setTimeout(ciclo,9500))}
   if(!('IntersectionObserver' in window)){vis=true;ciclo();return}
   new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!rod)ciclo()},{threshold:.35}).observe(sc);
