@@ -175,19 +175,25 @@ function wfChat(root,passos,aoPasso,alvo){
     cols[0].querySelector('.ch').after(card);card.animate([{opacity:0,transform:'translateY(-12px) scale(.94)'},{opacity:1,transform:'none'}],{duration:450});conta();
     var box=win.querySelector('.cols');box.scrollTo&&box.scrollTo({left:0,behavior:'smooth'});
   }
+  function quem(n,i,c){var b=ph.querySelector('.bar');if(!b)return;var e=b.querySelector('i');e.textContent=i;e.style.background=c;b.querySelector('div').firstChild.nodeValue=n}
   var tops=[].slice.call(document.querySelectorAll('#tops li[data-t]'));
   function topo(n){tops.forEach(function(l){l.classList.toggle('on',+l.dataset.t===n)})}
-  function arrasta(c,msg,hora){card.classList.add('arr');setTimeout(function(){move(c,msg);if(hora)card.querySelector('time').textContent=hora;setTimeout(function(){card.classList.remove('arr')},650)},350)}
+  function arrasta(c,msg,hora){if(!card)nasce();var k=card;k.classList.add('arr');setTimeout(function(){if(card!==k)return;move(c,msg);if(hora)k.querySelector('time').textContent=hora;setTimeout(function(){k.classList.remove('arr')},650)},350)}
   var ch2=wfChat(ph,[
-    {h:'Boa noite! Quanto custa a hidro? É pra mim mesma',hr:'21:12',f:function(){if(card){card.remove();card=null;conta()}topo(1)}},
+    {h:'Boa noite! Quanto custa a hidro? É pra mim mesma',hr:'21:12',f:function(){quem('Roberta A.','RA','#10B981');if(card){card.remove();card=null;conta()}topo(1)}},
     {o:1,h:'Boa noite! 😊 A hidro é ótima pra começar. Horários com vaga:<div class="gr"><div>Ter e Qui · 8h <b>vaga</b></div><div>Ter e Qui · 18h <b>vaga</b></div></div>',hr:'21:12',w:2300,f:function(){topo(0)}},
     {s:'Roberta parou de responder',w:2400,f:function(){topo(2);nasce();aviso('Sumiu: a IA põe o cartão em Em espera, com o motivo')}},
     {s:'Dia seguinte · 08:58',w:1400},
     {o:1,rc:1,h:'Bom dia, Roberta! Conseguiu ver os horários da hidro? Terça às 8h ainda tem vaga 😊',hr:'08:58',f:function(){topo(3);arrasta(1,'Recepção mandou mensagem','08:58');aviso('A recepção manda a mensagem e arrasta para a próxima coluna')}},
-    {h:'Bom dia! Quero sim, pode reservar terça 8h',hr:'09:06',f:function(){card.querySelector('p').textContent='Quer terça às 8h';card.querySelector('time').textContent='09:06';aviso('Ela respondeu e escolheu o horário')}},
-    {o:1,rc:1,h:'Reservado! Te espero terça às 8h 💙',hr:'09:07',w:2400,f:function(){arrasta(2,'Matrícula na hidro','09:07');aviso('Fechou: Matrícula')}}
+    {h:'Bom dia! Quero sim, pode reservar terça 8h',hr:'09:06',f:function(){if(!card)nasce();card.querySelector('p').textContent='Quer terça às 8h';card.querySelector('time').textContent='09:06';aviso('Ela respondeu e escolheu o horário')}},
+    {o:1,rc:1,h:'Reservado! Te espero terça às 8h 💙',hr:'09:07',w:2400,f:function(){arrasta(2,'Matrícula na hidro','09:07');aviso('Fechou: Matrícula')}},
+    {s:'Outra conversa · mãe do Theo',w:1200,f:function(){topo(4);quem('Carla (mãe do Theo)','CT','#F59E0B')}},
+    {h:'O Theo tem 5 anos e nunca fez natação. Como funciona?',hr:'19:40'},
+    {o:1,h:'Aqui a gente segue a Metodologia Gustavo Borges 🏊 O Theo começa na adaptação, com a touca do nível dele, e troca de touca conforme evolui.',hr:'19:40',w:2600},
+    {s:'Com o EVO · mensalidade vencida há 3 dias',w:1200,f:function(){topo(5);quem('Roberta A.','RA','#10B981')}},
+    {o:1,h:'Oi, Roberta! A mensalidade da hidro venceu dia 10. Quer que eu mande o link para pagar? 😊',hr:'10:02',w:2600}
   ],function(p){if(p.f)p.f()},win);
-  var ini={0:1,1:0,2:2,3:4};
+  var ini={0:1,1:0,2:2,3:4,4:7,5:10};
   tops.forEach(function(l){l.setAttribute('role','button');l.tabIndex=0;function vai(){ch2.ir(ini[+l.dataset.t])}
     l.addEventListener('click',vai);l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();vai()}})});
 })();
