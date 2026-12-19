@@ -67,8 +67,8 @@
   var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var log=box.querySelector('.log'),bts=[].slice.call(box.querySelectorAll('[data-q]')),tm=[];
   var C=[
-    {q:'Oi! Vocês têm turma pra criança de 4 anos?',a:'Oi! Tem sim 😊 Aos 4 anos ela entra pela adaptação, em turma pequena, e vai trocando de touca conforme evolui. Ela já teve contato com piscina?',t:'Etiqueta: interessado · infantil'},
-    {q:'Quanto fica 2x por semana?',a:'No plano mensal, 2x na semana fica R$ 260. No trimestral sai R$ 235 por mês. Quer que eu veja os horários com vaga pra ela?',t:'Etiqueta: perguntou preço'},
+    {q:'Oi! Vocês têm turma pra minha filha de 4 anos?',a:'Oi! Tem sim 😊 Aos 4 anos ela entra pela adaptação, em turma pequena, e vai trocando de touca conforme evolui. Ela já teve contato com piscina?',t:'Etiqueta: interessado · infantil'},
+    {q:'Quanto fica 2x por semana?',a:'No plano mensal, 2x na semana fica R$ 250. No trimestral sai R$ 225 por mês. Quer que eu veja os horários com vaga pra ela?',t:'Etiqueta: perguntou preço'},
     {q:'E se ela faltar, tem reposição?',a:'Tem! Avisando até 2h antes, você remarca em outro horário da mesma semana, direto aqui pelo WhatsApp.',t:'Dúvida respondida · sem chamar a recepção'},
     {q:'Precisa de atestado?',a:'Precisa do atestado dermatológico, válido por 6 meses. Pode mandar a foto aqui que eu já deixo no cadastro 👍',t:'Etiqueta: documentos'},
     {q:'Vocês têm hidro pra adulto? É pra minha mãe',a:'Temos! Hidroginástica terça e quinta às 8h e às 18h. Quer marcar uma aula experimental pra ela essa semana?',t:'Experimental oferecida · movido no Kanban'}
@@ -143,7 +143,7 @@ function wfChat(root,passos,aoPasso,alvo){
   var lis=[].slice.call(document.querySelectorAll('.palco .pf li'));
   function acende(k){lis.forEach(function(l){l.classList.toggle('on',+l.dataset.k===k)})}
   var ch1=wfChat(ph,[
-    {h:'Oi! Vocês têm natação pra criança de 5 anos?',hr:'22:47',k:0},
+    {h:'Oi! Vocês têm natação pra minha filha de 5 anos?',hr:'22:47',k:0},
     {o:1,h:'Oi! Temos sim 😊 Ela já teve contato com piscina ou vai começar agora?',hr:'22:47',k:0},
     {h:'Nunca nadou, mas adora água',hr:'22:48',k:1},
     {o:1,h:'Aqui a gente segue a Metodologia Gustavo Borges 🏊 Aos 5 anos sem experiência ela começa na adaptação, com touca de nível, e vai trocando conforme evolui.',hr:'22:48',k:1,w:2600},
@@ -306,3 +306,8 @@ function wfChat(root,passos,aoPasso,alvo){
       if(cap&&b.dataset.cap){var d=cap.querySelector('i,span');cap.lastChild.nodeValue=b.dataset.cap}}
     f.addEventListener('click',troca);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();troca()}})});
 })();
+
+// Leva a origem do anúncio (utm, fbclid, gclid) para os links do Raio-X
+(function(){var q=location.search;if(!/[?&](utm_|fbclid|gclid)/.test(q))return;
+  [].slice.call(document.querySelectorAll('a[href^="/raio-x/"]')).forEach(function(a){var h=a.getAttribute('href'),i=h.indexOf('#'),base=i<0?h:h.slice(0,i),hs=i<0?'':h.slice(i);
+    a.setAttribute('href',base+(base.indexOf('?')<0?q:'&'+q.slice(1))+hs)})})();
