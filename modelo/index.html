@@ -29,7 +29,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--text);color:var(--ink);background:var(--deep);font-size:17px;line-height:1.55;overflow-x:hidden}
-img,video{max-width:100%;display:block}
+img,video{max-width:100%;display:block}img{height:auto}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.04;text-wrap:balance;letter-spacing:-.005em}
@@ -273,7 +273,7 @@ footer .wa{color:var(--teal)!important}
 .ph .bar small{display:block;color:#667781;font-size:11.5px}
 .ph .log{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:12px;overflow:hidden}
 .ph .in-bar{background:#F7F8F9;padding:9px 12px 16px;display:flex;gap:8px;align-items:center}
-.ph .in-bar span{flex:1;height:34px;border-radius:999px;background:#fff;color:#8696A0;font-size:13px;display:flex;align-items:center;padding:0 14px}
+.ph .in-bar span{flex:1;height:34px;border-radius:999px;background:#fff;color:#6B7280;font-size:13px;display:flex;align-items:center;padding:0 14px}
 .ph .in-bar em{width:34px;height:34px;border-radius:50%;background:#00A884}
 .m{max-width:82%;padding:7px 10px 6px;border-radius:10px;font-size:13.5px;line-height:1.4;color:#111B21;box-shadow:0 1px .5px rgba(0,0,0,.13);animation:mIn .28s cubic-bezier(.2,.7,.2,1) both;flex:none}
 .m.i{align-self:flex-start;background:#fff;border-top-left-radius:3px}
@@ -287,7 +287,7 @@ footer .wa{color:var(--teal)!important}
 .m .ok{display:flex;gap:6px;align-items:center;background:#008069;color:#fff;border-radius:8px;padding:6px 9px;font-weight:600;font-size:12.5px;margin-bottom:6px}
 .m .ok+p{margin:0;font-size:12.5px;color:#3B4A54}
 .dig{align-self:flex-end;background:#D9FDD3;border-radius:10px;padding:10px 12px;display:flex;gap:4px;flex:none}
-.dig span{width:6px;height:6px;border-radius:50%;background:#8696A0;animation:qaDot 1s infinite}
+.dig span{width:6px;height:6px;border-radius:50%;background:#6B7280;animation:qaDot 1s infinite}
 .dig span:nth-child(2){animation-delay:.15s}.dig span:nth-child(3){animation-delay:.3s}
 .sys2{align-self:center;font-size:11px;color:#54656F;background:#FFF;border-radius:7px;padding:4px 9px;box-shadow:0 1px .5px rgba(0,0,0,.1);flex:none;animation:mIn .28s both}
 @keyframes mIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
@@ -305,7 +305,7 @@ footer .wa{color:var(--teal)!important}
 .win .tb .seg{display:flex;background:#F1F3F6;border-radius:9px;padding:3px}
 .win .tb .seg b,.win .tb .seg u{padding:4px 10px;border-radius:7px;text-decoration:none;font-weight:500;color:#6B7280}
 .win .tb .seg b{background:#fff;color:#1d1d1f;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.win .tb .q{flex:1;max-width:240px;background:#F1F3F6;border-radius:9px;padding:6px 12px;color:#9CA3AF}
+.win .tb .q{flex:1;max-width:240px;background:#F1F3F6;border-radius:9px;padding:6px 12px;color:#6B7280}
 .win .tb .nv{margin-left:auto;background:#1FD69A;color:#06281C;font-weight:600;border-radius:9px;padding:6px 12px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;min-height:430px}
 .col{background:rgba(255,255,255,.45);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
@@ -317,8 +317,8 @@ footer .wa{color:var(--teal)!important}
 .cd .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:11px;color:#fff}
 .cd strong{font-size:12.5px;display:block}
 .cd p{margin:1px 0 0;color:#4B5563;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cd time{font-size:10.5px;color:#9CA3AF}
-.cd .c2{display:flex;justify-content:space-between;align-items:center;padding:0 9px 8px 45px;font-size:10.5px;color:#9CA3AF}
+.cd time{font-size:10.5px;color:#6B7280}
+.cd .c2{display:flex;justify-content:space-between;align-items:center;padding:0 9px 8px 45px;font-size:10.5px;color:#6B7280}
 .cd .tg{white-space:nowrap;font-size:10.5px;font-weight:600;border-radius:999px;padding:1px 7px;background:#FDECEC;color:#E5484D}
 .cd .tg.h{background:#E6F6FF;color:#0B7FCC}
 .cd .ab{border-top:1px solid #F0F2F5;text-align:center;font-size:11px;color:#4B5563;padding:6px;background:#FAFBFC}
@@ -439,7 +439,7 @@ footer .wa{color:var(--teal)!important}
 .cv-imgs .tl{position:absolute;inset:0;padding:22px 26px;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;pointer-events:none;display:flex;flex-direction:column;gap:14px}
 .cv-imgs .tl.on{opacity:1;transform:none;pointer-events:auto}
 .tl-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.tl-h small{font-size:12.5px;color:#64748B}
+.tl-h small{font-size:12.5px;color:#475569}
 .tl-h .t4{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em;margin:2px 0 0;color:#0F172A}
 .tl .pill{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:#DCFCE7;color:#166534;white-space:nowrap}
 .tl .pill.r{background:#FEE2E2;color:#B91C1C}
@@ -447,28 +447,28 @@ footer .wa{color:var(--teal)!important}
 .tl-s{font-size:13.5px;color:#475569;margin:0}.tl-s b{color:#B91C1C}
 .tk,.ls,.at{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .tk li{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border:1px solid #E2E8F0;border-radius:12px;font-size:15px}
-.tk li span{font-weight:600}.tk li em{font-style:normal;font-size:13px;color:#64748B}
+.tk li span{font-weight:600}.tk li em{font-style:normal;font-size:13px;color:#475569}
 .tg{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;text-align:center}
 .tg.r{background:#FEE2E2;color:#B91C1C}.tg.a{background:#FEF3C7;color:#92400E}.tg.b{background:#DBEAFE;color:#1D4ED8}.tg.v{background:#EDE9FE;color:#6D28D9}
 .tl .cta{margin-top:auto;align-self:flex-start;background:#10B981;color:#fff;font-weight:700;font-size:15px;padding:11px 20px;border-radius:12px}
 .ls li{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid #E2E8F0;border-radius:12px;font-size:15px;font-weight:600}
-.ls li em{display:block;font-style:normal;font-weight:400;font-size:12.5px;color:#64748B}
-.ls li.ok{background:#F8FAFC;color:#64748B}.ls li.nx{border-color:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.15)}
-.ls .st{font-size:13px;color:#059669;font-weight:600}
+.ls li em{display:block;font-style:normal;font-weight:400;font-size:12.5px;color:#475569}
+.ls li.ok{background:#F8FAFC;color:#475569}.ls li.nx{border-color:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.15)}
+.ls .st{font-size:13px;color:#047857;font-weight:600}
 .ls .wa{background:#25D366;color:#fff;font-size:13.5px;padding:7px 14px;border-radius:9px}
 .eq{width:100%;border-collapse:collapse;font-size:15px}
-.eq th{text-align:left;font-size:12px;color:#64748B;font-weight:600;padding:0 10px 8px;border-bottom:1px solid #E2E8F0}
+.eq th{text-align:left;font-size:12px;color:#475569;font-weight:600;padding:0 10px 8px;border-bottom:1px solid #E2E8F0}
 .eq td{padding:11px 10px;border-bottom:1px solid #F1F5F9;font-weight:500}
 .eq td:first-child{font-weight:700}
 .eq tr.ru td{background:#FEF2F2}.eq tr.ru td:last-child{color:#B91C1C;font-size:13.5px}
-.eq .n{display:inline-block;width:26px;font-variant-numeric:tabular-nums}.eq .n.g{color:#059669}.eq .n.r{color:#DC2626}
+.eq .n{display:inline-block;width:26px;font-variant-numeric:tabular-nums}.eq .n.g{color:#047857}.eq .n.r{color:#DC2626}
 .eq .mb{display:inline-block;vertical-align:middle;width:90px;height:7px;border-radius:4px;background:#E2E8F0;margin-left:8px;overflow:hidden}.eq .mb u{display:block;height:100%;background:#10B981}
 .eq tr.ru .mb u{background:#EF4444}
 .at li{padding:11px 14px 11px 16px;border-radius:12px;background:#FFF7ED;border-left:4px solid #F97316}
 .at li b{display:block;font-size:15.5px;color:#0F172A}.at li span{font-size:13.5px;color:#475569}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .kp div{border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px}
-.kp small{font-size:12.5px;color:#64748B;display:block}.kp b{font-size:26px;font-weight:800;color:#059669;display:block;letter-spacing:-.01em}.kp em{font-style:normal;font-size:12.5px;color:#64748B}
+.kp small{font-size:12.5px;color:#475569;display:block}.kp b{font-size:26px;font-weight:800;color:#047857;display:block;letter-spacing:-.01em}.kp em{font-style:normal;font-size:12.5px;color:#475569}
 @media(max-width:900px){.cv-imgs{height:auto;min-height:0}.cv-imgs .tl{position:relative;inset:auto;display:none;padding:16px}.cv-imgs .tl.on{display:flex}.tk li{grid-template-columns:96px 1fr}.tk li em{grid-column:2}.eq .mb{display:none}.eq{font-size:14px}.kp b{font-size:21px}.tl-h .t4{display:block;font-size:18px}}
 
 /* v11: janela da Central do mesmo tamanho da lista */
@@ -515,8 +515,8 @@ footer .wa{color:var(--teal)!important}
 .scan li{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:10px 14px;border:1px solid #E2E8F0;border-radius:12px;opacity:.25;filter:blur(3px);transition:opacity .5s,filter .5s,border-color .5s,background .5s}
 .scan li.on{opacity:1;filter:none;border-color:#FECACA;background:#FEF2F2}
 .scan li small{font-size:13px;color:#475569}.scan li b{grid-row:span 2;align-self:center;font-size:20px;color:#DC2626;font-variant-numeric:tabular-nums}
-.scan li em{font-style:normal;font-size:12.5px;color:#64748B}
-.sc-f{font-size:12px;color:#64748B;margin:12px 0 0}
+.scan li em{font-style:normal;font-size:12.5px;color:#475569}
+.sc-f{font-size:12px;color:#475569;margin:12px 0 0}
 .scan:after{content:"";position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(180deg,transparent,rgba(16,185,129,.18),transparent);pointer-events:none}
 .scan.run:after{animation:scanY 1.6s linear infinite}
 @keyframes scanY{to{top:100%}}
@@ -550,7 +550,7 @@ footer .wa{color:var(--teal)!important}
 .md-seq i.ok{background:#BEF575;color:#1B2636}.md-seq i.hj{border:2px solid #BEF575}
 .md-seq em{display:none}
 .md-ls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.md-ls span{border:1px solid #E2E8F0;border-radius:10px;padding:10px 13px;font-size:12px;color:#64748B}.md-ls b{display:block;font-size:13.5px;color:#047857}
+.md-ls span{border:1px solid #E2E8F0;border-radius:10px;padding:10px 13px;font-size:12px;color:#475569}.md-ls b{display:block;font-size:13.5px;color:#047857}
 .tl.md.on .md-ring .fg{animation:mdRing 1.4s .2s cubic-bezier(.2,.7,.2,1) forwards}
 .tl.md.on .md-bar i{animation:mdBar 1.4s .2s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes mdRing{to{stroke-dashoffset:208}}
@@ -788,7 +788,7 @@ footer a{color:var(--muted);margin-left:18px;display:inline-block;padding:12px 0
   .tops li.on{border-color:var(--teal);background:rgba(21,234,158,.08)}.tops li.on .ct{color:var(--teal)}
   .crm-s .grid2{gap:12px!important}
 }
-.sc-m{margin-top:12px;font-size:13px;color:#4b5563;line-height:1.4}.sc-m span{font-size:12px;color:#6b7280}.sc-m b{color:#dc2626;font-size:15px}
+.sc-m{margin-top:12px;font-size:13px;color:#4b5563;line-height:1.4}.sc-m span{font-size:12px;color:#475569}.sc-m b{color:#dc2626;font-size:15px}
 /* ritmo de leitura: seções claras alternando com as escuras (feedback de gestor: "tudo parece uma coisa só") */
 .claro{--ink:#0B1726;--muted:#3E4C5C;--dim:#5B6878;--line:rgba(11,23,38,.12);--surface:#FFFFFF;--surface-2:#EEF3F7;background:#F3F6F9!important;color:var(--ink)}
 .claro h2,.claro h3{color:#0B1726}.claro h2 em,.claro h1 em{color:#067A52}.claro .eyebrow{color:#067A52}
@@ -805,6 +805,89 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
 .claro .ver-nota,.claro .nota{color:#5B6878}
 :root{--muted:#BAC7D4}
 .claro .faq-g summary:after{color:#067A52}
+/* ===== ajustes do Felipe (19/12) ===== */
+.l-curta{display:none}
+.mn{display:none}
+.scan li.mais{display:none}
+.dor-dica{display:none}
+/* B1 desktop: título menor, demonstração aparece na 1ª tela */
+.hero2 h1{font-size:clamp(34px,4.1vw,58px);max-width:1000px}
+.hero2 .wrap.palco{margin-top:40px}
+/* B2 passos do Raio-X com a altura do próprio conteúdo */
+.rx-box .steps{align-items:start}
+/* B3 abas inativas do Coordenador baixas */
+@media(min-width:901px){.dentro .cv-l li,.dentro .cv-l li.on{flex:0 0 auto}.dentro .cv-l{justify-content:flex-start}.dentro .cv-l li.on button{padding-top:20px;padding-bottom:20px}}
+/* C1 links em seção clara */
+.claro a:not(.btn){color:#067A52;text-decoration:underline}
+/* C2 aviso da demonstração */
+.hero2 .demo-nota{color:#BAC7D4}
+/* C3 legendas cinza nas seções claras */
+.claro{--dim:#475569}.claro .ver-nota,.claro .nota,.claro .conta .aviso,.claro .conta+p,.claro small{color:#475569}
+.scan .sc-f{color:#475569}
+/* C4 mockups */
+.cd .tg{color:#B4232A}.cd .tg.h{color:#075E99}
+.ph .bar i,.cd .av{color:#06231A}
+.ph .bar i[style*="#3B82F6"],.ph .bar i[style*="#EC4899"],.cd .av[style*="#8B5CF6"],.cd .av[style*="#475569"]{color:#fff}
+/* C5 verde vivo só no botão de ação e no destaque dos títulos */
+section .eyebrow{background:none;border-color:rgba(21,234,158,.38);color:#9BE3C6}
+.claro .eyebrow{background:none;border-color:rgba(6,122,82,.45);color:#067A52}
+.pf li.on{border-color:rgba(21,234,158,.4);background:rgba(21,234,158,.05)}.pf li.on b{color:var(--ink)}
+.tops li.on,.tops.sw li.on{border-color:rgba(21,234,158,.4)!important;background:rgba(21,234,158,.05)!important}
+.tops li.on .ct{color:var(--ink)!important}
+.cv-l li.on button{border-color:rgba(21,234,158,.4)}.cv-l li.on b{color:var(--ink)}
+.ver-tg button[aria-pressed=true]{background:transparent;color:#067A52;border:2px solid #067A52}
+.ver-tg button[data-m="0"][aria-pressed=true]{background:transparent;color:#B4232A;border:2px solid #E5484D}
+.ver-tg button[data-m="0"]:not([aria-pressed=true]),.ver-tg button[data-m="1"]:not([aria-pressed=true]){background:#fff;color:#3E4C5C}
+.vc-a{background:#0B1726;color:#E4ECF4;border:1px solid rgba(21,234,158,.5)}.vc-a small{color:#9BE3C6;opacity:1}
+.res .grid.fim .c{border-color:rgba(21,234,158,.25);background:rgba(21,234,158,.02)}
+.steps li.destaque{border-color:rgba(21,234,158,.4)}
+/* A8 letras miúdas dos mockups: mínimo 11px */
+.ilustra,.phone .tag,.task .ilustra,.m small,.cd time,.cd .c2,.cd .tg,.c1 .r i,.c1 .r span,.c2 .vz,.crm-s .cd .av,.md-bar span{font-size:11px!important}
+.md-ring small{font-size:11px!important;line-height:1.05}
+/* I4 tablet: cartões do 1º telefone em grade, sem cortar */
+@media(min-width:701px) and (max-width:1100px){.pf{grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important;overflow:visible!important;width:min(640px,100%)}.pf li{min-width:0!important;width:auto!important}}
+/* A6 menu (celular e tablet) */
+@media(max-width:900px){
+  .mn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;flex:none}
+  .mn i,.mn i:before,.mn i:after{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .2s,background .2s}
+  .mn i:before,.mn i:after{content:"";position:absolute;left:0}.mn i:before{top:-6px}.mn i:after{top:6px}
+  .nav.abre .mn i{background:transparent}.nav.abre .mn i:before{transform:translateY(6px) rotate(45deg)}.nav.abre .mn i:after{transform:translateY(-6px) rotate(-45deg)}
+  .nav .wrap{gap:10px;position:relative}
+  .nav.abre ul{display:flex!important;flex-direction:column;gap:0;position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;padding:8px;background:#0F1E30;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.5);font-size:17px}
+  .nav.abre ul a{display:block;padding:14px 16px;color:var(--ink);border-radius:12px}
+  .nav.abre ul a:active{background:rgba(255,255,255,.06)}
+  /* A7 quem construiu: título primeiro, foto depois, cartão do fundador sem sobrepor */
+  .quem .txt{order:-1;margin-top:0}
+  .quem .f{position:static;margin-top:12px;box-shadow:none}
+}
+/* celular */
+@media(max-width:700px){
+  .l-full{display:none}.l-curta{display:inline}
+  .selos{flex-wrap:nowrap;margin-bottom:14px;gap:6px}.selos .s3{display:none}.selos span{font-size:12px;padding:5px 10px;white-space:nowrap}
+  .hero2 h1{font-size:31px;line-height:1.06}
+  .hero2 .lead{margin-top:14px;font-size:17px}
+  .hero2 .ctas{margin-top:18px}
+  .pronta0{margin-top:12px;font-size:13.5px}
+  .hero2 .wrap.palco{margin-top:18px}
+  /* A2 resultados: uma coluna, número à esquerda */
+  .res .grid{grid-template-columns:1fr!important;gap:10px}
+  .res .c{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;padding:16px 18px}
+  .res .c b{grid-row:span 2;white-space:nowrap;font-size:28px!important}
+  .res .c span,.res .c small{grid-column:2}.res .c small{margin-top:2px}
+  /* A3 problema: cartões de arrastar */
+  .dor-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -22px;padding:4px 22px 14px;scroll-padding:0 22px;scrollbar-width:none}
+  .dor-grid::-webkit-scrollbar{display:none}
+  .dor-grid .card{flex:0 0 86%;scroll-snap-align:start}
+  .dor-dica{display:block;margin-top:2px;font-size:13.5px;font-weight:600;color:#067A52;text-align:center}
+  /* A4 calculadora */
+  .conta .fields label{display:flex;flex-direction:column;justify-content:flex-end}
+  /* A5 prévia do Raio-X: 2 linhas */
+  .scan li:nth-child(n+3):not(.mais){display:none}
+  .scan li.mais{display:block;opacity:1;filter:none;font-size:13px;color:#475569;text-align:center;border-style:dashed}
+}
+/* I3 celular estreito */
+@media(max-width:380px){.hero2 h1{font-size:28px}.selos span{font-size:11.5px;padding:5px 8px}}
+@media(max-height:760px){.tm{padding:10px}.tm-box{padding:20px 20px 16px;max-height:calc(100vh - 20px)}.tm-box h2{margin:2px 0 6px;font-size:22px}.tm-box p{font-size:14.5px;line-height:1.4}.tm-f{gap:4px;margin-top:8px}.tm-f input,.tm-f select{height:42px}.tm-2{gap:8px}.tm-box .btn{margin-top:12px}.tm-fine{margin-top:8px}.tm-ico{width:44px;height:44px;font-size:22px}}
 </style>
 </head>
 <body>
@@ -813,24 +896,26 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="/modelo/"><img src="/assets/img/logo-mark.png" alt=""> WasFit</a>
-    <ul>
+    <a class="brand" href="/modelo/"><img src="/assets/img/logo-mark.png" alt="" width="88" height="65"> WasFit</a>
+    <ul id="menu">
       <li><a href="#como">Como funciona</a></li>
       <li><a href="#ein">No EIN 2026</a></li>
       <li><a href="#quem">Quem somos</a></li>
       <li><a href="#faq">Dúvidas</a></li>
     </ul>
     <a class="in" href="https://app.wasfit.com.br/login">Entrar</a>
+    <button class="mn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i></button>
     <a class="btn btn-p" href="/raio-x/">Fazer o Raio-X grátis</a>
   </div>
 </header>
 
+<main>
 <!-- 1 · HERO: quem é, o que ganha, prova e ação na primeira tela -->
 <section class="hero hero2">
   <div class="wrap hcol">
-    <div class="selos"><span><b>●</b> Parceiro oficial EVO</span><span>Lançada no EIN 2026</span><span>Feita para escola de natação</span></div>
+    <div class="selos"><span><b>●</b> Parceiro oficial EVO</span><span>Lançada no EIN 2026</span><span class="s3">Feita para escola de natação</span></div>
     <h1>O coordenador e a consultora 24 horas que a sua <em>escola de natação</em> não tem</h1>
-    <p class="lead">Uma IA atende o WhatsApp da escola 24 horas e leva o interessado até a matrícula. O Coordenador lê o seu EVO e <b>diz a cada pessoa da equipe o que fazer hoje.</b></p>
+    <p class="lead"><span class="l-full">Uma IA atende o WhatsApp da escola 24 horas e leva o interessado até a matrícula. O Coordenador lê o seu EVO e <b>diz a cada pessoa da equipe o que fazer hoje.</b></span><span class="l-curta">Uma IA atende o WhatsApp 24 horas. O Coordenador lê o seu EVO e <b>diz a cada pessoa o que fazer hoje.</b></span></p>
     <div class="ctas">
       <a class="btn btn-p" href="/raio-x/"><span>Fazer o Raio-X grátis<small>2 min · resultado na hora</small></span></a>
       <a class="btn btn-g js-testar" href="#testar" data-loc="hero">Testar a IA no WhatsApp</a>
@@ -852,8 +937,8 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
   <div class="trust">
     <div class="wrap">
       <div class="t"><img class="evo" src="/assets/img/evo-parceiro.svg" alt="EVO"><span><b>Parceiro oficial EVO</b>lê os dados direto do EVO</span></div>
-      <div class="t"><img src="/assets/img/mgb-credenciado.png" alt="Metodologia Gustavo Borges"><span><b>Metodologia Gustavo Borges</b>treinada em escolas MGB</span></div>
-      <div class="t"><img src="/assets/img/ein-simbolo.png" alt="EIN"><span><b>Lançada no EIN 2026</b>Encontro Internacional de Natação</span></div>
+      <div class="t"><img src="/assets/img/mgb-credenciado.png" alt="Metodologia Gustavo Borges" width="160" height="160"><span><b>Metodologia Gustavo Borges</b>treinada em escolas MGB</span></div>
+      <div class="t"><img src="/assets/img/ein-simbolo.png" alt="EIN" width="72" height="72"><span><b>Lançada no EIN 2026</b>Encontro Internacional de Natação</span></div>
       <div class="t"><span class="num">11</span><span><b>anos com escola própria</b>natação e fitness no ES</span></div>
     </div>
   </div>
@@ -869,13 +954,14 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
       <div class="card"><div class="cena c2" aria-hidden="true"><div class="hd">Mariana · WhatsApp <em>terça 21:40</em></div><div class="bd"><svg class="gh" viewBox="0 0 40 46"><path d="M20 2C10 2 4 9 4 19v25l6-5 5 5 5-5 5 5 5-5 6 5V19C36 9 30 2 20 2z" fill="#E4ECF4"/><circle cx="14" cy="19" r="3" fill="#0A1622"/><circle cx="26" cy="19" r="3" fill="#0A1622"/></svg><div class="bl">Quanto custa 2x por semana?</div><div class="bl o">Oi! R$ 250 no mensal 😊</div><div class="vz">visto · sem resposta</div><div class="bs">🔎 <u>Buscar no EVO: Mariana</u><s>0 resultados</s></div></div><div class="ft">Não está no EVO · ninguém vai chamar</div></div><span class="when">Todo dia</span><h3>Perguntou preço e grade, sumiu, e não ficou registrado em lugar nenhum.</h3><p>Quem só conversou no WhatsApp nunca entra no EVO. Ninguém sabe que ele existiu, então ninguém chama de novo.</p></div>
       <div class="card"><div class="cena c3" aria-hidden="true"><div class="hd">Matrículas do mês <em>30/11</em></div><div class="bd"><div class="br"><span>Consultora A</span><div class="tr"><i></i></div><b>0</b></div><div class="br b"><span>Consultora B</span><div class="tr"><i></i><u></u></div><b>0</b></div><div class="lg">mesmo número de experimentais para as duas</div></div><div class="ft">6 matrículas na mesa · ninguém comparou</div></div><span class="when">Fim do mês</span><h3>Uma consultora fecha metade do que a outra. E ninguém percebeu.</h3><p>O número está no sistema, mas ninguém tem tempo de abrir, comparar e cobrar.</p></div>
     </div>
+    <p class="dor-dica" aria-hidden="true">Arraste para o lado · 3 situações →</p>
     <div class="conta">
       <div class="in">
         <p>Cada matrícula que escapa leva junto todos os meses que o aluno ficaria.</p>
         <div class="fields">
           <label>Mensalidade (R$)<input id="tk" type="number" inputmode="numeric" value="250" min="0"></label>
-          <label>Matrículas que escapam por mês<input id="qt" type="number" inputmode="numeric" value="2" min="0"></label>
-          <label>Média de meses que o aluno fica na sua escola<input class="s" id="pm" title="Tempo médio de permanência: dá para ver no EVO" type="number" inputmode="numeric" value="8" min="1"></label>
+          <label>Matrículas perdidas por mês<input id="qt" type="number" inputmode="numeric" value="2" min="0"></label>
+          <label>Meses que o aluno fica<input class="s" id="pm" title="Tempo médio de permanência: dá para ver no EVO" type="number" inputmode="numeric" value="8" min="1"></label>
         </div>
       </div>
       <div class="out"><small>Fica na mesa em um ano</small><strong id="res">R$ 48.000</strong><span id="exp">24 matrículas no ano × 8 meses de R$ 250</span><a class="go" href="/raio-x/">Descobrir onde a minha escola perde matrícula →</a></div>
@@ -908,7 +994,7 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
         <div class="tb"><div class="seg"><b>Tags</b><u>Filas</u></div><div class="q">Buscar negócios...</div><div class="nv">+ Novo Ticket</div></div>
         <div class="cols">
           <div class="col" data-c="0"><div class="ch"><i style="background:#EC4899"></i>Em espera <em>1</em></div>
-            <div class="cd"><div class="c1"><span class="av" style="background:#64748B">JT</span><div><strong>Juliana T.</strong><p>Sem resposta depois do preço</p></div><time>Ontem</time></div><div class="c2"><span>#48071</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
+            <div class="cd"><div class="c1"><span class="av" style="background:#475569">JT</span><div><strong>Juliana T.</strong><p>Sem resposta depois do preço</p></div><time>Ontem</time></div><div class="c2"><span>#48071</span><span class="tg">Infantil</span></div><div class="ab">Abrir chat</div></div>
           </div>
           <div class="col" data-c="1"><div class="ch"><i style="background:#3B82F6"></i>Retomado <em>1</em></div>
             <div class="cd"><div class="c1"><span class="av" style="background:#06B6D4">MF</span><div><strong>Marcos F.</strong><p>Bom dia, Marcos! Conseguiu…</p></div><time>08:52</time></div><div class="c2"><span>#48090</span><span class="tg h">Adulto</span></div><div class="ab">Abrir chat</div></div>
@@ -1061,15 +1147,15 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
         <h2>Lançada no EIN 2026, <em>o Encontro Internacional de Natação.</em></h2>
         <p class="lead">Donos, coordenadores e professores pararam no estande para conversar com a IA no próprio celular e ver o Kanban funcionando.</p>
       </div>
-      <img src="/assets/img/ein-lockup.png" alt="EIN · Encontro Internacional de Natação">
+      <img src="/assets/img/ein-lockup.png" alt="EIN · Encontro Internacional de Natação" width="200" height="80">
     </div>
     <div class="gal">
-      <figure class="g1"><picture data-cap="Gustavo Borges no estande da WasFit"><source srcset="/assets/img/ein-gustavo-borges.webp" type="image/webp"><img src="/assets/img/ein-gustavo-borges.jpg" alt="Gustavo Borges com a equipe da WasFit no estande" loading="lazy"></picture><figcaption>Gustavo Borges no estande da WasFit</figcaption></figure>
+      <figure class="g1"><picture data-cap="Gustavo Borges no estande da WasFit"><source srcset="/assets/img/ein-gustavo-borges-o.webp" type="image/webp"><img src="/assets/img/ein-gustavo-borges.jpg" alt="Gustavo Borges com a equipe da WasFit no estande" loading="lazy" width="1600" height="1067"></picture><figcaption>Gustavo Borges no estande da WasFit</figcaption></figure>
       <figure class="g2"><video data-src="/assets/ein-resumo-v2.mp4" poster="/assets/img/ein-resumo-poster.webp" muted loop playsinline preload="none" width="720" height="900" aria-label="Resumo de 14 segundos do estande da WasFit no EIN 2026"></video><figcaption><span class="dot"></span> o estande no EIN 2026</figcaption></figure>
       <div class="strip">
-        <figure role="button" tabindex="0" aria-label="Ver esta foto grande"><picture data-cap="Um dos clientes fundadores da WasFit"><source srcset="/assets/img/ein-equipe-painel-v2.webp" type="image/webp"><img src="/assets/img/ein-equipe-painel-v2.jpg" alt="Kaique e Felipe com um dos clientes fundadores da WasFit, em frente ao painel" loading="lazy" style="object-position:50% 20%"></picture></figure>
-        <figure role="button" tabindex="0" aria-label="Ver esta foto grande"><picture data-cap="Demonstração para visitantes"><source srcset="/assets/img/ein-foto-1.webp" type="image/webp"><img src="/assets/img/ein-foto-1.jpg" alt="Demonstração para visitantes" loading="lazy"></picture></figure>
-        <figure role="button" tabindex="0" aria-label="Ver esta foto grande"><picture data-cap="Demonstração da IA no celular"><source srcset="/assets/img/ein-foto-3.webp" type="image/webp"><img src="/assets/img/ein-foto-3.jpg" alt="Demonstração para uma visitante" loading="lazy"></picture></figure>
+        <figure role="button" tabindex="0" aria-label="Ver esta foto grande"><picture data-cap="Um dos clientes fundadores da WasFit"><source srcset="/assets/img/ein-equipe-painel-v2-o.webp" type="image/webp"><img src="/assets/img/ein-equipe-painel-v2.jpg" alt="Kaique e Felipe com um dos clientes fundadores da WasFit, em frente ao painel" loading="lazy" style="object-position:50% 20%" width="960" height="1280"></picture></figure>
+        <figure role="button" tabindex="0" aria-label="Ver esta foto grande"><picture data-cap="Demonstração para visitantes"><source srcset="/assets/img/ein-foto-1-o.webp" type="image/webp"><img src="/assets/img/ein-foto-1.jpg" alt="Demonstração para visitantes" loading="lazy" width="1000" height="667"></picture></figure>
+        <figure role="button" tabindex="0" aria-label="Ver esta foto grande"><picture data-cap="Demonstração da IA no celular"><source srcset="/assets/img/ein-foto-3-o.webp" type="image/webp"><img src="/assets/img/ein-foto-3.jpg" alt="Demonstração para uma visitante" loading="lazy" width="1000" height="667"></picture></figure>
       </div>
     </div>
   </div>
@@ -1079,8 +1165,8 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
 <section class="quem" id="quem">
   <div class="wrap">
     <div class="pic">
-      <picture><source srcset="/assets/img/unidade-positiva.webp" type="image/webp"><img class="u" src="/assets/img/unidade-positiva.jpg" alt="Piscina de uma das unidades da Positiva Acqua" loading="lazy"></picture>
-      <div class="f"><picture><source srcset="/assets/img/felipe.webp" type="image/webp"><img src="/assets/img/felipe.jpg" alt="Felipe Oliveira" loading="lazy"></picture><div><b>Felipe Oliveira</b><span>fundador · 11 anos com escola própria</span></div></div>
+      <picture><source srcset="/assets/img/unidade-positiva-o.webp" type="image/webp"><img class="u" src="/assets/img/unidade-positiva.jpg" alt="Piscina de uma das unidades da Positiva Acqua" loading="lazy" width="1400" height="933"></picture>
+      <div class="f"><picture><source srcset="/assets/img/felipe.webp" type="image/webp"><img src="/assets/img/felipe.jpg" alt="Felipe Oliveira" loading="lazy" width="360" height="540"></picture><div><b>Felipe Oliveira</b><span>fundador · 11 anos com escola própria</span></div></div>
     </div>
     <div class="txt">
       <span class="eyebrow">Quem construiu</span>
@@ -1092,7 +1178,7 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
         <div><b data-n="2">2</b><span>anos testando a IA em casa</span></div>
       </div>
       <div class="seals">
-        <div class="seal"><img src="/assets/img/mgb-credenciado.png" alt="">Credenciadas Gustavo Borges</div>
+        <div class="seal"><img src="/assets/img/mgb-credenciado.png" alt="" width="160" height="160">Credenciadas Gustavo Borges</div>
         <div class="seal"><img class="evo" src="/assets/img/evo-parceiro.svg" alt="">Parceiro oficial EVO</div>
       </div>
     </div>
@@ -1119,7 +1205,7 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
       <details><summary>Minha escola não usa EVO. Funciona?</summary><p>A IA de conversas funciona. O Coordenador precisa do EVO, porque é de lá que ele tira alunos, frequência, cobranças e vendas.</p></details>
       <details><summary>Minha escola não usa a Metodologia Gustavo Borges. Serve?</summary><p>Serve. A IA nasceu em escolas MGB e já chega sabendo touca, nível, experimental e reposição. Se a sua escola usa outra metodologia, o vocabulário dela entra no ajuste da primeira semana.</p></details>
       <details><summary>Serve para centro aquático e hidroginástica?</summary><p>Sim. Atendimento, experimental, cobrança e rematrícula funcionam do mesmo jeito. Na primeira semana ela aprende o vocabulário da sua operação.</p></details>
-      <details><summary>Os dados da escola ficam seguros?</summary><p>Os dados são da sua escola. Não vendemos dados: só usamos os fornecedores necessários para o serviço funcionar, listados na <a href="/privacidade/" style="color:var(--teal)">Política de Privacidade</a>. O acesso fica restrito a quem opera a sua conta e, se um dia você sair, leva a base e o histórico.</p></details>
+      <details><summary>Os dados da escola ficam seguros?</summary><p>Os dados são da sua escola. Não vendemos dados: só usamos os fornecedores necessários para o serviço funcionar, listados na <a href="/privacidade/">Política de Privacidade</a>. O acesso fica restrito a quem opera a sua conta e, se um dia você sair, leva a base e o histórico.</p></details>
     </div>
   </div>
 </section>
@@ -1142,6 +1228,7 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
           <li><small>Quem pediu preço e sumiu</small><b>Não</b><em>ninguém volta nela, e é a matrícula mais barata</em></li>
           <li><small>Experimental sem matrícula</small><b>Não</b><em>sem contato em 2 dias, esfria em uma semana</em></li>
           <li><small>Planos vencendo em 30 dias</small><b>Não</b><em>vira cancelamento silencioso</em></li>
+          <li class="mais">+ 2 furos no resultado completo</li>
         </ul>
         <p class="sc-m"><b>~R$ 144.000 por ano</b> em mensalidades que deixam de entrar<br><span>4 furos × 1 aluno por mês × R$ 250 × 12 meses de contrato</span></p>
         <p class="sc-f">Exemplo fictício de resultado. A nota conta 9 perguntas: a do EVO não entra.</p>
@@ -1154,6 +1241,8 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap"><span>© 2026 WasFit LTDA · CNPJ 40.986.156/0001-08 · Serra/ES · sac@wasfit.com.br</span><span><a class="wa" href="https://wa.me/5527998932954?text=Oi!%20Vim%20pelo%20site%20da%20WasFit%20e%20quero%20entender%20como%20funciona." rel="noopener">WhatsApp (27) 99893-2954</a><a href="https://instagram.com/wasfit.ia" rel="noopener">Instagram</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="https://app.wasfit.com.br/login">Entrar no WasFit</a><a href="/gestao/">Central de Tarefas</a></span></div>
@@ -1187,6 +1276,6 @@ section .eyebrow{padding:7px 14px;border:1px solid currentColor;border-radius:99
   </div>
 </div>
 
-<script src="/modelo/modelo.js?v=43" defer></script>
+<script src="/modelo/modelo.js?v=45" defer></script>
 </body>
 </html>

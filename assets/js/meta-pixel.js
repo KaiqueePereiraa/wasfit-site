@@ -38,6 +38,7 @@
     raiox_agendar:      function(d){return['t','Contact',{content_name:'Agenda apos raio-x (pagina)',score:d.score}]},
     clique_reuniao:     function(d){return /^agendar_/.test(d.local||'')?['t','Contact',{content_name:'WhatsApp apos agendar',local:d.local}]:null}, /* abrir a janela ja conta em abriu_agendar */
     /* intencao (abriu a janela, ainda nao preencheu) */
+    clique_raiox:       function(d){return['c','CliqueRaioX',{local:d.local||''}]},
     abriu_agendar:      function(d){return['c','AbriuAgendar',{local:d.local||''}]},
     abriu_testar:       function(d){return['c','AbriuTestarIA',{local:d.local||''}]},
     qr_testar:          function(d){return['c','QRTestarIA',{}]},

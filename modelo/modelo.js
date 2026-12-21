@@ -19,7 +19,7 @@
   function liga(v){if(!v.src){v.src=v.getAttribute('data-src')}if(reduz){v.controls=true;return}var p=v.play();if(p&&p.catch)p.catch(function(){})}
   if(!('IntersectionObserver' in window)){vs.forEach(liga);return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)liga(e.target);else if(e.target.src)e.target.pause()})},{rootMargin:'200px 0px'});
-  vs.forEach(function(v){io.observe(v)});
+  vs.forEach(function(v){io.observe(v);v.addEventListener('playing',function(){v.controls=true},{once:true})});
 })();
 // celular: a barra fixa aparece depois que o topo sai da tela e some no bloco final do Raio-X e no rodapé
 (function(){
@@ -39,7 +39,8 @@
   var $=function(i){return document.getElementById(i)};
   var form=$('tmFormEl'),fForm=$('tmForm'),fOk=$('tmOk'),fErr=$('tmErr'),nome=$('tmNome'),fone=$('tmFone'),insta=$('tmInsta'),cargo=$('tmCargo'),alunos=$('tmAlunos'),hp=$('tmSite'),send=$('tmSend'),ultimo=null,origem='';
   var q=new URLSearchParams(location.search),utm={};
-  ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))utm[k]=q.get(k)});
+  var qs=q;try{if(!/[?&]utm_/.test(location.search)&&sessionStorage.getItem('wf_orig'))qs=new URLSearchParams(sessionStorage.getItem('wf_orig'))}catch(e){}
+  ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(qs.get(k))utm[k]=qs.get(k)});
   function abrir(o){ultimo=document.activeElement;origem=o||'';fForm.hidden=false;fOk.hidden=true;fErr.hidden=true;form.reset();send.disabled=false;send.querySelector('span').textContent='Quero ver a IA me chamando';tm.hidden=false;document.body.classList.add('tm-open');setTimeout(function(){nome.focus()},60);window.dataLayer.push({event:'abriu_testar',local:origem})}
   function fechar(){tm.hidden=true;document.body.classList.remove('tm-open');if(ultimo&&ultimo.focus)ultimo.focus()}
   document.querySelectorAll('.js-testar').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();abrir(a.getAttribute('data-loc'))})});
@@ -310,7 +311,7 @@ function wfChat(root,passos,aoPasso,alvo){
 })();
 
 // Leva a origem do anúncio (utm, fbclid, gclid) para os links do Raio-X
-(function(){var q=location.search;if(!/[?&](utm_|fbclid|gclid)/.test(q))return;
+(function(){var q=location.search;try{if(/[?&](utm_|fbclid|gclid)/.test(q))sessionStorage.setItem('wf_orig',q);else q=sessionStorage.getItem('wf_orig')||''}catch(e){}if(!/[?&](utm_|fbclid|gclid)/.test(q))return;
   [].slice.call(document.querySelectorAll('a[href^="/raio-x/"]')).forEach(function(a){var h=a.getAttribute('href'),i=h.indexOf('#'),base=i<0?h:h.slice(0,i),hs=i<0?'':h.slice(i);
     a.setAttribute('href',base+(base.indexOf('?')<0?q:'&'+q.slice(1))+hs)})})();
 
@@ -339,3 +340,36 @@ function wfChat(root,passos,aoPasso,alvo){
     conta(at());
   }
 })();
+
+// menu do celular e tablet
+(function(){var nv=document.querySelector('.nav'),b=nv&&nv.querySelector('.mn');if(!b)return;
+  function fecha(){nv.classList.remove('abre');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menu')}
+  b.addEventListener('click',function(){var a=!nv.classList.contains('abre');nv.classList.toggle('abre',a);b.setAttribute('aria-expanded',String(a));b.setAttribute('aria-label',a?'Fechar menu':'Abrir menu')});
+  nv.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',fecha)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
+  document.addEventListener('click',function(e){if(!nv.contains(e.target))fecha()});
+})();
+
+// leitor de tela: abas dizem qual está ativa
+(function(){
+  function liga(ul,alvo){if(!ul)return;ul.setAttribute('role','tablist');
+    [].slice.call(ul.children).forEach(function(li){var t=alvo(li);if(!t)return;if(t!==li)li.setAttribute('role','presentation');t.setAttribute('role','tab');
+      function sinc(){t.setAttribute('aria-selected',li.classList.contains('on')?'true':'false')}
+      sinc();new MutationObserver(sinc).observe(li,{attributes:true,attributeFilter:['class']})})}
+  document.querySelectorAll('.cv-l').forEach(function(ul){liga(ul,function(li){return li.querySelector('button')})});
+  liga(document.getElementById('tops'),function(li){return li.hasAttribute('data-t')?li:null});
+  document.querySelectorAll('.palco .pf').forEach(function(ul){liga(ul,function(li){return li})});
+})();
+
+// medição: cliques no Raio-X (com a posição), WhatsApp e rolagem
+(function(){var dl=window.dataLayer=window.dataLayer||[];
+  function lugar(a){if(a.closest('.nav'))return'topo';if(a.closest('.sticky'))return'barra_fixa';if(a.closest('.hero'))return'abertura';if(a.closest('.conta'))return'calculadora';if(a.closest('#raiox'))return'final';var sc=a.closest('section[id]');return sc?sc.id:'outro'}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+    if(h.indexOf('/raio-x/')===0)dl.push({event:'clique_raiox',local:lugar(a)});
+    else if(/wa\.me\//.test(h))dl.push({event:'clique_whatsapp',local:a.closest('footer')?'rodape':lugar(a)})},true);
+  var marcas=[25,50,75,100],feito={};
+  function rola(){var t=document.documentElement,p=Math.round((scrollY+innerHeight)/t.scrollHeight*100);
+    marcas.forEach(function(m){if(p>=m-1&&!feito[m]){feito[m]=1;dl.push({event:'scroll_depth',pct:m})}});if(feito[100])removeEventListener('scroll',rola)}
+  addEventListener('scroll',rola,{passive:true});
+})();
+
